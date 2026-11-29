@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una ONT para cada red · ONT: el equipo en casa del cliente · ONT: el equipo en casa del cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La cajita de la casa donde termina la fibra: tipos de ONT, cómo se activa y se autentica (número de serie y LOID), cómo la configura la OLT por OMCI, los servicios que entrega, el Wi-Fi y la red de la casa, y cómo se diagnostica una falla desde la casa del cliente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="una-ont-para-cada-red">
+<header class="topbar"><a class="brand" href="index.html"><b>ONT</b>: el equipo en casa del cliente</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 12</span><h1>Una ONT para cada red: variantes, marcas e interoperabilidad</h1><p class="lede">Dos cajas que dicen «GPON» en la etiqueta no siempre se entienden con la misma OLT. Este capítulo explica por qué la variante tiene que coincidir, dónde se esconden las diferencias entre marcas y cómo un operador prueba una ONT antes de comprar miles.</p></header>
+<section><div class="prose"><p>En Fibra Ejemplo hay una reunión de compras. Para la segunda etapa de Las Acacias hacen falta unas 300 ONT más, y llegaron tres ofertas. La de la marca que ya funciona en toda la red, la de siempre. La de una segunda marca conocida, un 15 % más barata. Y la de un fabricante nuevo, casi a mitad de precio, con una hoja de datos que dice, en letras grandes, «GPON, compatible con UIT-T G.984 y G.988».</p><p>El área de finanzas pregunta lo obvio: si las tres cumplen la misma norma, ¿por qué no comprar la más barata? Del otro lado de la mesa, el jefe de la red de acceso cuenta que el año pasado una ONT «compatible» se activaba bien, daba Internet y dejaba sin teléfono a todos los clientes que la tenían. Nadie había mentido: la ONT cumplía la norma. Pero cumplir la norma no alcanzó.</p><p>Este capítulo explica esa paradoja. Primero, la condición mínima: que la ONT sea de la misma variante que el puerto de la central. Después, dónde aparecen las diferencias entre marcas que cumplen el mismo estándar, qué pasa cuando una ONT de una marca se conecta a la OLT de otra, cómo se prueba un modelo antes de comprar miles y si conviene tener una marca o varias.</p></div></section>
+<section><h2>La variante tiene que coincidir: GPON, XGS-PON y combo</h2><div class="prose"><p>La <b>PON</b> (<i>Passive Optical Network</i>, red óptica pasiva), la red de fibras y divisores que reparte una fibra de la central entre muchas casas, no es una sola tecnología: es una familia. Las dos variantes que más se instalan en la región las escribe la <b>UIT-T</b> (<i>ITU Telecommunication Standardization Sector</i>, sector de normalización de la Unión Internacional de Telecomunicaciones):</p><ul><li><b>GPON</b> (<i>Gigabit-capable PON</i>, PON con capacidad de gigabits), la norma G.984: unos 2,5 Gbps (gigabits por segundo) de bajada y 1,25 de subida por puerto, compartidos. Baja con luz de 1490 nm (nanómetros) y sube con luz de 1310 nm.</li><li><b>XGS-PON</b> (<i>10-Gigabit-capable Symmetric PON</i>, PON simétrica con capacidad de 10 gigabits), la norma G.9807.1: 10 Gbps en cada sentido. Baja en 1577 nm y sube en 1270 nm.</li></ul><p>Cada variante tiene su par de colores de luz, su velocidad y su forma de armar las tramas. Una <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica) GPON tiene un receptor que escucha 1490 nm y un láser que emite en 1310: si se conecta a un puerto XGS-PON, no oye nada que entienda y nadie la oye a ella. Al revés pasa lo mismo. <b>La variante de la ONT tiene que coincidir con la del puerto de la OLT</b> (<i>Optical Line Terminal</i>, terminal de línea óptica), el equipo de la central.</p><p>Hay tres casos que conviene conocer, porque son los que generan llamadas:</p><ul><li><b>El puerto combo</b> (<i>combo PON</i>). Algunos puertos de OLT traen en el mismo módulo un láser GPON y uno XGS-PON, con un pequeño combinador que junta los cuatro colores en la misma fibra. A un puerto combo se le pueden conectar ONT de las dos variantes a la vez, y cada una habla con la mitad del puerto que le corresponde. Es la forma más común de pasar un barrio a XGS-PON sin cambiar todas las ONT de golpe. Cómo se configura es del curso <a href="https://aaramirez.github.io/olt/02-chasis-y-tarjetas.html" target="_blank" rel="noopener">OLT</a>.</li><li><b>XG-PON en un puerto XGS-PON.</b> XG-PON, la G.987, es la versión asimétrica de 10 Gbps que la precedió. Usa los mismos colores que XGS-PON, y muchos puertos XGS-PON la atienden, cada una a su velocidad.</li><li><b>EPON en un puerto GPON.</b> <b>EPON</b> (<i>Ethernet PON</i>, PON Ethernet) es la familia del <b>IEEE</b> (<i>Institute of Electrical and Electronics Engineers</i>, Instituto de Ingenieros Eléctricos y Electrónicos), muy usada en Asia. Usa los mismos colores que GPON, pero arma las tramas y reparte los turnos de otra manera. La ONT oye la luz, pero no entiende lo que dice: nunca se activa. Es el error típico del cliente que compra una ONT «de fibra» en una tienda en línea.</li></ul></div><figure class="fig fig-comparacion" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:720px" role="img" aria-label="Tabla de qué ONT funciona en qué puerto de OLT. Filas: ONT GPON, XG-PON, XGS-PON y EPON. Columnas: puerto GPON, puerto XGS-PON y puerto combo. La ONT GPON se activa en el puerto GPON y en el combo, y no en el XGS-PON por usar otros colores. La XG-PON no funciona en el puerto GPON y funciona a menor velocidad de subida en el XGS-PON y en el combo. La XGS-PON no funciona en el GPON y se activa en el XGS-PON y en el combo. La EPON no se activa en ninguno: en el GPON y el combo oye el mismo color pero otro idioma, y en el XGS-PON los colores no coinciden. A la derecha, la regla: primero la variante, después la marca.">
+  <g class="t t-xs t-b t-m">
+    <text x="20" y="34">ONT ↓ · PUERTO DE LA OLT →</text>
+  </g>
+  <g class="t t-b" text-anchor="middle">
+    <rect x="190" y="14" width="160" height="44" rx="8" class="caja"/><text x="270" y="34">GPON</text><text x="270" y="50" class="t-s t-m" style="font-weight:400">1490 / 1310 nm</text>
+    <rect x="360" y="14" width="160" height="44" rx="8" class="caja"/><text x="440" y="34">XGS-PON</text><text x="440" y="50" class="t-s t-m" style="font-weight:400">1577 / 1270 nm</text>
+    <rect x="530" y="14" width="160" height="44" rx="8" class="caja"/><text x="610" y="34">Combo</text><text x="610" y="50" class="t-s t-m" style="font-weight:400">los cuatro colores</text>
+  </g>
+  <g class="t t-b">
+    <rect x="20" y="70" width="160" height="70" rx="8" class="caja"/><text x="34" y="100">GPON</text><text x="34" y="118" class="t-s t-m" style="font-weight:400">G.984</text>
+    <rect x="20" y="150" width="160" height="70" rx="8" class="caja"/><text x="34" y="180">XG-PON</text><text x="34" y="198" class="t-s t-m" style="font-weight:400">G.987, 10 / 2,5 Gbps</text>
+    <rect x="20" y="230" width="160" height="70" rx="8" class="caja"/><text x="34" y="260">XGS-PON</text><text x="34" y="278" class="t-s t-m" style="font-weight:400">G.9807.1</text>
+    <rect x="20" y="310" width="160" height="70" rx="8" class="caja"/><text x="34" y="340">EPON</text><text x="34" y="358" class="t-s t-m" style="font-weight:400">IEEE 802.3ah</text>
+  </g>
+  <g class="t t-s" text-anchor="middle">
+    
+    <rect x="190" y="70" width="160" height="70" rx="8" class="c-enl"/><text x="270" y="100" class="t-b">se activa</text><text x="270" y="118">mismos colores y norma</text>
+    <rect x="360" y="70" width="160" height="70" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="440" y="100" class="t-b k-warm">no</text><text x="440" y="118">otros colores</text>
+    <rect x="530" y="70" width="160" height="70" rx="8" class="c-enl"/><text x="610" y="100" class="t-b">se activa</text><text x="610" y="118">en la mitad GPON</text>
+    
+    <rect x="190" y="150" width="160" height="70" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="270" y="180" class="t-b k-warm">no</text><text x="270" y="198">otros colores</text>
+    <rect x="360" y="150" width="160" height="70" rx="8" class="c-fis"/><text x="440" y="180" class="t-b">funciona</text><text x="440" y="198">sube a 2,5, no a 10</text>
+    <rect x="530" y="150" width="160" height="70" rx="8" class="c-fis"/><text x="610" y="180" class="t-b">funciona</text><text x="610" y="198">sube a 2,5, no a 10</text>
+    
+    <rect x="190" y="230" width="160" height="70" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="270" y="260" class="t-b k-warm">no</text><text x="270" y="278">otros colores</text>
+    <rect x="360" y="230" width="160" height="70" rx="8" class="c-enl"/><text x="440" y="260" class="t-b">se activa</text><text x="440" y="278">10 Gbps simétrico</text>
+    <rect x="530" y="230" width="160" height="70" rx="8" class="c-enl"/><text x="610" y="260" class="t-b">se activa</text><text x="610" y="278">en la mitad XGS-PON</text>
+    
+    <rect x="190" y="310" width="160" height="70" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="270" y="340" class="t-b k-warm">no</text><text x="270" y="358">mismo color, otro idioma</text>
+    <rect x="360" y="310" width="160" height="70" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="440" y="340" class="t-b k-warm">no</text><text x="440" y="358">otros colores</text>
+    <rect x="530" y="310" width="160" height="70" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="610" y="340" class="t-b k-warm">no</text><text x="610" y="358">mismo color, otro idioma</text>
+  </g>
+  
+  <rect x="710" y="70" width="230" height="310" rx="12" class="caja" style="stroke-width:2"/>
+  <text x="726" y="96" class="t t-xs t-b t-m">LA REGLA</text>
+  <g class="t t-s">
+    <text x="726" y="124" class="t-b">1. Primero la variante</text>
+    <text x="726" y="142">colores de luz y norma tienen</text>
+    <text x="726" y="158">que coincidir con el puerto</text>
+    <text x="726" y="192" class="t-b">2. Después la marca</text>
+    <text x="726" y="210">en verde, la luz y la activación</text>
+    <text x="726" y="226">están garantizadas; la</text>
+    <text x="726" y="242">configuración, todavía no</text>
+    <text x="726" y="276" class="t-b">El puerto combo</text>
+    <text x="726" y="294">atiende GPON y XGS-PON en la</text>
+    <text x="726" y="310">misma fibra: así se migra un</text>
+    <text x="726" y="326">barrio sin cambiar todo a la vez</text>
+  </g>
+  <text x="480" y="406" text-anchor="middle" class="t t-s t-m">Verde: se activa · naranja: funciona a menor velocidad · rojo: no se activa nunca.</text>
+</svg></div><figcaption><b>¿Qué ONT funciona en qué puerto?</b> Una tabla con las ONT en las filas (GPON, XG-PON, XGS-PON y EPON) y los puertos de la OLT en las columnas (GPON, XGS-PON y combo). Cada celda dice si se activa (verde), si funciona a menor velocidad (naranja) o si no se activa nunca (rojo), y por qué: otros colores de luz o el mismo color con otro idioma. A la derecha, la regla que resume todo: primero la variante, después la marca.</figcaption></figure><div class="prose"><p>Qué fija cada norma, por qué tienen esos colores y cómo conviven en la misma fibra lo explica a fondo el curso <a href="https://aaramirez.github.io/gpon/02-los-estandares.html" target="_blank" rel="noopener">GPON: la red óptica pasiva</a>, que además tiene un laboratorio para combinar variantes. Para este capítulo basta con la regla: <b>la variante es la primera condición, pero no la única.</b> Dos equipos de la misma variante pueden no entenderse, y eso ya no depende de la luz.</p></div></section>
+<section><h2>Mismo estándar, distinta marca: dónde aparecen las diferencias</h2><div class="prose"><p>Una ONT GPON cumple, en realidad, tres capas de normas, y cada capa deja un margen distinto al fabricante.</p><p><b>La capa física</b>, la G.984.2: los colores de luz, las potencias, la sensibilidad del receptor y las clases ópticas, como la <b>B+</b>, que pide que la ONT funcione con entre −8 y −27 dBm de luz recibida. Aquí casi no hay margen: los números son números, y una ONT que no los cumple no funciona con ninguna OLT. En la práctica, todas las marcas serias los cumplen.</p><p><b>La capa de convergencia</b>, la G.984.3, define cómo se arman las tramas, cómo se reparten los turnos de subida, cómo se mide la distancia y cómo se presenta la ONT la primera vez, con su <b>número de serie</b> (<i>serial number</i>). Ese número tiene ocho bytes: los cuatro primeros son el <b>identificador del fabricante</b> (<i>Vendor ID</i>), cuatro letras, y los otros cuatro, el número del equipo. Esta capa también está muy cerrada, y por eso <b>casi cualquier ONT GPON llega a presentarse ante cualquier OLT GPON</b>: la OLT la ve aparecer en su lista de equipos nuevos, con su número de serie y su marca. Ese momento, que el capítulo 4 recorre paso a paso, rara vez falla entre marcas.</p><p><b>La capa de gestión</b> es donde empiezan las diferencias. Una vez que la ONT está activada, la OLT tiene que configurarla por dentro: decirle qué canales crear para cada servicio, qué etiqueta de <b>VLAN</b> (<i>Virtual Local Area Network</i>, red de área local virtual) poner al tráfico de cada uno y qué hacer con la voz y la TV. Lo hace con <b>OMCI</b> (<i>ONU Management and Control Interface</i>, interfaz de gestión y control de la ONU), la norma G.988, que el capítulo 6 abre por dentro. Para entender el problema entre marcas basta con su idea central: OMCI es un <b>catálogo de piezas</b>. La norma define cientos de tipos de pieza, las <b>entidades gestionadas</b> (<i>managed entities</i>), y la OLT arma cada servicio pidiéndole a la ONT que cree ciertas piezas y las una entre sí.</p><p>El catálogo es enorme, y ahí se abre el margen:</p><ul><li><b>Muchas piezas son opcionales.</b> Una ONT puede cumplir la norma sin tener todas, y una OLT puede armar el mismo servicio con distintas combinaciones de piezas. Si la OLT usa justo la combinación que la ONT no tiene, el servicio no se arma.</li><li><b>La norma deja lugar para piezas propias.</b> El catálogo reserva números para que cada fabricante defina piezas que solo entienden sus equipos. Una OLT que configura la voz con una pieza propia de su marca no puede hacer lo mismo con la ONT de otra marca.</li><li><b>Hay más de una forma de hacer algunas cosas.</b> La voz, por ejemplo, se puede configurar por OMCI o dejar que la ONT la reciba por otro camino, como el ACS. Si la OLT y la ONT eligen caminos distintos, ninguno de los dos la configura.</li><li><b>La norma cambia.</b> La G.988 se publicó en 2010 y desde entonces suma enmiendas que agregan piezas. Una ONT con firmware viejo puede no conocer piezas que una OLT nueva da por sentadas.</li></ul><p>Y por encima de OMCI hay todavía más margen, porque hay partes que ninguna norma PON toca: la página de configuración de la ONT, el Wi-Fi, el modelo de datos que la ONT expone al <b>ACS</b> (<i>Auto Configuration Server</i>, servidor de autoconfiguración) por <b>TR-069</b>, la norma del <b>Broadband Forum</b> para gestionar equipos a distancia, y la calidad del firmware en general. Cómo un ACS maneja modelos de varias marcas con un solo modelo de datos es tema del capítulo <a href="https://aaramirez.github.io/gestion-remota-de-equipos/06-varias-marcas-un-modelo.html" target="_blank" rel="noopener">Varias marcas, un modelo</a> de «Gestión remota de equipos».</p></div><figure class="fig fig-capas" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:720px" role="img" aria-label="Cinco capas apiladas de una ONT GPON, de abajo hacia arriba: la capa física de la norma G.984.2, la de convergencia de la G.984.3, el núcleo de OMCI de la G.988, las piezas opcionales y propias de OMCI, y los servicios de la casa (Wi-Fi, voz, página de configuración y TR-069). A la izquierda, una barra que crece hacia arriba muestra cuánto margen deja cada capa al fabricante: casi nada abajo, mucho arriba. A la derecha, qué pasa cuando dos marcas no coinciden en esa capa: abajo, nada se activa; en el medio, el servicio queda a medias; arriba, el operador no puede gestionar la ONT a distancia.">
+  <text x="20" y="28" class="t t-xs t-b t-m">MARGEN DEL FABRICANTE</text>
+  <text x="250" y="28" class="t t-xs t-b t-m">CAPA (Y SU NORMA)</text>
+  <text x="640" y="28" class="t t-xs t-b t-m">SI LAS DOS MARCAS NO COINCIDEN AQUÍ…</text>
+  
+  <path d="M60 390 L90 390 L150 50 L60 50 Z" class="c-apl" style="fill-opacity:.55"/>
+  <text x="70" y="408" class="t t-s t-m">casi nada</text>
+  <text x="70" y="44" class="t t-s t-b k-apl">mucho</text>
+  
+  <g class="t">
+    <rect x="200" y="330" width="420" height="60" rx="8" class="c-fis"/>
+    <text x="216" y="356" class="t-b">Física · G.984.2</text><text x="216" y="376" class="t-s">colores, potencias, clase B+ (−8 a −27 dBm)</text>
+    <rect x="200" y="262" width="420" height="60" rx="8" class="c-enl"/>
+    <text x="216" y="288" class="t-b">Convergencia · G.984.3</text><text x="216" y="308" class="t-s">tramas, turnos, número de serie, activación</text>
+    <rect x="200" y="194" width="420" height="60" rx="8" class="c-enl" style="fill-opacity:.6"/>
+    <text x="216" y="220" class="t-b">Núcleo de OMCI · G.988</text><text x="216" y="240" class="t-s">piezas comunes: puertos, canales, VLAN básicas</text>
+    <rect x="200" y="126" width="420" height="60" rx="8" class="c-red"/>
+    <text x="216" y="152" class="t-b">OMCI opcional y piezas propias</text><text x="216" y="172" class="t-s">voz, TV, alarmas, piezas de cada marca</text>
+    <rect x="200" y="58" width="420" height="60" rx="8" class="c-apl"/>
+    <text x="216" y="84" class="t-b">Servicios de la casa · fuera de la PON</text><text x="216" y="104" class="t-s">Wi-Fi, página web, TR-069 con el ACS, firmware</text>
+  </g>
+  
+  <g class="t t-s">
+    <rect x="640" y="330" width="300" height="60" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+    <text x="656" y="356" class="t-b k-warm">Nada se activa</text><text x="656" y="376">raro entre marcas serias</text>
+    <rect x="640" y="262" width="300" height="60" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+    <text x="656" y="288" class="t-b k-warm">Nada se activa</text><text x="656" y="308">igual de raro: está muy cerrada</text>
+    <rect x="640" y="194" width="300" height="60" rx="8" class="c-fis"/>
+    <text x="656" y="220" class="t-b">Internet a medias</text><text x="656" y="240">la VLAN o la prioridad quedan mal</text>
+    <rect x="640" y="126" width="300" height="60" rx="8" class="c-fis"/>
+    <text x="656" y="152" class="t-b">Activa, pero sin un servicio</text><text x="656" y="172">el caso típico: sin teléfono o sin TV</text>
+    <rect x="640" y="58" width="300" height="60" rx="8" class="c-fis"/>
+    <text x="656" y="84" class="t-b">Sin gestión a distancia</text><text x="656" y="104">el ACS no la ve o no la entiende</text>
+  </g>
+  <text x="480" y="420" text-anchor="middle" class="t t-s t-m">Cuanto más arriba la capa, más elige cada fabricante y más hay que probar.</text>
+</svg></div><figcaption><b>Lo que fija la norma y lo que elige el fabricante.</b> Cinco capas apiladas, de abajo hacia arriba: la física (G.984.2), la de convergencia (G.984.3), el núcleo de OMCI (G.988), las piezas opcionales y propias de OMCI, y los servicios de la casa (Wi-Fi, voz, página de configuración, TR-069). A la izquierda, una barra muestra cuánto margen deja cada capa al fabricante: casi nada abajo, mucho arriba. A la derecha, qué falla cuando las dos marcas no coinciden en esa capa: abajo, nada se activa; en el medio, el servicio queda a medias; arriba, el operador no puede gestionar la ONT a distancia.</figcaption></figure><div class="prose"><p>Hay un detalle más que ayuda a entender por qué el precio no lo dice todo. Por dentro, la mayoría de las ONT usan chips de unos pocos fabricantes de semiconductores, como contó el capítulo 2, y cada chip viene con un firmware de referencia. Dos marcas distintas que usan el mismo chip y no tocaron mucho ese firmware se comportan casi igual. Una marca que reescribió su firmware puede ser mucho mejor o mucho peor. <b>La etiqueta de la caja no dice cuál es el caso: solo la prueba lo dice.</b></p></div></section>
+<section><h2>Interoperabilidad: la ONT de una marca en la OLT de otra</h2><div class="prose"><p>La <b>interoperabilidad</b> (<i>interoperability</i>) es la capacidad de dos equipos de distinto fabricante de trabajar juntos sin que nadie tenga que hacer nada especial. En PON se dice que una ONT «interopera» con una OLT cuando se activa, recibe toda su configuración y entrega todos los servicios del plan. Cuando una ONT de la marca C llega a una OLT de la marca A, pueden pasar tres cosas.</p><p><b>No se activa.</b> La variante no coincide, o la OLT está configurada para aceptar solo ONT de su propia marca. Muchas OLT pueden filtrar por el identificador del fabricante del número de serie, y algunas traen ese filtro activado de fábrica o exigen un modo especial para equipos de terceros. La ONT aparece en la lista de equipos nuevos, pero la OLT se niega a autorizarla.</p><p><b>Se activa a medias.</b> Es el caso más engañoso, porque desde la central todo parece bien: la ONT está en línea, con buena potencia y su número asignado. Pero algunos servicios no funcionan. La OLT le pidió por OMCI una pieza que la ONT no conoce, o una combinación que la ONT no admite, y la ONT contestó con un error. Según la marca de la OLT, ese error aparece como una alarma clara, como un aviso perdido entre cientos o no aparece. El cliente navega, pero no tiene teléfono, o no ve la TV, o el ACS nunca la encuentra porque nadie le configuró su canal de gestión.</p><p><b>Se activa completa.</b> La ONT conoce todas las piezas que usa esa OLT, en la versión de firmware que tiene, para los servicios que ese operador vende. Fíjate en cuántas condiciones tiene esa frase: es una combinación concreta, no una propiedad de la ONT.</p></div><figure class="fig fig-flujo" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 560" style="min-width:740px" role="img" aria-label="Flujo de una activación a medias entre una OLT de la marca A y una ONT de la marca C. Uno: la OLT pregunta si hay equipos nuevos. Dos: la ONT responde con su número de serie. Tres: la OLT la autoriza y le da su número. Hasta aquí todo funciona porque lo fija la norma. Cuatro: por OMCI, la OLT pide la lista de piezas de la ONT. Cinco: la ONT la manda. Seis: la OLT pide crear el canal y la VLAN de Internet. Siete: la ONT confirma. Ocho: la OLT pide crear una pieza de voz propia de su marca. Nueve: la ONT contesta que no conoce esa pieza. Diez: la ONT queda en línea con Internet y sin teléfono; la central la ve activa y el cliente no tiene teléfono.">
+  <defs>
+    <marker id="o33-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+    <marker id="o33-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <g class="t" text-anchor="middle">
+    <rect x="150" y="14" width="180" height="50" rx="10" class="caja" style="stroke-width:2"/><text x="240" y="36" class="t-b">OLT marca A</text><text x="240" y="54" class="t-s t-m">central Norte</text>
+    <rect x="560" y="14" width="180" height="50" rx="10" class="caja" style="stroke-width:2"/><text x="650" y="36" class="t-b">ONT marca C</text><text x="650" y="54" class="t-s t-m">casa de Las Acacias</text>
+  </g>
+  <line x1="240" y1="64" x2="240" y2="470" class="vida"/><line x1="650" y1="64" x2="650" y2="470" class="vida"/>
+
+  <g class="t t-s">
+    <line x1="240" y1="100" x2="648" y2="100" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o33-enl)"/>
+    <text x="252" y="92">① «¿hay alguien nuevo?»</text>
+    <line x1="650" y1="136" x2="242" y2="136" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o33-enl)"/>
+    <text x="330" y="128">② número de serie (identificador de la marca C)</text>
+    <line x1="240" y1="172" x2="648" y2="172" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o33-enl)"/>
+    <text x="252" y="164">③ «eres la ONT 7 del puerto: autorizada»</text>
+
+    <line x1="240" y1="224" x2="648" y2="224" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o33-enl)"/>
+    <text x="252" y="216">④ OMCI: «¿qué piezas tienes?»</text>
+    <line x1="650" y1="258" x2="242" y2="258" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o33-enl)"/>
+    <text x="470" y="250">⑤ mi lista de piezas</text>
+    <line x1="240" y1="296" x2="648" y2="296" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o33-enl)"/>
+    <text x="252" y="288">⑥ crea el canal y la VLAN de Internet</text>
+    <line x1="650" y1="330" x2="242" y2="330" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o33-enl)"/>
+    <text x="500" y="322">⑦ hecho</text>
+    <line x1="240" y1="368" x2="648" y2="368" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o33-enl)"/>
+    <text x="252" y="360">⑧ crea la pieza de voz (propia de la marca A)</text>
+    <line x1="650" y1="404" x2="242" y2="404" class="ln" style="stroke:var(--warm);stroke-width:2.6" marker-end="url(#o33-w)"/>
+    <text x="330" y="396" class="k-warm t-b">⑨ error: «no conozco esa pieza»</text>
+  </g>
+  <rect x="560" y="430" width="180" height="56" rx="8" class="c-fis"/>
+  <text x="650" y="452" text-anchor="middle" class="t t-s t-b">⑩ en línea</text>
+  <text x="650" y="470" text-anchor="middle" class="t t-s">Internet sí, teléfono no</text>
+
+  <g class="t t-xs t-b">
+    <path d="M790 84v100" class="ln s-enl" style="stroke-width:3"/><text x="802" y="122" class="k-enl">ACTIVACIÓN</text><text x="802" y="136" class="t-m">la fija la norma:</text><text x="802" y="150" class="t-m">funciona entre marcas</text>
+    <path d="M790 208v208" class="ln s-enl" style="stroke-width:3"/><text x="802" y="300" class="k-enl">CONFIGURACIÓN</text><text x="802" y="314" class="t-m">OMCI: depende de</text><text x="802" y="328" class="t-m">qué piezas conoce</text><text x="802" y="342" class="t-m">la ONT</text>
+    <path d="M790 430v56" class="ln" style="stroke:var(--warm);stroke-width:3"/><text x="802" y="456" class="k-warm">A MEDIAS</text>
+  </g>
+  <rect x="20" y="500" width="920" height="46" rx="8" class="d-sis" style="fill-opacity:.5"/>
+  <text x="36" y="520" class="t t-s"><tspan class="t-b">La central ve:</tspan> ONT 7 activa, en línea, con buena potencia.</text>
+  <text x="36" y="538" class="t t-s"><tspan class="t-b">El cliente vive:</tspan> navega, pero el teléfono no da tono. Reiniciar no cambia nada: la pieza sigue sin existir.</text>
+</svg></div><figcaption><b>Una activación a medias.</b> Dos participantes: la OLT de la marca A en la central y una ONT de la marca C en la casa; el tiempo corre hacia abajo. En la activación (① a ③), todo sale bien porque lo fija la norma: la ONT se presenta con su número de serie, la OLT la autoriza y le asigna su número. En la configuración (④ a ⑨), la OLT le pide por OMCI la lista de piezas que tiene, la ONT la manda, y la OLT empieza a crear: el canal y la VLAN de Internet salen bien, pero cuando pide la pieza de voz propia de su marca, la ONT contesta «no conozco esa pieza». Al final (⑩), la ONT queda en línea con Internet y sin teléfono. A la derecha, las fases; abajo, lo que ve cada área: para la central, la ONT está activa; para el cliente, el teléfono no anda.</figcaption></figure><div class="prose"><p>Pruébalo. Combina puertos, variantes y marcas, y mira hasta dónde llega cada pareja.</p></div><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Se entienden?</h3></div><p class="hint">Elige el puerto de la OLT y su marca, y una ONT con su variante y su marca. Mira hasta qué paso llega: la luz, la activación, la autorización, la configuración y cada servicio. Empieza con la pareja de siempre (marca A con marca A). Después cambia la ONT a la marca B y luego a la C, la del fabricante nuevo. Marca «Firmware homologado con esta OLT» y mira qué cambia. La tabla de abajo resume todas las combinaciones con la OLT que elegiste.</p><style>
+[id="03-lab-1"] .o3a-sel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px 14px}
+[id="03-lab-1"] .o3a-sel label{display:flex;flex-direction:column;gap:4px;font:600 .86rem var(--f-display);color:var(--ink)}
+[id="03-lab-1"] .o3a-sel select{font:500 .92rem var(--f-display);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="03-lab-1"] .o3a-chk{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0}
+[id="03-lab-1"] .o3a-chk label{display:flex;gap:8px;align-items:flex-start;font:500 .9rem var(--f-display);color:var(--ink);cursor:pointer}
+[id="03-lab-1"] .o3a-chk input{accent-color:var(--accent);margin-top:3px}
+[id="03-lab-1"] svg{min-width:560px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="03-lab-1"] svg .o3a-eq{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+[id="03-lab-1"] svg .o3a-st{stroke-width:2}
+[id="03-lab-1"] svg .o3a-st.ok{fill:var(--good-soft);stroke:var(--good)}
+[id="03-lab-1"] svg .o3a-st.med{fill:var(--c-fis-s);stroke:var(--c-fis)}
+[id="03-lab-1"] svg .o3a-st.no{fill:var(--warm-soft);stroke:var(--warm);stroke-width:3}
+[id="03-lab-1"] svg .o3a-st.na{fill:var(--paper);stroke:var(--line);stroke-dasharray:4 4}
+[id="03-lab-1"] svg .o3a-t{fill:var(--ink);font-size:13px;font-weight:700}
+[id="03-lab-1"] svg .o3a-s{fill:var(--muted);font-size:12px}
+[id="03-lab-1"] svg .o3a-ln{stroke:var(--muted);stroke-width:2;fill:none}
+[id="03-lab-1"] svg .o3a-fib{stroke:var(--c-fis);stroke-width:4}
+[id="03-lab-1"] .o3a-tab{border-collapse:collapse;width:100%;margin-top:10px;font:500 .86rem var(--f-display)}
+[id="03-lab-1"] .o3a-tab th,[id="03-lab-1"] .o3a-tab td{border:1px solid var(--line);padding:6px 8px;text-align:center;color:var(--ink)}
+[id="03-lab-1"] .o3a-tab th{background:var(--paper)}
+[id="03-lab-1"] .o3a-tab td.ok{background:var(--good-soft)}
+[id="03-lab-1"] .o3a-tab td.med{background:var(--c-fis-s)}
+[id="03-lab-1"] .o3a-tab td.no{background:var(--warm-soft)}
+[id="03-lab-1"] .o3a-tab td.act{outline:3px solid var(--accent);outline-offset:-3px;font-weight:700}
+</style>
+<div class="o3a-sel">
+  <label>Puerto de la OLT
+    <select id="o3a-puerto"><option value="g">GPON</option><option value="x">XGS-PON</option><option value="c">Combo (GPON + XGS-PON)</option></select></label>
+  <label>Marca de la OLT
+    <select id="o3a-molt"><option value="A">Marca A</option><option value="B">Marca B</option></select></label>
+  <label>Variante de la ONT
+    <select id="o3a-var"><option value="g">GPON</option><option value="xg">XG-PON</option><option value="xgs">XGS-PON</option><option value="e">EPON</option></select></label>
+  <label>Marca de la ONT
+    <select id="o3a-mont"><option value="A">Marca A (la de siempre)</option><option value="B">Marca B (otra conocida)</option><option value="C">Marca C (fabricante nuevo)</option></select></label>
+</div>
+<div class="o3a-chk">
+  <label><input type="checkbox" id="o3a-hom"> Firmware homologado con esta OLT</label>
+  <label><input type="checkbox" id="o3a-acepta" checked> La OLT acepta ONT de otras marcas</label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o3a-svg" viewBox="0 0 680 260" role="img" aria-label="La pareja de OLT y ONT y los pasos que logran: luz, activación, autorización, configuración y cada servicio, en verde si funciona, en naranja si funciona a medias y en rojo si falla"></svg></div>
+<div class="readout texto" id="o3a-out" aria-live="polite"></div>
+<div style="overflow-x:auto"><table class="o3a-tab" id="o3a-tab" aria-label="Resumen de todas las ONT con el puerto y la OLT elegidos"></table></div></div><div class="prose"><p>Para no depender solo de la palabra de cada fabricante, la industria tiene pruebas comunes. El <b>Broadband Forum</b>, el consorcio de operadores y fabricantes de banda ancha, publica planes de prueba públicos: el <b>TR-255</b> describe cómo probar la interoperabilidad entre una OLT y una ONT GPON, y el <b>TR-247</b>, cómo comprobar que una ONT cumple lo que la norma le pide. Sobre ese último funciona el programa de certificación <b>BBF.247</b>: laboratorios independientes prueban cada modelo, con una versión de firmware dada, y el Broadband Forum publica la lista de los que pasaron. Una ONT certificada tiene mucho camino recorrido, pero la certificación prueba un conjunto común de funciones; las combinaciones exactas que usa cada operador se prueban en casa.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira cuánto ha crecido el catálogo de OMCI</h3></div><p>Vas a ver en el sitio de la UIT cuántas versiones y enmiendas tiene la norma de OMCI. Abre la página de la <a href="https://www.itu.int/rec/T-REC-G.988" target="_blank" rel="noopener">Recomendación G.988</a>, que se consulta gratis y sin registro.</p><ol class="steps"><li><span>Mira la lista de versiones: cuáles dicen «en vigor» (<i>In force</i>) y cuáles «reemplazada» (<i>Superseded</i>). La fecha va entre paréntesis como mes y año: (10/10) es octubre de 2010.</span></li><li><span>Cuenta cuántas enmiendas (<i>Amendment</i>) y correcciones (<i>Corrigendum</i>) aparecen, y anota la fecha de la primera versión y la de la última.</span></li><li><span>Abre el resumen (<i>Summary</i>) de la versión en vigor y busca las palabras <i>managed entity</i> y <i>vendor-specific</i>.</span></li></ol><p><b>Qué observar:</b> la norma se publicó hace más de quince años y sigue recibiendo enmiendas, cada una con piezas nuevas o cambios en las viejas. Una ONT fabricada hace cinco años conoce el catálogo de entonces; una OLT actualizada este año puede usar piezas que esa ONT nunca vio. Esa es una de las razones por las que la interoperabilidad se prueba por <b>versión de firmware</b>, no por modelo. Si la página de la UIT cambió de diseño, busca «G.988» en su buscador: el número no cambia.</p></div></section>
+<section><h2>Homologar un modelo antes de comprar miles</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en un restaurante que quiere cambiar de proveedor de harina. La harina nueva dice «tipo 000», igual que la de siempre, y cuesta menos. Ningún cocinero sensato cambia los cien kilos de golpe: primero hace una tanda de pan, después prueba las pizzas, las tortas y las empanadas, porque cada receta exige algo distinto de la harina. Si las pizzas salen bien y las tortas no, la etiqueta «tipo 000» no le sirve de nada. Recién cuando todo el menú sale bien, compra la bolsa grande, y anota la marca y el lote.</p></div><div class="prose"><p><b>Homologar</b> (<i>to qualify</i> o <i>to certify</i>, en la jerga de compras) un modelo de ONT es comprobar, antes de comprarlo en cantidad, que funciona con la red, los sistemas y los servicios de ese operador. No reemplaza a la norma ni a la certificación BBF.247: las completa con las recetas propias. Un proceso típico tiene cinco pasos:</p><ol class="steps"><li><span><b>Los requisitos.</b> El operador escribe qué necesita: la variante y la clase óptica, los puertos, la radio Wi-Fi, la voz, la TV, los métodos de autenticación que usa (capítulo 5), el modelo de datos para el ACS, la seguridad mínima del firmware y el soporte en el idioma y el país.</span></li><li><span><b>Las muestras.</b> El fabricante entrega unas pocas unidades con una versión de firmware identificada.</span></li><li><span><b>El laboratorio.</b> Las muestras se conectan a una OLT de cada marca y versión que tiene la red, con los mismos perfiles que usan los clientes, y se prueba todo: la activación con cada método de autenticación, cada servicio de cada plan, el cambio de plan de 200 a 500 Mbps, la llamada de voz, el cambio de canal de TV, el registro en el ACS, la actualización de firmware y su vuelta atrás, el reinicio a valores de fábrica, las alarmas (sin luz, sin energía) y la velocidad real del Wi-Fi. Cada falla vuelve al fabricante, que corrige y entrega otra versión de firmware, y la prueba se repite.</span></li><li><span><b>El piloto.</b> Unas decenas o un par de cientos de ONT se instalan en casas reales, en una zona elegida, durante algunas semanas. Ahí aparece lo que el laboratorio no ve: temperaturas, cortes de luz, clientes reales, técnicos que la instalan por primera vez.</span></li><li><span><b>La aprobación.</b> El modelo queda aprobado <b>con una versión de firmware concreta</b>, que se congela en el inventario y en el ACS. Desde ese momento, cada ONT nueva de ese modelo se actualiza a esa versión.</span></li></ol></div><figure class="fig fig-flujo" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 560" style="min-width:740px" role="img" aria-label="Flujo de la homologación de un modelo de ONT con cuatro participantes: compras, el fabricante, el laboratorio del operador y la red real. Uno: compras manda al fabricante los requisitos. Dos: el fabricante entrega muestras al laboratorio con una versión de firmware identificada. Tres: el laboratorio prueba contra cada OLT y cada servicio. Cuatro: las fallas vuelven al fabricante. Cinco: llega una versión corregida, y el ciclo se repite hasta que todo pasa. Seis: unas pocas ONT se instalan en casas reales. Siete: el piloto devuelve sus mediciones al laboratorio. Ocho: el laboratorio aprueba el modelo con su firmware congelado y compras puede pedir en cantidad. A la derecha, las fases y su duración típica.">
+  <defs>
+    <marker id="o34-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--k-sis, var(--muted))"/></marker>
+    <marker id="o34-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+    <marker id="o34-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker>
+  </defs>
+  <g class="t" text-anchor="middle">
+    <rect x="40" y="14" width="140" height="50" rx="10" class="d-sis"/><text x="110" y="36" class="t-b">Compras</text><text x="110" y="54" class="t-s">del operador</text>
+    <rect x="220" y="14" width="140" height="50" rx="10" class="caja"/><text x="290" y="36" class="t-b">Fabricante</text><text x="290" y="54" class="t-s t-m">de la ONT</text>
+    <rect x="420" y="14" width="160" height="50" rx="10" class="d-oper"/><text x="500" y="36" class="t-b">Laboratorio</text><text x="500" y="54" class="t-s">OLT reales y perfiles</text>
+    <rect x="620" y="14" width="140" height="50" rx="10" class="d-casa"/><text x="690" y="36" class="t-b">Red real</text><text x="690" y="54" class="t-s">el piloto</text>
+  </g>
+  <line x1="110" y1="64" x2="110" y2="520" class="vida"/><line x1="290" y1="64" x2="290" y2="520" class="vida"/><line x1="500" y1="64" x2="500" y2="520" class="vida"/><line x1="690" y1="64" x2="690" y2="520" class="vida"/>
+
+  <g class="t t-s">
+    <line x1="110" y1="100" x2="288" y2="100" class="ln" style="stroke-width:2.2" marker-end="url(#o34-fl)"/>
+    <text x="120" y="92">① requisitos</text>
+    <line x1="290" y1="148" x2="498" y2="148" class="ln" style="stroke-width:2.2" marker-end="url(#o34-fl)"/>
+    <text x="300" y="140">② muestras + firmware v1</text>
+    <rect x="430" y="164" width="140" height="70" rx="8" class="caja"/>
+    <text x="500" y="184" text-anchor="middle" class="t-b">③ pruebas</text>
+    <text x="500" y="200" text-anchor="middle">cada OLT, cada plan,</text>
+    <text x="500" y="214" text-anchor="middle">voz, TV, ACS, firmware,</text>
+    <text x="500" y="228" text-anchor="middle">alarmas, Wi-Fi</text>
+    <line x1="500" y1="262" x2="292" y2="262" class="ln" style="stroke:var(--warm);stroke-width:2.2" marker-end="url(#o34-w)"/>
+    <text x="310" y="254" class="k-warm">④ fallas encontradas</text>
+    <line x1="290" y1="300" x2="498" y2="300" class="ln" style="stroke-width:2.2" marker-end="url(#o34-fl)"/>
+    <text x="300" y="292">⑤ firmware v2 corregido</text>
+    <path d="M502 300 C 590 300 590 200 572 200" class="ln ln-d" style="stroke-width:1.6;fill:none"/>
+    <text x="604" y="250" class="t-m">se repite hasta</text>
+    <text x="604" y="264" class="t-m">que todo pasa</text>
+    <line x1="500" y1="350" x2="688" y2="350" class="ln" style="stroke-width:2.2" marker-end="url(#o34-fl)"/>
+    <text x="510" y="342">⑥ unas decenas de casas</text>
+    <line x1="690" y1="396" x2="502" y2="396" class="ln" style="stroke-width:2.2" marker-end="url(#o34-fl)"/>
+    <text x="530" y="388">⑦ potencias, llamadas, fallas</text>
+    <line x1="500" y1="450" x2="112" y2="450" class="ln" style="stroke:var(--good);stroke-width:2.6" marker-end="url(#o34-g)"/>
+    <text x="130" y="442" class="t-b" style="fill:var(--good)">⑧ aprobado con firmware v2 congelado</text>
+    <text x="130" y="472" class="t-m">compras puede pedir en cantidad;</text>
+    <text x="130" y="488" class="t-m">el modelo entra a la matriz de compatibilidad</text>
+  </g>
+
+  <g class="t t-xs t-b">
+    <path d="M800 84v80" class="ln" style="stroke-width:3"/><text x="812" y="112">REQUISITOS</text><text x="812" y="126" class="t-m">y muestras:</text><text x="812" y="140" class="t-m">semanas</text>
+    <path d="M800 170v140" class="ln s-red" style="stroke-width:3"/><text x="812" y="230" class="k-red">LABORATORIO</text><text x="812" y="244" class="t-m">uno o varios ciclos:</text><text x="812" y="258" class="t-m">semanas a meses</text>
+    <path d="M800 330v80" class="ln" style="stroke:var(--d-casa, var(--muted));stroke-width:3"/><text x="812" y="362" class="k-casa">PILOTO</text><text x="812" y="376" class="t-m">casas reales:</text><text x="812" y="390" class="t-m">varias semanas</text>
+    <path d="M800 430v60" class="ln" style="stroke:var(--good);stroke-width:3"/><text x="812" y="456" style="fill:var(--good)">APROBACIÓN</text><text x="812" y="470" class="t-m">y compra</text>
+  </g>
+  <text x="480" y="546" text-anchor="middle" class="t t-s t-m">Cada firmware nuevo de la ONT o software nuevo de la OLT vuelve a abrir el ciclo en el laboratorio.</text>
+</svg></div><figcaption><b>La homologación de un modelo.</b> Cuatro participantes: compras, el fabricante, el laboratorio del operador y la red real (el piloto); el tiempo corre hacia abajo, a lo largo de semanas o meses. En los requisitos (①), compras manda la lista de lo que el operador necesita. En las muestras (②), el fabricante entrega unidades con una versión de firmware identificada. En el laboratorio (③ a ⑤), las muestras se prueban contra cada OLT y cada servicio, las fallas vuelven al fabricante y llega una versión corregida; ese ciclo se repite hasta que todo pasa. En el piloto (⑥ y ⑦), unas pocas ONT van a casas reales y se miden. En la aprobación (⑧), el modelo queda aprobado con su versión de firmware congelada y compras puede pedir en cantidad. A la derecha, cuánto suele durar cada fase.</figcaption></figure><div class="prose"><p>La homologación no termina nunca del todo. <b>Cada cambio en una de las dos puntas reabre la pregunta</b>: una versión de firmware nueva de la ONT, una actualización de software de la OLT, un perfil nuevo para un plan nuevo o un servicio nuevo, como la TV. Por eso los operadores medianos tienen una <b>matriz de compatibilidad</b>: una tabla con cada modelo de ONT, cada versión de firmware aprobada y cada OLT con su versión, y una marca en cada cruce probado. Antes de actualizar una OLT, se mira la matriz; antes de actualizar miles de ONT, también.</p></div></section>
+<section><h2>Comprar una marca o varias: precio, riesgo y soporte</h2><div class="prose"><p>Con todo lo anterior, la pregunta de la reunión tiene una respuesta menos obvia que «la más barata». Conviene ponerla en una tabla:</p><div class="tbl"><table><thead><tr><th></th><th>Una sola marca</th><th>Dos o tres marcas homologadas</th></tr></thead><tbody><tr><td><b>Precio por equipo</b></td><td>El proveedor sabe que no hay alternativa: negocia desde arriba</td><td>La competencia baja el precio, a veces mucho</td></tr><tr><td><b>Riesgo de abastecimiento</b></td><td>Si el proveedor no entrega (falta de chips, problemas de importación), se detienen las altas</td><td>Si uno falla, se compra al otro</td></tr><tr><td><b>Riesgo técnico</b></td><td>Una falla de firmware o una vulnerabilidad afecta a toda la red a la vez</td><td>Una falla afecta a una parte de la red</td></tr><tr><td><b>Interoperabilidad</b></td><td>Casi nula como problema, si la OLT es de la misma marca</td><td>Hay que homologar cada modelo y mantener la matriz</td></tr><tr><td><b>Soporte y operación</b></td><td>Un solo manual, un solo menú, un solo repuesto</td><td>Más capacitación, más repuestos, más perfiles en el ACS</td></tr><tr><td><b>Atención al cliente</b></td><td>Un solo guion de luces y de pasos</td><td>Un guion por marca, porque las luces y las páginas cambian</td></tr></tbody></table></div><p>En la región, la mayoría de los operadores que superan cierto tamaño terminan con <b>dos o tres marcas de ONT</b>: la que viene con la OLT, que casi siempre funciona mejor con ella, y una o dos homologadas que bajan el precio y el riesgo. Las marcas que se ven en las licitaciones de la región van desde los grandes fabricantes que también hacen OLT, como Huawei, ZTE, Nokia o FiberHome, hasta fabricantes que solo hacen equipos para la casa, como TP-Link, Zyxel o Sagemcom, entre muchos otros; se nombran solo como ejemplos públicos del mercado, y ninguno es una recomendación.</p><p>El costo que más se olvida es el de <b>la operación</b>, no el del equipo. Una ONT 30 % más barata que genera, por un problema de firmware, una llamada más por cada diez clientes al año puede salir mucho más cara que la de siempre: cada llamada cuesta minutos de un agente, y cada visita, horas de un técnico y una camioneta. Por eso las áreas que deberían estar en la reunión de compras no son solo compras y finanzas: también atención, campo y la gente que administra el ACS.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región compró un lote grande de ONT de una marca nueva, más barata, que había pasado las pruebas de laboratorio con Internet y Wi-Fi. La voz no se había probado a fondo, porque en ese momento pocos clientes la tenían. Meses después, una campaña comercial sumó teléfono fijo a miles de planes, y las ONT nuevas empezaron a perder el registro de la línea cada pocas horas. El fabricante corrigió el firmware, pero hubo que actualizar todas las ONT a distancia y atender miles de llamadas mientras tanto. Desde entonces, ese operador no aprueba un modelo sin probar <b>todos</b> los servicios que vende, aunque hoy los usen pocos clientes, y vuelve a homologar cada vez que lanza un servicio nuevo.</p></div><div class="ml"><b>En la práctica</b><p>Cuando un técnico o un agente ve una ONT «activa» que no entrega un servicio, la primera pregunta útil es <b>qué modelo y qué versión de firmware tiene</b>, y si esa combinación está en la matriz de compatibilidad con esa OLT. Si no está, el problema no se resuelve reiniciando: se resuelve cambiando la ONT por un modelo aprobado o actualizando el firmware a la versión aprobada. Y un consejo para ventas: si un cliente quiere usar su propia ONT, comprada por su cuenta, la respuesta honesta es que puede funcionar a medias o no funcionar, aunque diga GPON en la caja.</p></div><div class="prose"><p>Volvamos a la reunión de Fibra Ejemplo. La decisión fue mandar a homologar la segunda marca, con todos los servicios del catálogo, y pedirle al fabricante nuevo una certificación BBF.247 y una versión de firmware probada contra la OLT de la central Norte antes de seguir hablando de precio. Las primeras 300 ONT de la segunda etapa serán de la marca de siempre; las siguientes, si la prueba sale bien, de las dos.</p><p>La idea con la que cierra este capítulo es la que debería estar en cada licitación: <b>que dos equipos digan el mismo estándar no basta: se prueba la pareja antes de instalar miles.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué una ONT GPON no funciona en un puerto XGS-PON?</summary><p>Porque usan colores de luz distintos (GPON baja en 1490 y sube en 1310 nm; XGS-PON, en 1577 y 1270 nm), otra velocidad y otra norma: la ONT no oye la luz del puerto ni el puerto la oye a ella.</p></details><details><summary>¿Qué es un puerto combo y para qué lo usa un operador?</summary><p>Un puerto de OLT con un láser GPON y uno XGS-PON en el mismo módulo, que atiende a las ONT de las dos variantes en la misma fibra. Sirve para pasar un barrio a XGS-PON sin cambiar todas las ONT a la vez.</p></details><details><summary>Una ONT de otra marca aparece en la lista de equipos nuevos de la OLT. ¿Qué capas de la norma ya funcionaron y cuál falta probar?</summary><p>Funcionaron la física y la de convergencia: la ONT oyó la luz y se presentó con su número de serie. Falta la de gestión: que la OLT pueda configurarla por OMCI con las piezas que usa para cada servicio.</p></details><details><summary>¿Por qué una ONT puede quedar «activa» y sin teléfono?</summary><p>Porque la activación la fija la norma, pero la configuración de la voz puede usar piezas opcionales o propias de la marca de la OLT que la ONT no conoce. La ONT rechaza esa parte y el resto funciona.</p></details><details><summary>¿Por qué se homologa un modelo con una versión de firmware concreta y no solo el modelo?</summary><p>Porque el comportamiento de la ONT, incluidas las piezas de OMCI que conoce, depende de su firmware. Otra versión del mismo modelo puede comportarse distinto.</p></details><details><summary>Da una ventaja y un costo de tener dos marcas de ONT.</summary><p>Ventaja: mejor precio por competencia y menos riesgo de abastecimiento o de una falla que afecte a toda la red. Costo: hay que homologar cada modelo, mantener la matriz de compatibilidad y capacitar a atención y campo en las dos.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un MIB y por qué la OLT le pide a la ONT que se lo «suba» antes de configurarla?<small>Pista: busca «OMCI MIB upload».</small></li><li>¿Qué es OpenOMCI y qué intenta resolver el proyecto VOLTHA con las ONT de distintas marcas?<small>Pista: busca «VOLTHA OpenOMCI».</small></li><li>¿Qué es una «ONU de terceros» (<i>third-party ONU</i>) y cómo la tratan los modos de interoperabilidad de algunas OLT?<small>Pista: busca «OLT interoperability mode third party ONU».</small></li><li>¿Qué es un <i>plugfest</i> y quién los organiza en la industria de banda ancha?<small>Pista: busca «Broadband Forum plugfest».</small></li><li>¿Qué diferencia hay entre la conformidad (<i>conformance</i>) y la interoperabilidad (<i>interoperability</i>) en una prueba de equipos?<small>Pista: busca «conformance testing vs interoperability testing».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/gpon/02-los-estandares.html" target="_blank" rel="noopener">GPON, XGS-PON y la familia PON, capítulo 2 del curso GPON <small>lectura</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.988" target="_blank" rel="noopener">Recomendación UIT-T G.988: OMCI (inglés) <small>norma</small></a><a class="vid" href="https://www.broadband-forum.org/testing-and-certification-programs/bbf-247-gpon-onu-certification" target="_blank" rel="noopener">Programa de certificación BBF.247 de ONT (Broadband Forum, inglés) <small>referencia</small></a><a class="vid" href="https://www.broadband-forum.org/pdfs/tr-255-1-0-0.pdf" target="_blank" rel="noopener">TR-255: plan de pruebas de interoperabilidad GPON (Broadband Forum, inglés) <small>norma</small></a><a class="vid" href="https://aaramirez.github.io/gestion-remota-de-equipos/06-varias-marcas-un-modelo.html" target="_blank" rel="noopener">Varias marcas, un modelo, capítulo 6 de Gestión remota de equipos <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const VN={g:'GPON',xg:'XG-PON',xgs:'XGS-PON',e:'EPON'};
+  const PN={g:'GPON',x:'XGS-PON',c:'combo'};
+  function evaluar(p,molt,v,mont,hom,acepta){
+    // cada paso: [estado, explicación]; estados: ok, med, no, na
+    const r={luz:null,act:null,aut:null,cfg:null,inet:null,voz:null,tv:null,ges:null};
+    const colG=(v==='g'||v==='e'),colX=(v==='xg'||v==='xgs');
+    const luzOk=(colG&&(p==='g'||p==='c'))||(colX&&(p==='x'||p==='c'));
+    const na=k=>{for(const x of k)r[x]=['na','no se llega a este paso'];};
+    if(!luzOk){r.luz=['no','La ONT '+VN[v]+' trabaja con otros colores de luz que el puerto '+PN[p]+': no oye la bajada y nadie oye su subida.'];na(['act','aut','cfg','inet','voz','tv','ges']);return {r,res:'no',tit:'No se activa: otra variante'};}
+    r.luz=['ok','Los colores coinciden: la ONT oye la luz del puerto.'];
+    if(v==='e'){r.act=['no','EPON usa los mismos colores que GPON, pero arma las tramas y reparte los turnos de otra manera: oye la luz y no entiende lo que dice.'];na(['aut','cfg','inet','voz','tv','ges']);return {r,res:'no',tit:'No se activa: mismo color, otro idioma'};}
+    r.act=['ok','Se presenta con su número de serie siguiendo la norma: la OLT la ve aparecer.'];
+    if(v==='xg')r.act=['med','Se activa, pero XG-PON sube a 2,5 Gbps y no a 10: el puerto la atiende a su velocidad.'];
+    const misma=mont===molt;
+    if(!misma&&!acepta){r.aut=['no','La OLT filtra por el identificador del fabricante del número de serie: la ve, pero se niega a autorizar una ONT de otra marca.'];na(['cfg','inet','voz','tv','ges']);return {r,res:'no',tit:'No se activa: la OLT no acepta esa marca'};}
+    r.aut=['ok',misma?'Misma marca: la OLT la autoriza sin vueltas.':'La OLT acepta ONT de otras marcas y la autoriza.'];
+    if(misma||hom){
+      r.cfg=['ok',misma?'La OLT usa piezas de OMCI que esta ONT conoce: son de la misma marca.':'El firmware homologado conoce todas las piezas de OMCI que usa esta OLT para sus servicios.'];
+      r.inet=['ok','Navega con su plan.'];r.voz=['ok','La línea se configura y se registra.'];r.tv=['ok','Los canales llegan y cambian rápido.'];r.ges=['ok','Tiene su canal de gestión y el ACS la encuentra.'];
+      const res=v==='xg'?'med':'ok';
+      return {r,res,tit:res==='ok'?'Se activa completa':'Se activa completa, a menor velocidad de subida'};
+    }
+    if(mont==='B'){
+      r.cfg=['med','La OLT arma la mayoría de las piezas, pero algunas le devuelven error.'];
+      r.inet=['ok','Internet usa piezas del núcleo de la norma: funciona.'];
+      r.ges=['ok','El canal de gestión hacia el ACS también usa piezas comunes.'];
+      r.tv=['med','Los canales llegan, pero el filtro de canales se configura distinto: algunos tardan en abrir.'];
+      r.voz=['no','La OLT configura la voz con una pieza propia de su marca, y esta ONT contesta «no conozco esa pieza».'];
+      return {r,res:'med',tit:'Se activa a medias: sin teléfono'};
+    }
+    r.cfg=['med','Muchas piezas fallan: el firmware de esta ONT no conoce varias de las que usa esta OLT.'];
+    r.inet=['med','Navega, pero la etiqueta de VLAN y la prioridad no quedan como dice el perfil: anda en modo simple y se nota en las horas pico.'];
+    r.voz=['no','La pieza de voz no existe en esta ONT: sin teléfono.'];
+    r.tv=['no','No se crea el canal de TV: sin televisión.'];
+    r.ges=['no','Nadie le configuró el canal de gestión: el ACS nunca la ve y atención no puede cambiar su Wi-Fi.'];
+    return {r,res:'med',tit:'Se activa a medias: solo Internet, y con problemas'};
+  }
+  const PASOS=[['luz','Luz'],['act','Activación'],['aut','Autorización'],['cfg','Configuración']];
+  const SERV=[['inet','Internet'],['voz','Voz'],['tv','TV'],['ges','Gestión (ACS)']];
+  const EST={ok:'funciona',med:'a medias',no:'falla',na:'—'};
+  function leer(){return [$('#o3a-puerto').value,$('#o3a-molt').value,$('#o3a-var').value,$('#o3a-mont').value,$('#o3a-hom').checked,$('#o3a-acepta').checked];}
+  function pintar(){
+    const a=leer(),e=evaluar(...a),r=e.r;
+    let h='';
+    h+='<rect x="10" y="20" width="110" height="64" rx="10" class="o3a-eq"/><text x="65" y="46" text-anchor="middle" class="o3a-t">OLT marca '+a[1]+'</text><text x="65" y="66" text-anchor="middle" class="o3a-s">puerto '+PN[a[0]]+'</text>';
+    h+='<rect x="560" y="20" width="110" height="64" rx="10" class="o3a-eq"/><text x="615" y="46" text-anchor="middle" class="o3a-t">ONT marca '+a[3]+'</text><text x="615" y="66" text-anchor="middle" class="o3a-s">'+VN[a[2]]+'</text>';
+    h+='<line x1="120" y1="52" x2="560" y2="52" class="o3a-fib"/>';
+    PASOS.forEach((s,i)=>{const x=125+i*110,st=r[s[0]][0];
+      h+='<rect x="'+x+'" y="30" width="100" height="44" rx="8" class="o3a-st '+st+'"/><text x="'+(x+50)+'" y="50" text-anchor="middle" class="o3a-t" style="font-size:12px">'+s[1]+'</text><text x="'+(x+50)+'" y="66" text-anchor="middle" class="o3a-s">'+EST[st]+'</text>';});
+    h+='<path d="M340 76 V110 M110 110 H590 M110 110 V124 M263 110 V124 M417 110 V124 M590 110 V124" class="o3a-ln"/>';
+    h+='<text x="350" y="104" class="o3a-s">servicios del plan</text>';
+    SERV.forEach((s,i)=>{const x=40+i*154,st=r[s[0]][0];
+      h+='<rect x="'+x+'" y="126" width="140" height="48" rx="8" class="o3a-st '+st+'"/><text x="'+(x+70)+'" y="148" text-anchor="middle" class="o3a-t">'+s[1]+'</text><text x="'+(x+70)+'" y="165" text-anchor="middle" class="o3a-s">'+EST[st]+'</text>';});
+    const vista={ok:'la ONT está activa y todo anda',med:'la ONT aparece activa, en línea y con buena potencia',no:'la ONT no aparece activa'}[e.res];
+    const cli={ok:'tiene todo lo que contrató',med:'le falta algo de lo que pagó, o anda mal en ciertas horas',no:'no tiene servicio'}[e.res];
+    h+='<text x="40" y="206" class="o3a-s">Lo que ve la central: '+vista+'.</text><text x="40" y="226" class="o3a-s">Lo que vive el cliente: '+cli+'.</text>';
+    $('#o3a-svg').innerHTML=h;
+    const lineas=PASOS.concat(SERV).filter(s=>r[s[0]][0]!=='na').map(s=>'<span><b>'+s[1]+':</b> '+r[s[0]][1]+'</span>').join('');
+    const cls=e.res==='ok'?'ok':'warn';
+    $('#o3a-out').innerHTML='<span class="'+cls+'">'+e.tit+'</span>'+lineas;
+    // tabla resumen
+    let t='<caption class="hint" style="caption-side:top;text-align:left">Con puerto '+PN[a[0]]+', OLT marca '+a[1]+(a[4]?', firmware homologado':'')+(a[5]?'':', OLT que solo acepta su marca')+':</caption><tr><th>ONT</th><th>Marca A</th><th>Marca B</th><th>Marca C</th></tr>';
+    ['g','xg','xgs','e'].forEach(v=>{t+='<tr><th>'+VN[v]+'</th>';['A','B','C'].forEach(m=>{const x=evaluar(a[0],a[1],v,m,a[4],a[5]);const act=(v===a[2]&&m===a[3])?' act':'';t+='<td class="'+x.res+act+'">'+({ok:'completa',med:'a medias',no:'no se activa'})[x.res]+'</td>';});t+='</tr>';});
+    $('#o3a-tab').innerHTML=t;
+  }
+  ['#o3a-puerto','#o3a-molt','#o3a-var','#o3a-mont','#o3a-hom','#o3a-acepta'].forEach(s=>$(s).addEventListener('change',pintar));
+  pintar();
+})();
+</script>
+</body>
+</html>

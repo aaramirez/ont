@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Wi-Fi · ONT: el equipo en casa del cliente · ONT: el equipo en casa del cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La cajita de la casa donde termina la fibra: tipos de ONT, cómo se activa y se autentica (número de serie y LOID), cómo la configura la OLT por OMCI, los servicios que entrega, el Wi-Fi y la red de la casa, y cómo se diagnostica una falla desde la casa del cliente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="wifi">
+<header class="topbar"><a class="brand" href="index.html"><b>ONT</b>: el equipo en casa del cliente</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 12</span><h1>El Wi-Fi de la ONT: bandas, canales y por qué no llegan los megas</h1><p class="lede">La fibra entrega 500 Mbps en la puerta de la ONT; el celular del dormitorio del fondo mide 60. Este capítulo sigue esos megas en el aire de la casa: qué radio tiene la ONT, qué cambian las generaciones y las bandas, cuánto se comen las paredes y los vecinos, qué tan rápido sabe hablar el equipo del cliente y cuándo un repetidor o una malla ayudan de verdad.</p></header>
+<section><div class="prose"><p>Cuatro meses después de la instalación, Carmen vuelve a llamar a Fibra Ejemplo. Esta vez no hay luces rojas ni teléfono mudo: «Pago 500 megas y mi hija, en su cuarto, no puede ver una clase en video. Hice la prueba de velocidad con mi celular y me dio 60».</p><p>Lucía, del centro de atención, mira los sistemas: la ONT de la casa 214 recibe buena luz, la sesión está abierta con su plan de 500 Mbps y la propia ONT, en una prueba desde adentro, mide casi 500 hacia Internet. La red entrega lo que Carmen paga. Los megas llegan hasta la caja blanca de la pared del frente. Lo que se pierde, se pierde después: en los diez metros de aire, dos paredes de ladrillo y un celular de 2019 que separan la ONT del cuarto del fondo.</p><p>Este capítulo trata de esos diez metros. El Wi-Fi en general, generación por generación, se explica en el <a href="https://aaramirez.github.io/telco/25-el-wi-fi-de-la-casa.html" target="_blank" rel="noopener">capítulo 25 de <i>Cómo funciona un telco</i></a>; aquí se mira desde la ONT: qué radio trae, dónde se instala, qué se puede ajustar y qué hay que explicarle al cliente.</p></div></section>
+<section><h2>Wi-Fi 5, 6, 6E y 7: qué cambia en la práctica</h2><div class="prose"><p><b>Wi-Fi</b> es el nombre comercial de las redes inalámbricas que siguen la familia de normas <b>IEEE 802.11</b>, del <b>IEEE</b> (<i>Institute of Electrical and Electronics Engineers</i>, instituto de ingenieros eléctricos y electrónicos). Cada pocos años sale una generación nueva, y la <b>Wi-Fi Alliance</b>, la asociación de fabricantes que certifica los equipos, les puso números para que nadie tenga que recordar las letras de la norma.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una sala de reuniones donde todos tienen que hablar por turnos con una sola persona, la ONT. Cada generación de Wi-Fi le enseña a esa sala un truco nuevo: hablar más rápido, usar una sala más grande, atender a varios en la misma frase o abrir una segunda puerta. Pero los trucos solo sirven si <b>los dos</b> los conocen: si el invitado no sabe el idioma nuevo, la conversación se hace en el viejo, por moderna que sea la sala.</p></div><div class="prose"><div class="tbl"><table><thead><tr><th>Generación</th><th>Norma</th><th>Año</th><th>Lo que trajo, en la práctica</th></tr></thead><tbody><tr><td>Wi-Fi 4</td><td>802.11n</td><td>2009</td><td>Varias antenas a la vez; todavía vive en televisores y equipos baratos</td></tr><tr><td>Wi-Fi 5</td><td>802.11ac</td><td>2013</td><td>La banda de 5 GHz y canales anchos: el primero que podía con cientos de megas</td></tr><tr><td>Wi-Fi 6</td><td>802.11ax</td><td>2019</td><td>Atender a muchos dispositivos a la vez y hablar más denso: pensado para la casa llena</td></tr><tr><td>Wi-Fi 6E</td><td>802.11ax en 6 GHz</td><td>2020</td><td>Lo mismo, en una banda nueva y vacía, donde el país la permite</td></tr><tr><td>Wi-Fi 7</td><td>802.11be</td><td>2024</td><td>Canales el doble de anchos y varias bandas a la vez para un mismo dispositivo</td></tr></tbody></table></div><p>Dos números de esa evolución explican casi todo lo que el cliente mide. El primero es <b>cuántas antenas</b> hablan a la vez. Cada antena del lado del router y del lado del dispositivo permite mandar un <b>flujo espacial</b> (<i>spatial stream</i>), una conversación paralela por el mismo canal; los celulares casi siempre tienen dos, las computadoras dos y los televisores baratos, una. El segundo es <b>qué tan denso se habla</b>: la <b>modulación</b> (<i>modulation</i>), la forma de escribir los bits en la onda de radio. Wi-Fi 5 escribe 8 bits por símbolo, Wi-Fi 6 llega a 10 y Wi-Fi 7 a 12, pero las modulaciones más densas solo funcionan cerca y sin ruido, como hablar rápido en voz baja.</p><p>La ONT de Carmen, de la marca A, es una ONT <b>Wi-Fi 6 «AX3000»</b>. Ese nombre comercial suma las velocidades máximas de sus dos radios, cada una con dos antenas: unos 574 Mbps en 2,4 GHz y unos 2.402 Mbps en 5 GHz con un canal de 160 MHz. Ningún dispositivo ve 3.000 Mbps: usa una banda a la vez, y de la velocidad de la radio a lo que mide una prueba de velocidad se pierde entre un tercio y la mitad en turnos, confirmaciones y cabeceras.</p></div><figure class="fig fig-comparacion" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:680px" role="img" aria-label="Comparación de cinco generaciones de Wi-Fi frente a un plan de 500 Mbps, con un celular de dos antenas cerca de la ONT. Wi-Fi 4 con 40 MHz: radio de 300 Mbps, prueba de unos 180. Wi-Fi 5 con 80 MHz: radio de 867, prueba de unos 520. Wi-Fi 6 con 80 MHz: radio de 1.201, prueba de unos 720. Wi-Fi 6E con 160 MHz en 6 GHz: radio de 2.402, prueba de unos 1.440, limitada por el plan o por el cable. Wi-Fi 7 con 320 MHz: radio de 5.765, prueba de unos 3.460. Una línea marca los 500 Mbps del plan y otra los 940 Mbps de un puerto de red de 1 Gbps.">
+<text x="20" y="28" class="t t-xs t-b t-m">GENERACIÓN</text><text x="230" y="28" class="t t-xs t-b t-m">MBPS CON UN CELULAR DE DOS ANTENAS, CERCA DE LA ONT</text>
+<line x1="230" y1="40" x2="230" y2="350" class="ln" style="stroke:var(--grid)"/><text x="230" y="368" text-anchor="middle" class="t t-s t-m">0</text>
+<line x1="365" y1="40" x2="365" y2="350" class="ln" style="stroke:var(--grid)"/><text x="365" y="368" text-anchor="middle" class="t t-s t-m">500</text>
+<line x1="500" y1="40" x2="500" y2="350" class="ln" style="stroke:var(--grid)"/><text x="500" y="368" text-anchor="middle" class="t t-s t-m">1.000</text>
+<line x1="635" y1="40" x2="635" y2="350" class="ln" style="stroke:var(--grid)"/><text x="635" y="368" text-anchor="middle" class="t t-s t-m">1.500</text>
+<line x1="770" y1="40" x2="770" y2="350" class="ln" style="stroke:var(--grid)"/><text x="770" y="368" text-anchor="middle" class="t t-s t-m">2.000</text>
+<line x1="905" y1="40" x2="905" y2="350" class="ln" style="stroke:var(--grid)"/><text x="905" y="368" text-anchor="middle" class="t t-s t-m">2.500</text>
+<text x="20" y="72" class="t t-b">Wi-Fi 4</text><text x="20" y="90" class="t t-s t-m">2,4 y 5 GHz · 40 MHz</text>
+<rect x="230" y="56" width="81" height="20" rx="3" class="c-enl" style="opacity:.55"/>
+<rect x="230" y="80" width="49" height="20" rx="3" class="c-enl" style="fill:var(--c-enl)"/>
+<text x="317" y="71" class="t t-s">radio: 300</text><text x="285" y="95" class="t t-s t-b">prueba: ~180</text>
+<text x="20" y="132" class="t t-b">Wi-Fi 5</text><text x="20" y="150" class="t t-s t-m">5 GHz · 80 MHz</text>
+<rect x="230" y="116" width="234" height="20" rx="3" class="c-enl" style="opacity:.55"/>
+<rect x="230" y="140" width="140" height="20" rx="3" class="c-enl" style="fill:var(--c-enl)"/>
+<text x="470" y="131" class="t t-s">radio: 867</text><text x="376" y="155" class="t t-s t-b">prueba: ~520</text>
+<text x="20" y="192" class="t t-b">Wi-Fi 6</text><text x="20" y="210" class="t t-s t-m">2,4 y 5 GHz · 80 MHz</text>
+<rect x="230" y="176" width="324" height="20" rx="3" class="c-enl" style="opacity:.55"/>
+<rect x="230" y="200" width="194" height="20" rx="3" class="c-enl" style="fill:var(--c-enl)"/>
+<text x="560" y="191" class="t t-s">radio: 1.201</text><text x="430" y="215" class="t t-s t-b">prueba: ~720</text>
+<text x="20" y="252" class="t t-b">Wi-Fi 6E</text><text x="20" y="270" class="t t-s t-m">6 GHz · 160 MHz</text>
+<rect x="230" y="236" width="649" height="20" rx="3" class="c-enl" style="opacity:.55"/>
+<rect x="230" y="260" width="389" height="20" rx="3" class="c-enl" style="fill:var(--c-enl)"/>
+<text x="885" y="251" class="t t-s">radio: 2.402</text><text x="625" y="275" class="t t-s t-b">prueba: ~1.441</text>
+<text x="20" y="312" class="t t-b">Wi-Fi 7</text><text x="20" y="330" class="t t-s t-m">6 GHz · 320 MHz</text>
+<rect x="230" y="296" width="675" height="20" rx="3" class="c-enl" style="opacity:.55"/>
+<rect x="230" y="320" width="675" height="20" rx="3" class="c-enl" style="fill:var(--c-enl)"/>
+<text x="895" y="311" text-anchor="end" class="t t-s t-b">radio: 5.765 (sigue) →</text><text x="895" y="335" text-anchor="end" class="t t-s t-b" style="fill:var(--card)">prueba: ~3.459 (sigue) →</text>
+<line x1="365" y1="40" x2="365" y2="352" class="ln s-warm" style="stroke-width:2.4"/><text x="369" y="388" class="t t-s t-b k-warm">plan de Carmen: 500</text>
+<line x1="484" y1="40" x2="484" y2="352" class="ln ln-d" style="stroke-width:2"/><text x="488" y="404" class="t t-s t-m">cable a 1 Gbps: ~940</text>
+<text x="20" y="404" class="t t-s t-m">Claro: velocidad de la radio. Oscuro: prueba de velocidad (~60 %).</text>
+</svg></div><figcaption><b>Cinco generaciones frente a un plan de 500 Mbps.</b> Una fila por generación, de Wi-Fi 4 a Wi-Fi 7, con un celular de dos antenas cerca de la ONT y sin vecinos. La barra clara es la velocidad máxima de la radio con el canal más ancho que suele usar esa generación en una casa; la barra oscura, lo que mediría una prueba de velocidad, alrededor del 60 % de la radio. La línea vertical roja marca los 500 Mbps del plan de Carmen y la gris, los 940 Mbps que entrega un puerto de red de 1 Gbps. Wi-Fi 4 no llega al plan ni pegado a la ONT; Wi-Fi 5 llega justo, y solo en las mejores condiciones; Wi-Fi 6 lo pasa con holgura cerca de la ONT; Wi-Fi 6E y 7 dejan el límite en el plan o en el cable. Debajo de cada nombre, la banda y el ancho de canal de la comparación.</figcaption></figure><div class="prose"><p>La consecuencia comercial es directa: <b>un plan de 500 Mbps necesita, como mínimo, una ONT Wi-Fi 6</b> para que el cliente pueda verlo en el aire, y un plan de 1 Gbps empieza a necesitar Wi-Fi 6E o 7, o un cable. Por eso los operadores revisan qué ONT entregan cuando suben las velocidades de sus planes: una ONT Wi-Fi 5 en un plan de 1 Gbps es un reclamo asegurado.</p></div></section>
+<section><h2>2,4 GHz, 5 GHz y 6 GHz: alcance frente a velocidad</h2><div class="prose"><p>El Wi-Fi usa tres porciones del espectro de radio, llamadas <b>bandas</b> (<i>bands</i>), que se nombran por su frecuencia en <b>GHz</b> (gigahercios). La ONT de Carmen tiene dos radios, una para 2,4 GHz y otra para 5 GHz, y las dos trabajan al mismo tiempo. La regla para recordar es una sola: <b>cuanto más alta la frecuencia, más velocidad y menos alcance</b>.</p><ul><li><b>2,4 GHz</b> atraviesa mejor las paredes y llega más lejos, pero es angosta: tiene espacio para tres canales que no se pisan. Además la comparten el Wi-Fi de todos los vecinos, el Bluetooth y los hornos de microondas. Es la banda de los equipos lejanos o viejos, y de los aparatos inteligentes de la casa (enchufes, cámaras, aspiradoras), que muchas veces solo la conocen.</li><li><b>5 GHz</b> es mucho más ancha: permite canales de 80 y 160 MHz (megahercios) y por eso da cientos de megas. A cambio, pierde más fuerza en cada pared. Es la banda donde un plan de 500 Mbps se puede notar.</li><li><b>6 GHz</b> es la más nueva, más ancha todavía y casi vacía, porque solo la usan equipos Wi-Fi 6E y 7. Es la de menos alcance: rinde en la misma habitación o la de al lado. Cada país decide si la habilita y cuánto de ella; la ONT y el celular la usan solo si los dos la tienen y el país la permite.</li></ul></div><figure class="fig fig-comparacion" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 330" style="min-width:680px" role="img" aria-label="Comparación del alcance de las tres bandas en una casa con paredes de ladrillo cada cuatro metros y medio. 6 GHz: más de 300 Mbps hasta unos 5 metros, entre 100 y 300 hasta 8, menos de 100 hasta 10 y sin conexión útil después. 5 GHz: más de 300 Mbps hasta unos 8 metros, entre 100 y 300 hasta 12, menos de 100 hasta 15 y sin conexión después. 2,4 GHz: entre 100 y 150 Mbps hasta unos 10 metros, menos de 100 hasta 18 y sin conexión después. Valores de ejemplo.">
+<line x1="312" y1="30" x2="312" y2="236" class="ln ln-d"/><text x="312" y="24" text-anchor="middle" class="t t-s t-m">pared</text>
+<line x1="474" y1="30" x2="474" y2="236" class="ln ln-d"/><text x="474" y="24" text-anchor="middle" class="t t-s t-m">pared</text>
+<line x1="636" y1="30" x2="636" y2="236" class="ln ln-d"/><text x="636" y="24" text-anchor="middle" class="t t-s t-m">pared</text>
+<line x1="798" y1="30" x2="798" y2="236" class="ln ln-d"/><text x="798" y="24" text-anchor="middle" class="t t-s t-m">pared</text>
+<text x="20" y="64" class="t t-b">6 GHz</text><text x="20" y="82" class="t t-s t-m">Wi-Fi 6E y 7</text>
+<rect x="150" y="44" width="180" height="44" style="fill:var(--c-red)"/>
+<rect x="330" y="44" width="108" height="44" style="fill:var(--c-red-s);stroke:var(--c-red)"/>
+<rect x="438" y="44" width="72" height="44" style="fill:var(--c-fis-s);stroke:var(--c-fis)"/>
+<rect x="510" y="44" width="360" height="44" style="fill:var(--grid)"/>
+<text x="20" y="130" class="t t-b">5 GHz</text><text x="20" y="148" class="t t-s t-m">la del plan</text>
+<rect x="150" y="110" width="288" height="44" style="fill:var(--c-red)"/>
+<rect x="438" y="110" width="144" height="44" style="fill:var(--c-red-s);stroke:var(--c-red)"/>
+<rect x="582" y="110" width="108" height="44" style="fill:var(--c-fis-s);stroke:var(--c-fis)"/>
+<rect x="690" y="110" width="180" height="44" style="fill:var(--grid)"/>
+<text x="20" y="196" class="t t-b">2,4 GHz</text><text x="20" y="214" class="t t-s t-m">la que más llega</text>
+<rect x="150" y="176" width="360" height="44" style="fill:var(--c-red-s);stroke:var(--c-red)"/>
+<rect x="510" y="176" width="288" height="44" style="fill:var(--c-fis-s);stroke:var(--c-fis)"/>
+<rect x="798" y="176" width="72" height="44" style="fill:var(--grid)"/>
+<text x="150" y="256" text-anchor="middle" class="t t-s t-m">0</text>
+<text x="222" y="256" text-anchor="middle" class="t t-s t-m">2</text>
+<text x="294" y="256" text-anchor="middle" class="t t-s t-m">4</text>
+<text x="366" y="256" text-anchor="middle" class="t t-s t-m">6</text>
+<text x="438" y="256" text-anchor="middle" class="t t-s t-m">8</text>
+<text x="510" y="256" text-anchor="middle" class="t t-s t-m">10</text>
+<text x="582" y="256" text-anchor="middle" class="t t-s t-m">12</text>
+<text x="654" y="256" text-anchor="middle" class="t t-s t-m">14</text>
+<text x="726" y="256" text-anchor="middle" class="t t-s t-m">16</text>
+<text x="798" y="256" text-anchor="middle" class="t t-s t-m">18</text>
+<text x="870" y="256" text-anchor="middle" class="t t-s t-m">20</text>
+<text x="510" y="274" text-anchor="middle" class="t t-s t-m">metros desde la ONT</text>
+<rect x="150" y="292" width="18" height="14" style="fill:var(--c-red)"/><text x="174" y="304" class="t t-s">más de 300 Mbps</text>
+<rect x="320" y="292" width="18" height="14" style="fill:var(--c-red-s);stroke:var(--c-red)"/><text x="344" y="304" class="t t-s">100 a 300</text>
+<rect x="490" y="292" width="18" height="14" style="fill:var(--c-fis-s);stroke:var(--c-fis)"/><text x="514" y="304" class="t t-s">menos de 100</text>
+<rect x="660" y="292" width="18" height="14" style="fill:var(--grid)"/><text x="684" y="304" class="t t-s">sin conexión útil</text>
+<text x="480" y="326" text-anchor="middle" class="t t-s t-m">Celular moderno de dos antenas. Valores de ejemplo: cada casa y cada material cambian las distancias.</text></svg></div><figcaption><b>Hasta dónde llega cada banda dentro de una casa.</b> Tres barras horizontales, una por banda, con la distancia a la ONT en metros abajo, en una casa con paredes de ladrillo cada cuatro o cinco metros. El color de cada tramo es la velocidad que mediría un celular moderno ahí: oscuro, más de 300 Mbps; medio, entre 100 y 300; claro, menos de 100; gris, sin conexión útil. La de 6 GHz es la más rápida cerca y la primera que se corta; la de 5 GHz da cientos de megas hasta la segunda pared; la de 2,4 GHz nunca pasa de unos 150 Mbps, pero sigue llegando cuando las otras dos ya se cortaron. Los valores son de ejemplo; en cada casa cambian.</figcaption></figure><div class="prose"><p>Si las dos bandas de la ONT tienen el mismo nombre de red, el celular no elige: elige la ONT. A esa función se le dice <b>separación de bandas</b> (<i>band steering</i>): la ONT empuja a cada dispositivo hacia la banda que más le conviene, a los cercanos y modernos hacia 5 GHz y a los lejanos o viejos hacia 2,4. Es cómoda para el cliente, que ve una sola red, pero a veces se equivoca: deja un celular en 2,4 GHz porque se conectó desde la puerta de calle y nunca lo vuelve a mirar. Algunos operadores prefieren dos nombres, como <code>Carmen-214</code> y <code>Carmen-214-5G</code>, para que el cliente sepa en qué banda está; otros prefieren uno solo. No hay una respuesta correcta: es una decisión de producto.</p></div></section>
+<section><h2>Canales, ancho de canal e interferencia de los vecinos</h2><div class="prose"><p>Dentro de cada banda, el aire se reparte en <b>canales</b> (<i>channels</i>), como los carriles de una autopista. Un canal básico ocupa 20 MHz. En 2,4 GHz hay trece canales numerados, pero están tan juntos que se pisan: solo el <b>1, el 6 y el 11</b> no se tocan entre sí. En 5 GHz hay más de veinte canales de 20 MHz que no se pisan, y se pueden juntar de a dos, de a cuatro o de a ocho para formar un <b>canal ancho</b> (<i>wide channel</i>) de 40, 80 o 160 MHz. Duplicar el ancho duplica, en teoría, la velocidad.</p><p>El problema son los vecinos. El Wi-Fi tiene una regla de cortesía: <b>antes de hablar, escucha</b>, y si alguien está usando el canal, espera. Si la red de Carmen y la del vecino de la casa 213 comparten canal, se turnan, y cada una tiene menos tiempo de aire. Si están en canales que se pisan a medias, como el 3 y el 6 en 2,4 GHz, es peor: no se reconocen como red sino como ruido, y los paquetes se dañan y hay que repetirlos. A todo eso se le llama <b>interferencia</b> (<i>interference</i>).</p></div><figure class="fig fig-esquema" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:680px" role="img" aria-label="Esquema de canales y vecinos. Arriba, la banda de 2,4 GHz con trece canales de 20 MHz dibujados como arcos que se pisan; los canales 1, 6 y 11 no se tocan; un vecino en el canal 3 se pisa a medias con el 1 y con el 6. Abajo, ocho canales de 20 MHz de la banda de 5 GHz, del 36 al 64, agrupados en dos canales de 80 MHz o en uno de 160 MHz; los del 52 al 64 deben ceder ante radares (DFS). Hay vecinos en los canales 44, 52 y 60: la red de Carmen en 80 MHz, del 36 al 48, choca con uno; en 160 MHz choca con los tres.">
+<defs><marker id="o83-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-b">Banda de 2,4 GHz: trece canales que se pisan</text>
+<path d="M70 170 Q175 -30 281 170" class="ln s-enl" style="stroke-width:3"/>
+<text x="175" y="188" text-anchor="middle" class="t t-s k-enl t-b">1</text>
+<path d="M118 170 Q223 10 329 170" class="ln" style="stroke:var(--line);stroke-width:1.4"/>
+<text x="223" y="188" text-anchor="middle" class="t t-s t-m">2</text>
+<path d="M166 170 Q271 -30 377 170" class="ln s-warm" style="stroke-width:2.6;stroke-dasharray:6 4"/>
+<text x="271" y="188" text-anchor="middle" class="t t-s k-warm t-b">3</text>
+<path d="M214 170 Q319 10 425 170" class="ln" style="stroke:var(--line);stroke-width:1.4"/>
+<text x="319" y="188" text-anchor="middle" class="t t-s t-m">4</text>
+<path d="M262 170 Q367 10 473 170" class="ln" style="stroke:var(--line);stroke-width:1.4"/>
+<text x="367" y="188" text-anchor="middle" class="t t-s t-m">5</text>
+<path d="M310 170 Q415 -30 521 170" class="ln s-enl" style="stroke-width:3"/>
+<text x="415" y="188" text-anchor="middle" class="t t-s k-enl t-b">6</text>
+<path d="M358 170 Q463 10 569 170" class="ln" style="stroke:var(--line);stroke-width:1.4"/>
+<text x="463" y="188" text-anchor="middle" class="t t-s t-m">7</text>
+<path d="M406 170 Q511 10 617 170" class="ln" style="stroke:var(--line);stroke-width:1.4"/>
+<text x="511" y="188" text-anchor="middle" class="t t-s t-m">8</text>
+<path d="M454 170 Q559 10 665 170" class="ln" style="stroke:var(--line);stroke-width:1.4"/>
+<text x="559" y="188" text-anchor="middle" class="t t-s t-m">9</text>
+<path d="M502 170 Q607 10 713 170" class="ln" style="stroke:var(--line);stroke-width:1.4"/>
+<text x="607" y="188" text-anchor="middle" class="t t-s t-m">10</text>
+<path d="M550 170 Q655 -30 761 170" class="ln s-enl" style="stroke-width:3"/>
+<text x="655" y="188" text-anchor="middle" class="t t-s k-enl t-b">11</text>
+<path d="M598 170 Q703 10 809 170" class="ln" style="stroke:var(--line);stroke-width:1.4"/>
+<text x="703" y="188" text-anchor="middle" class="t t-s t-m">12</text>
+<path d="M646 170 Q751 10 857 170" class="ln" style="stroke:var(--line);stroke-width:1.4"/>
+<text x="751" y="188" text-anchor="middle" class="t t-s t-m">13</text>
+<line x1="40" y1="170" x2="920" y2="170" class="ln"/>
+<text x="271" y="62" text-anchor="middle" class="t t-s t-b k-warm">vecino en el 3</text>
+<text x="700" y="210" class="t t-s t-m">solo 1, 6 y 11 no se tocan</text>
+<text x="20" y="250" class="t t-b">Banda de 5 GHz (un trozo): canales que se juntan</text>
+<rect x="60" y="266" width="101" height="30" rx="4" class="caja"/><text x="110" y="286" text-anchor="middle" class="t t-s t-b">36</text>
+<rect x="165" y="266" width="101" height="30" rx="4" class="caja"/><text x="216" y="286" text-anchor="middle" class="t t-s t-b">40</text>
+<rect x="270" y="266" width="101" height="30" rx="4" class="caja"/><text x="320" y="286" text-anchor="middle" class="t t-s t-b">44</text>
+<rect x="270" y="300" width="101" height="22" rx="4" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="320" y="315" text-anchor="middle" class="t t-s k-warm">vecino</text>
+<rect x="375" y="266" width="101" height="30" rx="4" class="caja"/><text x="426" y="286" text-anchor="middle" class="t t-s t-b">48</text>
+<rect x="480" y="266" width="101" height="30" rx="4" class="caja"/><text x="530" y="286" text-anchor="middle" class="t t-s t-b">52</text>
+<rect x="480" y="300" width="101" height="22" rx="4" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="530" y="315" text-anchor="middle" class="t t-s k-warm">vecino</text>
+<rect x="585" y="266" width="101" height="30" rx="4" class="caja"/><text x="636" y="286" text-anchor="middle" class="t t-s t-b">56</text>
+<rect x="690" y="266" width="101" height="30" rx="4" class="caja"/><text x="740" y="286" text-anchor="middle" class="t t-s t-b">60</text>
+<rect x="690" y="300" width="101" height="22" rx="4" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="740" y="315" text-anchor="middle" class="t t-s k-warm">vecino</text>
+<rect x="795" y="266" width="101" height="30" rx="4" class="caja"/><text x="846" y="286" text-anchor="middle" class="t t-s t-b">64</text>
+<text x="690" y="342" text-anchor="middle" class="t t-s t-m">52 a 64: ceden ante radares (DFS)</text>
+<rect x="60" y="354" width="416" height="32" rx="5" class="d-casa" style="stroke-width:2"/><text x="270" y="375" text-anchor="middle" class="t t-s t-b">red de Carmen en 80 MHz: choca con 1 vecino</text>
+<rect x="480" y="354" width="416" height="32" rx="5" class="caja ln-d"/><text x="690" y="375" text-anchor="middle" class="t t-s t-m">otro canal de 80 MHz</text>
+<rect x="60" y="396" width="836" height="32" rx="5" class="c-fis" style="opacity:.9"/><text x="480" y="417" text-anchor="middle" class="t t-s t-b">la misma red en 160 MHz: el doble de ancho, pero choca con 3 vecinos</text>
+<text x="480" y="456" text-anchor="middle" class="t t-s t-m">Más ancho es más rápido solo si el aire está libre. Los números de canal son los de la norma.</text></svg></div><figcaption><b>Canales y vecinos.</b> Arriba, la banda de 2,4 GHz: cada arco es un canal de 20 MHz, del 1 al 13. Los canales 1, 6 y 11, en color, no se tocan; el vecino en el canal 3, en rojo, se pisa a medias con el 1 y con el 6. Abajo, un trozo de la banda de 5 GHz: ocho canales de 20 MHz que no se pisan, agrupados de a cuatro en un canal de 80 MHz o de a ocho en uno de 160. La red de Carmen en 80 MHz, en verde azulado, choca con un solo vecino; si se ensancha a 160 MHz, choca con tres. Más ancho es más rápido solo si el aire está libre.</figcaption></figure><div class="prose"><p>En el barrio de Carmen, de casas separadas, los vecinos se oyen poco y casi siempre en 2,4 GHz. En un edificio de departamentos, el aire de 5 GHz puede tener diez redes, y ahí un canal de 160 MHz se vuelve contraproducente: choca con todos. Bajar a 80 o a 40 MHz, en un canal sin vecinos fuertes, suele dar más velocidad real que el canal más ancho. Las ONT eligen canal solas al encenderse, con la <b>selección automática de canal</b> (<i>auto channel</i>), y algunas la repiten cada cierto tiempo. Funciona razonablemente bien, pero a veces se queda con un canal que estaba libre a las tres de la mañana y se llena a las nueve de la noche.</p><p>En 5 GHz hay además un grupo de canales que el Wi-Fi comparte con radares meteorológicos y de aeropuertos. En esos canales, la ONT tiene que escuchar antes si hay un radar y, si detecta uno, abandonar el canal de inmediato. A esa obligación se le llama <b>DFS</b> (<i>Dynamic Frequency Selection</i>, selección dinámica de frecuencia). Por eso, de vez en cuando, el Wi-Fi de 5 GHz de una casa desaparece unos segundos y vuelve en otro canal.</p></div></section>
+<section><h2>Paredes, pisos y dónde se instala la ONT</h2><div class="prose"><p>Cada metro de distancia y cada obstáculo le quitan fuerza a la señal. La fuerza que recibe un dispositivo se mide en <b>dBm</b> (decibelios referidos a un milivatio), una escala con números negativos donde más cerca de cero es mejor: −40 dBm es estar al lado de la ONT, −65 alcanza para video, −75 es una señal débil y por debajo de −80 la conexión se corta. Las pérdidas se suman en <b>dB</b> (decibelios), y cada 3 dB de pérdida es la mitad de la potencia.</p><div class="tbl"><table><thead><tr><th>Obstáculo</th><th>Pérdida aproximada en 5 GHz</th></tr></thead><tbody><tr><td>Pared de yeso o madera</td><td>3 a 5 dB</td></tr><tr><td>Pared de ladrillo</td><td>10 a 12 dB</td></tr><tr><td>Pared o losa de hormigón</td><td>15 a 20 dB o más</td></tr><tr><td>Puerta de metal, espejo, refrigerador</td><td>Más de 20 dB: casi una pared de radio</td></tr><tr><td>Un mueble cerrado alrededor de la ONT</td><td>5 a 10 dB, en todas las direcciones</td></tr></tbody></table></div><p>En 2,4 GHz las pérdidas son menores, más o menos dos tercios de esos valores; en 6 GHz, algo mayores. Los números cambian con cada material y cada casa: sirven para comparar, no para calcular al decibelio.</p><p>El problema de fondo es que <b>la ONT se instala donde entra la fibra</b>, y la fibra entra por donde le conviene a la acometida: la pared del frente, junto a la puerta, al lado del medidor de luz. Casi nunca es el centro de la casa. Y una ONT en una esquina gasta la mitad de su señal en la calle. La casa de Carmen es el caso típico: la ONT quedó en la pared del frente de la sala, y el cuarto de su hija está al fondo, detrás de tres paredes de ladrillo.</p></div><figure class="fig fig-esquema" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:680px" role="img" aria-label="Esquema de la casa de Carmen vista desde arriba, con la ONT en dos lugares y la velocidad que mediría un celular moderno en 5 GHz en cada habitación, con paredes de ladrillo. Con la ONT en la pared del frente de la sala: sala, cocina y pasillo a 500 Mbps; dormitorio 1 a unos 170; dormitorio 2, baño y cuarto del fondo a unos 35. Con la ONT en el pasillo central: casi todas las habitaciones a 500 Mbps, el dormitorio 2 a unos 170 y el cuarto del fondo a unos 350. Moverla costó unos ocho metros más de fibra por dentro de la casa.">
+<text x="20" y="30" class="t t-b">ONT en la pared del frente (donde entró la fibra)</text>
+<rect x="20" y="50" width="168" height="140" style="fill:var(--c-red);stroke:var(--ink);stroke-width:2"/>
+<text x="104" y="116" text-anchor="middle" class="t t-s" style="fill:var(--card)">Sala</text>
+<text x="104" y="132" text-anchor="middle" class="t t-s t-b" style="fill:var(--card)">500 Mbps</text>
+<rect x="20" y="190" width="168" height="112" style="fill:var(--c-red);stroke:var(--ink);stroke-width:2"/>
+<text x="104" y="242" text-anchor="middle" class="t t-s" style="fill:var(--card)">Cocina</text>
+<text x="104" y="258" text-anchor="middle" class="t t-s t-b" style="fill:var(--card)">500 Mbps</text>
+<rect x="188" y="50" width="56" height="252" style="fill:var(--c-red);stroke:var(--ink);stroke-width:2"/>
+<text x="216" y="102" text-anchor="middle" class="t t-s" style="fill:var(--card)">Pasi.</text>
+<text x="216" y="118" text-anchor="middle" class="t t-s t-b" style="fill:var(--card)">500 Mbps</text>
+<rect x="244" y="50" width="112" height="126" style="fill:var(--c-red-s);stroke:var(--ink);stroke-width:2"/>
+<text x="300" y="109" text-anchor="middle" class="t t-s" style="fill:var(--ink)">Dormitorio 1</text>
+<text x="300" y="125" text-anchor="middle" class="t t-s t-b" style="fill:var(--ink)">173 Mbps</text>
+<rect x="356" y="50" width="84" height="126" style="fill:var(--c-fis-s);stroke:var(--ink);stroke-width:2"/>
+<text x="398" y="109" text-anchor="middle" class="t t-s" style="fill:var(--ink)">Dormitorio 2</text>
+<text x="398" y="125" text-anchor="middle" class="t t-s t-b" style="fill:var(--ink)">35 Mbps</text>
+<rect x="244" y="176" width="70" height="126" style="fill:var(--c-fis-s);stroke:var(--ink);stroke-width:2"/>
+<text x="279" y="235" text-anchor="middle" class="t t-s" style="fill:var(--ink)">Baño.</text>
+<text x="279" y="251" text-anchor="middle" class="t t-s t-b" style="fill:var(--ink)">35 Mbps</text>
+<rect x="314" y="176" width="126" height="126" style="fill:var(--c-fis-s);stroke:var(--ink);stroke-width:2"/>
+<text x="377" y="235" text-anchor="middle" class="t t-s" style="fill:var(--ink)">Cuarto del fondo</text>
+<text x="377" y="251" text-anchor="middle" class="t t-s t-b" style="fill:var(--ink)">35 Mbps</text>
+<rect x="19" y="111" width="18" height="18" rx="3" style="fill:var(--warm);stroke:var(--card);stroke-width:2"/>
+<text x="40" y="108" class="t t-s t-b k-warm">ONT</text>
+<text x="495" y="30" class="t t-b">ONT en el pasillo central, en alto</text>
+<rect x="495" y="50" width="168" height="140" style="fill:var(--c-red);stroke:var(--ink);stroke-width:2"/>
+<text x="579" y="116" text-anchor="middle" class="t t-s" style="fill:var(--card)">Sala</text>
+<text x="579" y="132" text-anchor="middle" class="t t-s t-b" style="fill:var(--card)">500 Mbps</text>
+<rect x="495" y="190" width="168" height="112" style="fill:var(--c-red);stroke:var(--ink);stroke-width:2"/>
+<text x="579" y="242" text-anchor="middle" class="t t-s" style="fill:var(--card)">Cocina</text>
+<text x="579" y="258" text-anchor="middle" class="t t-s t-b" style="fill:var(--card)">500 Mbps</text>
+<rect x="663" y="50" width="56" height="252" style="fill:var(--c-red);stroke:var(--ink);stroke-width:2"/>
+<text x="691" y="102" text-anchor="middle" class="t t-s" style="fill:var(--card)">Pasi.</text>
+<text x="691" y="118" text-anchor="middle" class="t t-s t-b" style="fill:var(--card)">500 Mbps</text>
+<rect x="719" y="50" width="112" height="126" style="fill:var(--c-red);stroke:var(--ink);stroke-width:2"/>
+<text x="775" y="109" text-anchor="middle" class="t t-s" style="fill:var(--card)">Dormitorio 1</text>
+<text x="775" y="125" text-anchor="middle" class="t t-s t-b" style="fill:var(--card)">500 Mbps</text>
+<rect x="831" y="50" width="84" height="126" style="fill:var(--c-red-s);stroke:var(--ink);stroke-width:2"/>
+<text x="873" y="109" text-anchor="middle" class="t t-s" style="fill:var(--ink)">Dormitorio 2</text>
+<text x="873" y="125" text-anchor="middle" class="t t-s t-b" style="fill:var(--ink)">173 Mbps</text>
+<rect x="719" y="176" width="70" height="126" style="fill:var(--c-red);stroke:var(--ink);stroke-width:2"/>
+<text x="754" y="235" text-anchor="middle" class="t t-s" style="fill:var(--card)">Baño.</text>
+<text x="754" y="251" text-anchor="middle" class="t t-s t-b" style="fill:var(--card)">500 Mbps</text>
+<rect x="789" y="176" width="126" height="126" style="fill:var(--c-red);stroke:var(--ink);stroke-width:2"/>
+<text x="852" y="235" text-anchor="middle" class="t t-s" style="fill:var(--card)">Cuarto del fondo</text>
+<text x="852" y="251" text-anchor="middle" class="t t-s t-b" style="fill:var(--card)">346 Mbps</text>
+<rect x="682" y="167" width="18" height="18" rx="3" style="fill:var(--warm);stroke:var(--card);stroke-width:2"/>
+<text x="703" y="164" class="t t-s t-b k-warm">ONT</text>
+<text x="20" y="330" class="t t-s t-m">la fibra entra por el frente</text>
+<text x="495" y="330" class="t t-s t-m">unos 8 m más de fibra por dentro de la casa</text>
+<rect x="20" y="350" width="18" height="14" style="fill:var(--c-red);stroke:var(--line)"/><text x="44" y="362" class="t t-s">más de 300 Mbps</text>
+<rect x="190" y="350" width="18" height="14" style="fill:var(--c-red-s);stroke:var(--line)"/><text x="214" y="362" class="t t-s">100 a 300</text>
+<rect x="360" y="350" width="18" height="14" style="fill:var(--c-fis-s);stroke:var(--line)"/><text x="384" y="362" class="t t-s">20 a 100</text>
+<text x="480" y="390" text-anchor="middle" class="t t-s t-m">Celular Wi-Fi 6 de dos antenas, 5 GHz, paredes de ladrillo, plan de 500 Mbps. El mismo modelo del laboratorio.</text></svg></div><figcaption><b>La casa de Carmen con la ONT en dos lugares.</b> Dos planos iguales, vistos desde arriba: sala y cocina al frente, un pasillo en el medio y tres dormitorios y un baño al fondo. Cada habitación está pintada con la velocidad que mediría un celular moderno en 5 GHz. A la izquierda, la ONT donde entró la fibra, en la pared del frente: la sala, la cocina y el pasillo reciben los 500 Mbps del plan, pero el cuarto del fondo, detrás de tres paredes de ladrillo, queda en unos 35 Mbps. A la derecha, la ONT en el pasillo central, en alto: ninguna habitación queda a más de dos paredes, la mayoría recibe el plan completo y todas superan los 150 Mbps. Entre los dos planos, lo que costó moverla: unos ocho metros más de cable de fibra por dentro de la casa.</figcaption></figure><div class="prose"><p>Hay tres maneras de corregirlo, y conviene decidirlas <b>en la instalación</b>, porque después cuestan una visita:</p><ol class="steps"><li><span><b>Llevar la fibra más adentro.</b> El técnico puede pasar el latiguillo o la fibra interior por un ducto o por el zócalo hasta un punto central, y dejar la ONT ahí. Cuesta unos minutos y unos metros de cable más, y es la solución más barata a largo plazo.</span></li><li><span><b>Dejar la ONT en la entrada y poner un punto de acceso en el centro</b>, unido a la ONT por un cable de red. El punto de acceso da el Wi-Fi donde hace falta.</span></li><li><span><b>Ubicar bien la ONT dentro de la habitación.</b> En alto, a la vista y fuera de muebles; nunca dentro de un mueble de metal, detrás del televisor ni en el piso. Parece poco, pero un mueble cerrado puede costar tantos dB como una pared.</span></li></ol><p>Hay un detalle más que el técnico debe explicar: <b>las antenas internas de la ONT radian mejor hacia los costados que hacia arriba o hacia abajo</b>. Una ONT pegada al techo de la planta baja da peor señal al piso de arriba que una colocada a media altura en la escalera. En casas de dos pisos, la losa de hormigón entre plantas es, casi siempre, el obstáculo más grande.</p><p>Mueve tú la ONT por la casa de Carmen y mira qué pasa en cada habitación.</p></div><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Plano de la casa</h3></div><p class="hint">Elige dónde instalar la ONT, la banda y el material de las paredes, y mira la señal y la velocidad real que mediría un celular moderno en cada habitación. Después agrega un repetidor o un nodo de malla, elige dónde va y compara: el repetidor llega más lejos, pero ¿cuánto se pierde en el camino?</p><style>
+[id="08-lab-1"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="08-lab-1"] svg .o8a-t{font-size:13px}
+[id="08-lab-1"] svg .o8a-tb{font-size:14px;font-weight:700}
+[id="08-lab-1"] svg .o8a-wall{stroke:var(--ink);stroke-width:3}
+[id="08-lab-1"] svg .o8a-ont{fill:var(--warm);stroke:var(--card);stroke-width:2}
+[id="08-lab-1"] svg .o8a-ext{fill:var(--card);stroke:var(--ink);stroke-width:3}
+[id="08-lab-1"] svg .o8a-cab{stroke:var(--muted);stroke-width:2.5;stroke-dasharray:2 4;fill:none}
+[id="08-lab-1"] svg .o8a-air{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5;fill:none}
+[id="08-lab-1"] .o8a-sel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px 14px}
+[id="08-lab-1"] .o8a-sel label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="08-lab-1"] .o8a-sel select{font:500 .9rem var(--f-display);padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);max-width:100%}
+[id="08-lab-1"] .o8a-ley{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 .82rem var(--f-display);color:var(--muted)}
+[id="08-lab-1"] .o8a-ley i{display:inline-block;width:14px;height:12px;border:1px solid var(--line);vertical-align:-1px;margin-right:5px}
+[id="08-lab-1"] table td,[id="08-lab-1"] table th{padding:4px 8px;font-size:.86rem}
+</style>
+<div class="o8a-sel">
+  <label>Dónde se instala la ONT
+    <select id="o8a-pos">
+      <option value="frente">Pared del frente de la sala (donde entró la fibra)</option>
+      <option value="tv">Detrás del televisor de la sala</option>
+      <option value="mueble">Dentro de un mueble metálico de la cocina</option>
+      <option value="pasillo">Pasillo central, en alto</option>
+    </select></label>
+  <label>Paredes
+    <select id="o8a-mat">
+      <option value="yeso">Yeso o madera</option>
+      <option value="ladrillo" selected>Ladrillo</option>
+      <option value="hormigon">Hormigón</option>
+    </select></label>
+  <label>Para llegar más lejos
+    <select id="o8a-ext">
+      <option value="no">Nada</option>
+      <option value="rep">Repetidor simple</option>
+      <option value="mesh">Nodo de malla, retorno por radio</option>
+      <option value="cable">Nodo de malla, retorno por cable</option>
+    </select></label>
+  <label>Dónde va el repetidor o el nodo
+    <select id="o8a-exp">
+      <option value="pasillo">Pasillo</option>
+      <option value="dorm1">Dormitorio 1</option>
+      <option value="fondo">Cuarto del fondo</option>
+    </select></label>
+</div>
+<div class="btns" role="group" aria-label="Banda">
+  <button type="button" data-b="2.4" aria-pressed="false">2,4 GHz</button>
+  <button type="button" data-b="5" aria-pressed="true">5 GHz</button>
+  <button type="button" data-b="6" aria-pressed="false">6 GHz</button>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o8a-svg" viewBox="0 0 640 400" role="img" aria-label="Plano de la casa de Carmen visto desde arriba, con cada habitación pintada según la velocidad que mediría un celular moderno"></svg></div>
+<div class="o8a-ley"><span><i style="background:var(--c-red)"></i>300 Mbps o más</span><span><i style="background:var(--c-red-s)"></i>100 a 300</span><span><i style="background:var(--c-fis-s)"></i>20 a 100</span><span><i style="background:var(--warm-soft)"></i>menos de 20</span><span>■ naranja: la ONT · ○ círculo: repetidor o nodo</span></div>
+<div class="readout texto" id="o8a-out" aria-live="polite"></div>
+<div class="tbl"><table><thead><tr><th>Habitación</th><th class="num">Señal (dBm)</th><th>Le llega por</th><th class="num">Mbps reales</th></tr></thead><tbody id="o8a-tab"></tbody></table></div>
+<p class="hint">Modelo simplificado: celular Wi-Fi 6 de dos antenas (Wi-Fi 6E para 6 GHz), plan de 500 Mbps, sin vecinos. La velocidad real es el 60 % de la velocidad de la radio. Las pérdidas de pared y distancia son valores de ejemplo.</p></div></section>
+<section><h2>El plan de 500 Mbps y el celular de hace cinco años</h2><div class="prose"><p>Supón que la ONT de Carmen está bien ubicada, con buena señal en todas las habitaciones. ¿Mide 500 su celular? Todavía no necesariamente. Falta la última pieza, que casi nadie mira: <b>el dispositivo del cliente</b>.</p><p>La conversación entre la ONT y el celular va siempre a la velocidad <b>del que sabe menos</b>. La ONT Wi-Fi 6 de Carmen, con un celular Wi-Fi 5 de dos antenas, habla Wi-Fi 5 de dos antenas. Y no solo eso: muchos celulares de gama media de hace cinco años usan canales de 80 MHz como máximo, aunque la ONT ofrezca 160. Con todo a favor, ese celular conecta a unos 867 Mbps de radio y mide, en una prueba de velocidad pegado a la ONT, entre 500 y 550. Con una pared en el medio, la modulación baja y mide unos 300; con los vecinos ocupando el canal, 150 o 200. El plan de Carmen está entero en la ONT, pero su celular no tiene cómo verlo.</p><p>El recorrido completo, desde los 500 Mbps del plan hasta lo que mide el cliente, se resta en este orden:</p><ol class="steps"><li><span><b>El dispositivo</b>: qué generación habla, cuántas antenas tiene y qué ancho de canal acepta. Fija el techo.</span></li><li><span><b>La señal</b>: cuánto aire y cuántas paredes hay entre el dispositivo y la ONT. Con menos señal, la modulación baja y el techo se achica.</span></li><li><span><b>El costo del aire</b>: turnos, confirmaciones y cabeceras. De la velocidad de la radio llega a la aplicación entre un 60 y un 70 %.</span></li><li><span><b>Los vecinos y los demás dispositivos de la casa</b>, que comparten el tiempo de aire del canal.</span></li><li><span><b>El plan</b>, que pone el techo final: ni el mejor Wi-Fi da más de 500 si el plan es de 500.</span></li></ol><p>Un caso aparte son los televisores y los aparatos baratos: muchos tienen una sola antena y solo Wi-Fi 4 o Wi-Fi 5. Un televisor con Wi-Fi 5 de una antena conecta, en el mejor caso, a 433 Mbps de radio, y mide unos 250. Para una película en 4K, que necesita unos 25 Mbps, sobra. Para la prueba de velocidad del cliente, parece un plan roto.</p><p>Por eso, antes de culpar a la fibra o a la ONT, <b>la única forma de medir el plan es con un cable</b>, o con la prueba que hace la propia ONT desde adentro. Un cable de red categoría 5e o superior en un puerto de 1 Gbps mide entre 900 y 940 Mbps, así que un plan de 500 se ve completo. Si el cable da 500 y el Wi-Fi da 60, la red está bien y el problema está en el aire o en el dispositivo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>¿Qué tan rápido habla tu dispositivo con la ONT, habitación por habitación?</h3></div><p>Vas a leer la generación, la banda, la señal y la velocidad del enlace de tu computadora con el Wi-Fi de tu casa, en dos lugares distintos, y compararlas con una prueba de velocidad. Solo se lee: no cambia nada.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac">macOS</button><button type="button" role="tab" data-so="linux">Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>netsh wlan show interfaces</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac"><div class="cmd-l"><code>system_profiler SPAirPortDataType</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="linux"><div class="cmd-l"><code>iw dev</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>nmcli -f IN-USE,SSID,CHAN,RATE,SIGNAL dev wifi list</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Junto al router, anota tres datos: el tipo de radio (<i>Radio type</i> o <i>PHY Mode</i>: 802.11ac es Wi-Fi 5 y 802.11ax, Wi-Fi 6), el canal y la velocidad del enlace (<i>Receive rate</i>, <i>Transmit Rate</i> o <code>RATE</code>, en Mbps). En Windows, la señal aparece en porcentaje y además el <code>Rssi</code> en dBm.</span></li><li><span>Haz una prueba en <a href="https://speed.cloudflare.com/" target="_blank" rel="noopener">speed.cloudflare.com</a> y anota la bajada.</span></li><li><span>Lleva la computadora a la habitación más lejana, con dos o tres paredes de por medio, y repite los dos pasos. En Linux, el primer comando te da el nombre de tu interfaz Wi-Fi, si quieres más detalle con <code>iw dev &lt;nombre&gt; link</code>.</span></li><li><span>Divide, en cada lugar, la bajada de la prueba por la velocidad del enlace.</span></li></ol><p><b>Qué observar:</b> la velocidad del enlace cae mucho más que la distancia: con dos paredes puede ser la tercera parte que junto al router, porque la modulación baja de a escalones. La prueba de velocidad suele dar entre la mitad y dos tercios del enlace; si da mucho menos, el aire está ocupado por vecinos o por otros dispositivos de la casa. Si junto al router la prueba ya da menos que tu plan, mira el tipo de radio: con 802.11n o con una sola antena, tu dispositivo no puede ver un plan de 500 Mbps aunque la fibra lo entregue. En Windows 11 y en macOS recientes, algunos datos pueden pedir el permiso de ubicación.</p></div><div class="prose"><p>Ahora arma tú la cadena completa y busca dónde se pierden los megas.</p></div><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Por qué no llegan los 500?</h3></div><p class="hint">Elige el dispositivo del cliente, la banda, el ancho de canal, cuántas paredes lo separan de la ONT y cuántos vecinos comparten el canal. Las barras muestran, paso a paso, cuánto se pierde desde los 500 Mbps del plan hasta lo que mediría la prueba de velocidad, y la lectura dice cuál es el culpable principal. Empieza con el celular de hace cinco años de Carmen, en 5 GHz y con una pared.</p><style>
+[id="08-lab-2"] .o8b-sel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px 14px}
+[id="08-lab-2"] .o8b-sel label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="08-lab-2"] .o8b-sel select{font:500 .9rem var(--f-display);padding:6px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);max-width:100%}
+[id="08-lab-2"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="08-lab-2"] svg .o8b-t{fill:var(--ink);font-size:13px}
+[id="08-lab-2"] svg .o8b-tm{fill:var(--muted);font-size:12px}
+[id="08-lab-2"] svg .o8b-v{fill:var(--ink);font:700 13px var(--f-mono)}
+[id="08-lab-2"] svg .o8b-bar{fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.2}
+[id="08-lab-2"] svg .o8b-bar.fin{fill:var(--accent);stroke:var(--accent)}
+[id="08-lab-2"] svg .o8b-bar.plan{fill:var(--good-soft);stroke:var(--good)}
+[id="08-lab-2"] svg .o8b-perd{fill:var(--warm-soft);stroke:var(--warm);stroke-width:1;stroke-dasharray:3 3}
+[id="08-lab-2"] svg .o8b-plan{stroke:var(--good);stroke-width:2;stroke-dasharray:5 4}
+</style>
+<div class="o8b-sel">
+  <label>Equipo del cliente
+    <select id="o8b-dev">
+      <option value="0">Laptop vieja: Wi-Fi 4, 2 antenas, solo 2,4 GHz</option>
+      <option value="1">Televisor: Wi-Fi 5, 1 antena</option>
+      <option value="2" selected>Celular de hace cinco años: Wi-Fi 5, 2 antenas</option>
+      <option value="3">Celular actual: Wi-Fi 6, 2 antenas</option>
+      <option value="4">Celular Wi-Fi 6E, 2 antenas</option>
+      <option value="5">Laptop Wi-Fi 7, 2 antenas</option>
+    </select></label>
+  <label>ONT
+    <select id="o8b-ont">
+      <option value="6">Wi-Fi 6 de dos bandas (la de Carmen)</option>
+      <option value="7">Wi-Fi 7 de tres bandas</option>
+    </select></label>
+  <label>Banda
+    <select id="o8b-band">
+      <option value="2.4">2,4 GHz</option>
+      <option value="5" selected>5 GHz</option>
+      <option value="6">6 GHz</option>
+    </select></label>
+  <label>Ancho de canal
+    <select id="o8b-w">
+      <option value="20">20 MHz</option>
+      <option value="40">40 MHz</option>
+      <option value="80" selected>80 MHz</option>
+      <option value="160">160 MHz</option>
+      <option value="320">320 MHz</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Dónde está el equipo <output id="o8b-dv">una pared</output><input type="range" id="o8b-d" min="0" max="4" step="1" value="2" aria-label="Distancia y paredes entre el equipo y la ONT"></label>
+  <label class="ctl">Vecinos en el mismo canal <output id="o8b-nv">2</output><input type="range" id="o8b-n" min="0" max="6" step="1" value="2" aria-label="Redes vecinas en el mismo canal"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o8b-svg" viewBox="0 0 640 300" role="img" aria-label="Barras que van de los 500 Mbps del plan a lo que mide la prueba de velocidad, restando el límite del equipo, la señal, el costo del aire y los vecinos"></svg></div>
+<div class="readout texto" id="o8b-out" aria-live="polite"></div>
+<p class="hint">Modelo simplificado con valores de ejemplo: las velocidades máximas por antena son las de cada norma; la señal, el costo del aire (65 %) y el efecto de los vecinos son aproximaciones para comparar, no para prometer una cifra.</p></div></section>
+<section><h2>Repetidores y mallas</h2><div class="prose"><p>Cuando la casa es grande, tiene dos pisos o paredes de hormigón, una sola radio no alcanza, por bien ubicada que esté. Hay dos soluciones que el cliente confunde y que dan resultados muy distintos.</p><p>Un <b>repetidor</b> (<i>repeater</i>) es un aparato que escucha a la ONT y repite lo que oye. Es barato y se instala solo, pero en su forma simple tiene un defecto de nacimiento: usa <b>la misma radio y el mismo canal</b> para hablar con la ONT y con el celular. Cada dato viaja dos veces por el mismo aire, una de la ONT al repetidor y otra del repetidor al celular, y como el canal es uno solo, las dos no pueden ocurrir a la vez: la velocidad que llega al celular es, como mucho, <b>la mitad</b> de la que tenía el repetidor con la ONT. Y si el repetidor se puso donde la señal ya era débil, repite una señal pobre. Muchos además crean una red con otro nombre, y el celular se queda pegado a la que vio primero.</p><p>Un sistema de <b>malla</b> (<i>mesh</i>) usa varios <b>nodos</b> (<i>nodes</i>) repartidos por la casa que forman <b>una sola red</b>, con el mismo nombre y la misma clave, coordinados por un <b>controlador</b> (<i>controller</i>). Los buenos sistemas de malla resuelven los dos problemas del repetidor:</p><ul><li><b>El camino entre nodos va por otro lado</b>: por una tercera radio dedicada, en otro canal, o, mejor todavía, por un <b>cable de red</b>. A ese camino se le llama <b>retorno</b> (<i>backhaul</i>). Con retorno por cable, el nodo del fondo entrega casi la misma velocidad que la ONT.</li><li><b>El controlador decide</b> a qué nodo conviene conectar cada dispositivo y le sugiere cambiarse cuando se mueve por la casa.</li></ul></div><figure class="fig fig-flujo" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 480" style="min-width:680px" role="img" aria-label="Flujo de un mismo video por un repetidor y por una malla. A la izquierda, con un repetidor simple: el bloque 1 va de la ONT al repetidor por el canal 36 y recién después del repetidor al celular por el mismo canal; lo mismo con los bloques 2 y 3, de modo que cada bloque ocupa el doble de tiempo de aire. A la derecha, con una malla con retorno por cable: cada bloque viaja de la ONT al nodo por el cable y del nodo al celular por el aire, y mientras un bloque está en el aire el siguiente ya viaja por el cable. Con un enlace de 400 Mbps, al celular le llegan unos 200 con el repetidor y casi 400 con la malla.">
+<defs><marker id="o85-fl-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="o85-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker></defs>
+<text x="230" y="22" text-anchor="middle" class="t t-b">Repetidor simple: un solo canal</text>
+<text x="710" y="22" text-anchor="middle" class="t t-b">Malla con retorno por cable</text>
+<rect x="18" y="34" width="124" height="44" rx="9" class="d-casa"/><text x="80" y="53" text-anchor="middle" class="t t-b">ONT</text><text x="80" y="70" text-anchor="middle" class="t t-s t-m">canal 36</text>
+<line x1="80" y1="78" x2="80" y2="400" class="vida"/>
+<rect x="168" y="34" width="124" height="44" rx="9" class="caja"/><text x="230" y="53" text-anchor="middle" class="t t-b">Repetidor</text><text x="230" y="70" text-anchor="middle" class="t t-s t-m">canal 36</text>
+<line x1="230" y1="78" x2="230" y2="400" class="vida"/>
+<rect x="318" y="34" width="124" height="44" rx="9" class="caja"/><text x="380" y="53" text-anchor="middle" class="t t-b">Celular</text><text x="380" y="70" text-anchor="middle" class="t t-s t-m">cuarto del fondo</text>
+<line x1="380" y1="78" x2="380" y2="400" class="vida"/>
+<rect x="498" y="34" width="124" height="44" rx="9" class="d-casa"/><text x="560" y="53" text-anchor="middle" class="t t-b">ONT</text><text x="560" y="70" text-anchor="middle" class="t t-s t-m"></text>
+<line x1="560" y1="78" x2="560" y2="400" class="vida"/>
+<rect x="648" y="34" width="124" height="44" rx="9" class="caja"/><text x="710" y="53" text-anchor="middle" class="t t-b">Nodo</text><text x="710" y="70" text-anchor="middle" class="t t-s t-m">canal 36</text>
+<line x1="710" y1="78" x2="710" y2="400" class="vida"/>
+<rect x="798" y="34" width="124" height="44" rx="9" class="caja"/><text x="860" y="53" text-anchor="middle" class="t t-b">Celular</text><text x="860" y="70" text-anchor="middle" class="t t-s t-m">cuarto del fondo</text>
+<line x1="860" y1="78" x2="860" y2="400" class="vida"/>
+<line x1="80" y1="104" x2="228" y2="104" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o85-fl-enl)"/><text x="88" y="98" class="t t-s">① bloque 1</text>
+<line x1="230" y1="152" x2="378" y2="152" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o85-fl-enl)"/><text x="238" y="146" class="t t-s">② bloque 1</text>
+<line x1="80" y1="200" x2="228" y2="200" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o85-fl-enl)"/><text x="88" y="194" class="t t-s">③ bloque 2</text>
+<line x1="230" y1="248" x2="378" y2="248" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o85-fl-enl)"/><text x="238" y="242" class="t t-s">④ bloque 2</text>
+<line x1="80" y1="296" x2="228" y2="296" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o85-fl-enl)"/><text x="88" y="290" class="t t-s">⑤ bloque 3</text>
+<line x1="230" y1="344" x2="378" y2="344" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o85-fl-enl)"/><text x="238" y="338" class="t t-s">⑥ bloque 3</text>
+<path d="M30 96v290" class="ln s-warm" style="stroke-width:4"/><text x="22" y="240" transform="rotate(-90 22 240)" text-anchor="middle" class="t t-s k-warm">canal 36 ocupado todo el tiempo</text>
+<text x="230" y="384" text-anchor="middle" class="t t-s t-m">fin del bloque 3</text>
+<line x1="560" y1="104" x2="708" y2="104" class="ln" style="stroke-width:2.2" marker-end="url(#o85-fl)"/><text x="568" y="98" class="t t-s">① bloque 1 · cable</text>
+<line x1="710" y1="152" x2="858" y2="152" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o85-fl-enl)"/><text x="718" y="146" class="t t-s">② bloque 1 · aire</text>
+<line x1="560" y1="152" x2="708" y2="152" class="ln" style="stroke-width:2.2" marker-end="url(#o85-fl)"/><text x="568" y="146" class="t t-s">③ bloque 2 · cable</text>
+<line x1="710" y1="200" x2="858" y2="200" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o85-fl-enl)"/><text x="718" y="194" class="t t-s">④ bloque 2 · aire</text>
+<line x1="560" y1="200" x2="708" y2="200" class="ln" style="stroke-width:2.2" marker-end="url(#o85-fl)"/><text x="568" y="194" class="t t-s">⑤ bloque 3 · cable</text>
+<line x1="710" y1="248" x2="858" y2="248" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o85-fl-enl)"/><text x="718" y="242" class="t t-s">⑥ bloque 3 · aire</text>
+<path d="M930 144v104" class="ln s-enl" style="stroke-width:4"/><text x="938" y="196" transform="rotate(90 938 196)" text-anchor="middle" class="t t-s k-enl">aire solo para el celular</text>
+<text x="710" y="270" text-anchor="middle" class="t t-s t-m">fin del bloque 3: la mitad del tiempo</text>
+<rect x="80" y="416" width="300" height="40" rx="8" class="d-sis"/><text x="230" y="441" text-anchor="middle" class="t t-s t-b">enlace de 400 Mbps → llegan unos 200</text>
+<rect x="560" y="416" width="300" height="40" rx="8" class="c-enl"/><text x="710" y="441" text-anchor="middle" class="t t-s t-b">enlace de 400 Mbps → llegan casi 400</text>
+<text x="480" y="474" text-anchor="middle" class="t t-s t-m">Verde: Wi-Fi (802.11, capa de enlace). Gris: cable de red. El tiempo corre hacia abajo.</text></svg></div><figcaption><b>Un mismo video, por un repetidor y por una malla.</b> Dos flujos lado a lado, con el tiempo hacia abajo. A la izquierda, con un repetidor simple: el bloque de video sale de la ONT y llega al repetidor por el canal 36 (①); recién cuando termina, el repetidor lo manda al celular por el mismo canal 36 (②); mientras tanto, nadie más puede usar ese canal. El siguiente bloque (③ y ④) repite la espera: cada bloque gasta el doble de tiempo de aire. A la derecha, con una malla con retorno por cable: el bloque viaja de la ONT al nodo por el cable (①) y del nodo al celular por el aire (②), y el siguiente bloque ya viaja por el cable mientras el anterior está en el aire. Abajo de cada flujo, cuánto llega al celular con un enlace de 400 Mbps: unos 200 con el repetidor y casi 400 con la malla.</figcaption></figure><div class="prose"><p>La industria tiene además una norma para que las mallas de distintas marcas se entiendan: <b>EasyMesh</b>, de la Wi-Fi Alliance. Con ella, la ONT del operador puede hacer de controlador y sumar nodos de otro fabricante a la misma red, y el operador puede ver y gestionar la malla completa desde sus sistemas. Es la base de un producto que muchos operadores ya venden: «Wi-Fi para toda la casa», con la ONT más uno o dos nodos, por un cargo mensual. Para el operador tiene una ventaja que no aparece en el folleto: <b>un nodo bien puesto evita una visita técnica</b>.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región revisó durante un trimestre los reclamos de «Internet lento» en los que la fibra estaba bien. En la mayoría, la ONT estaba en la entrada de la casa y la prueba desde la propia ONT daba el plan completo. Muchos de esos clientes ya habían comprado un repetidor por su cuenta, colocado donde «la señal ya era mala», y medían menos que antes. El operador cambió dos cosas: en la instalación, el técnico debía medir la señal en la habitación más lejana antes de irse y, si no alcanzaba, ofrecer mover la ONT o un nodo de malla con retorno por cable; y en atención, la primera pregunta pasó a ser «¿tiene un repetidor?». La lección: el aire de la casa se decide en la instalación, y lo que no se decide ahí vuelve como reclamo.</p></div></section>
+<section><h2>Gestionar el Wi-Fi a distancia es tema de «Gestión remota de equipos»</h2><div class="prose"><p>Casi todo lo que este capítulo nombró se puede ver y cambiar sin ir a la casa. Desde el <b>ACS</b> (<i>Auto Configuration Server</i>, servidor de autoconfiguración), con la norma TR-069, el operador lee qué dispositivos están conectados a la ONT de Carmen, en qué banda, con qué señal y a qué velocidad; pide un escaneo de las redes vecinas, y cambia el canal, el ancho de canal, la potencia o la separación de bandas. Todo eso, con el árbol de parámetros <code>Device.WiFi</code> y las precauciones para no cortarle una videollamada al cliente, está en el capítulo 10 del curso <a href="https://aaramirez.github.io/gestion-remota-de-equipos/10-wifi-gestionado.html" target="_blank" rel="noopener">Gestión remota de equipos</a>.</p><p>Lo que este curso deja es el criterio: <b>con lo que se ve desde el ACS, el agente puede decidir si el problema es de la red, del aire o del dispositivo</b>. Si la ONT mide el plan completo, la red está bien. Si el dispositivo del cliente tiene buena señal pero habla Wi-Fi 4, el límite es el dispositivo. Si tiene mala señal, el límite es el aire: ubicación, paredes o una malla. Si tiene buena señal, buen dispositivo y muchos reintentos, son los vecinos, y un cambio de canal puede alcanzar.</p></div><div class="ml"><b>En la práctica</b><p>Ante «pago 500 y me llegan 60», el orden que ahorra tiempo es este. Primero, la prueba desde la ONT o con cable: si da el plan, la red está bien, y conviene decírselo al cliente con esas palabras. Segundo, dónde y con qué se midió: la habitación, el aparato y su generación. Tercero, la señal de ese aparato en la ONT: si es débil, la solución es mover la ONT, un nodo de malla o un cable, no un plan más caro. Cuarto, si la señal es buena y la velocidad no, el canal y los vecinos. Lo que no conviene nunca es venderle al cliente un plan más rápido para arreglar un problema de Wi-Fi: va a seguir midiendo lo mismo.</p></div><div class="prose"><p>Al final de la llamada, Lucía le explicó a Carmen que la red le entregaba los 500 Mbps completos y le ofreció dos caminos: mover la ONT al pasillo en una visita corta o sumar un nodo de malla unido por cable. Carmen eligió el nodo. Una semana después, su hija midió 280 Mbps en su cuarto con el mismo celular de 2019. No es el plan entero, y está bien: es lo que ese celular sabe hacer a través de una pared.</p><p>La idea con la que cierra este capítulo es la que el agente necesita para cada reclamo de velocidad: <b>el plan llega a la ONT; lo que se pierde después casi siempre se pierde en el aire de la casa.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué una ONT «AX3000» no le da 3.000 Mbps a ningún celular?</summary><p>Porque esa cifra suma las velocidades máximas de sus dos radios; un celular usa una banda a la vez, casi siempre con dos antenas, y de la velocidad de la radio se pierde entre un tercio y la mitad en turnos y cabeceras.</p></details><details><summary>¿Qué banda conviene para un televisor ubicado tres paredes más allá de la ONT y por qué?</summary><p>La de 2,4 GHz, porque atraviesa mejor las paredes y llega más lejos; a esa distancia la de 5 GHz probablemente ya no tenga conexión útil, y 6 GHz menos todavía.</p></details><details><summary>En un edificio con muchas redes en 5 GHz, ¿por qué bajar de 160 a 80 MHz puede aumentar la velocidad real?</summary><p>Porque un canal más angosto choca con menos vecinos; con menos turnos compartidos y menos repeticiones, se gana más de lo que se pierde por el ancho.</p></details><details><summary>Un cliente mide 500 Mbps con cable y 150 por Wi-Fi junto a la ONT con un celular Wi-Fi 5. ¿Dónde está el límite?</summary><p>En el dispositivo y en el aire: la red entrega el plan completo; un celular Wi-Fi 5 de dos antenas con vecinos en el canal no llega a 500 ni pegado a la ONT.</p></details><details><summary>¿Por qué un repetidor simple entrega como mucho la mitad de la velocidad que recibe?</summary><p>Porque usa la misma radio y el mismo canal para hablar con la ONT y con el celular: cada dato cruza dos veces el mismo aire, y las dos transmisiones no pueden ocurrir a la vez.</p></details><details><summary>¿Qué ventaja tiene una malla con retorno por cable frente a un repetidor?</summary><p>El camino entre nodos va por el cable y no ocupa el aire; el nodo entrega casi la velocidad de la ONT, y toda la casa es una sola red coordinada.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la modulación QAM y por qué 1024-QAM solo funciona cerca del router?<small>Pista: busca «QAM constelación relación señal ruido Wi-Fi».</small></li><li>¿Qué dice la regulación de tu país sobre la banda de 6 GHz para Wi-Fi y cuánto de ella habilitó?<small>Pista: busca el nombre de tu regulador de telecomunicaciones junto con «6 GHz Wi-Fi».</small></li><li>¿Por qué las ondas de mayor frecuencia atraviesan peor las paredes?<small>Pista: busca «atenuación de materiales de construcción según frecuencia».</small></li><li>¿Qué es el BSS coloring de Wi-Fi 6 y cómo ayuda en un edificio con muchas redes?<small>Pista: busca «802.11ax BSS coloring spatial reuse».</small></li><li>¿Qué mide la norma TR-398 del Broadband Forum y para qué la usan los operadores al elegir una ONT?<small>Pista: busca «TR-398 Wi-Fi in-premises performance testing».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/25-el-wi-fi-de-la-casa.html" target="_blank" rel="noopener">El Wi-Fi de la casa, capítulo 25 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/gestion-remota-de-equipos/10-wifi-gestionado.html" target="_blank" rel="noopener">El Wi-Fi de la casa, gestionado desde el operador, capítulo 10 de Gestión remota de equipos <small>lectura</small></a><a class="vid" href="https://www.wi-fi.org/discover-wi-fi" target="_blank" rel="noopener">Discover Wi-Fi: las generaciones y certificaciones (Wi-Fi Alliance, inglés) <small>referencia</small></a><a class="vid" href="https://www.wi-fi.org/discover-wi-fi/wi-fi-easymesh" target="_blank" rel="noopener">Wi-Fi EasyMesh (Wi-Fi Alliance, inglés) <small>referencia</small></a><a class="vid" href="https://www.broadband-forum.org/pdfs/tr-398-3-0-0.pdf" target="_blank" rel="noopener">TR-398: pruebas de desempeño del Wi-Fi en la casa (Broadband Forum, inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const root=document.getElementById('08-lab-1');
+  const K=40,OX=20,OY=20;
+  const rooms=[['Sala',0,0,6,5],['Cocina',0,5,6,9],['Pasillo',6,0,8,9],['Dormitorio 1',8,0,12,4.5],['Dormitorio 2',12,0,15,4.5],['Baño',8,4.5,10.5,9],['Cuarto del fondo',10.5,4.5,15,9]];
+  const walls=[[6,0,6,9],[0,5,6,5],[8,0,8,9],[8,4.5,15,4.5],[12,0,12,4.5],[10.5,4.5,10.5,9]];
+  const POS={frente:[0.3,2.5,0],tv:[3,0.3,3],mueble:[0.3,7,10],pasillo:[7,4.5,0]};
+  const EXP={pasillo:[7,6.5],dorm1:[10,2.25],fondo:[12.75,6.75]};
+  const PL1={'2.4':40,'5':47,'6':48};
+  const WL={yeso:{'2.4':3,'5':4,'6':5},ladrillo:{'2.4':7,'5':10,'6':12},hormigon:{'2.4':11,'5':15,'6':18}};
+  const PHY={'2.4':[287,229,172,115,58,17],'5':[1201,864,576,288,144,58],'6':[2402,1729,1152,576,288,115]};
+  const TH=[-55,-60,-65,-70,-75,-80];
+  let banda='5';
+  function o(p,q,r){return (q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);}
+  function cruza(p,q,a,b){return o(p,q,a)*o(p,q,b)<0&&o(a,b,p)*o(a,b,q)<0;}
+  function rssi(ap,pt,b,mat,extra){
+    const d=Math.max(Math.hypot(ap[0]-pt[0],ap[1]-pt[1]),0.5);
+    let n=0;walls.forEach(w=>{if(cruza(ap,pt,[w[0],w[1]],[w[2],w[3]]))n++;});
+    return {r:20-(PL1[b]+22*Math.log10(d))-n*WL[mat][b]-(extra||0),n};
+  }
+  function phy(r,b){for(let i=0;i<TH.length;i++)if(r>=TH[i])return PHY[b][i];return r>=-82?PHY[b][5]:0;}
+  function color(v){return v>=300?['var(--c-red)','var(--card)']:v>=100?['var(--c-red-s)','var(--ink)']:v>=20?['var(--c-fis-s)','var(--ink)']:['var(--warm-soft)','var(--ink)'];}
+  const f0=v=>Math.round(v).toLocaleString('es');
+  function calc(){
+    const pos=POS[$('#o8a-pos').value],mat=$('#o8a-mat').value,ext=$('#o8a-ext').value,ep=EXP[$('#o8a-exp').value];
+    const ont=[pos[0],pos[1]];
+    $('#o8a-exp').disabled=ext==='no';
+    let bh=0,bhTxt='';
+    if(ext==='rep'){const s=rssi(ont,ep,banda,mat,pos[2]);bh=phy(s.r,banda);bhTxt='ONT → repetidor: '+f0(s.r)+' dBm, radio de '+f0(bh)+' Mbps en el mismo canal';}
+    if(ext==='mesh'){const s=rssi(ont,ep,'5',mat,pos[2]);bh=phy(s.r,'5');bhTxt='ONT → nodo por su radio de retorno en 5 GHz: '+f0(s.r)+' dBm, '+f0(bh*0.6)+' Mbps reales';}
+    if(ext==='cable'){bh=940/0.6;bhTxt='ONT → nodo por cable: ~940 Mbps';}
+    const res=rooms.map(rm=>{
+      const c=[(rm[1]+rm[3])/2,(rm[2]+rm[4])/2];
+      const d=rssi(ont,c,banda,mat,pos[2]);let v=phy(d.r,banda)*0.6,via='la ONT',sig=d.r;
+      if(ext!=='no'){
+        const e=rssi(ep,c,banda,mat,0),C=phy(e.r,banda);let w=0;
+        if(ext==='rep')w=(bh>0&&C>0)?0.6/(1/bh+1/C):0;
+        else w=Math.min(bh*0.6,C*0.6);
+        if(w>v){v=w;via=ext==='rep'?'el repetidor':'el nodo';sig=e.r;}
+      }
+      return {n:rm[0],rm,c,ly:rm[0]==='Pasillo'?2:c[1],v:Math.min(500,v),sig,via};
+    });
+    let h='';
+    res.forEach(x=>{const [bg,tc]=color(x.v);const rm=x.rm;
+      h+='<rect x="'+(OX+rm[1]*K)+'" y="'+(OY+rm[2]*K)+'" width="'+((rm[3]-rm[1])*K)+'" height="'+((rm[4]-rm[2])*K)+'" style="fill:'+bg+'"/>';
+      const nm=(rm[3]-rm[1])<3?x.n.slice(0,4)+'.':x.n;
+      h+='<text x="'+(OX+x.c[0]*K)+'" y="'+(OY+x.ly*K-4)+'" text-anchor="middle" class="o8a-t" style="fill:'+tc+'">'+nm+'</text>';
+      h+='<text x="'+(OX+x.c[0]*K)+'" y="'+(OY+x.ly*K+14)+'" text-anchor="middle" class="o8a-tb" style="fill:'+tc+'">'+f0(x.v)+'</text>';});
+    h+='<rect x="'+OX+'" y="'+OY+'" width="'+(15*K)+'" height="'+(9*K)+'" class="o8a-wall" style="fill:none"/>';
+    walls.forEach(w=>{h+='<line x1="'+(OX+w[0]*K)+'" y1="'+(OY+w[1]*K)+'" x2="'+(OX+w[2]*K)+'" y2="'+(OY+w[3]*K)+'" class="o8a-wall"/>';});
+    if(ext!=='no'){h+='<line x1="'+(OX+ont[0]*K)+'" y1="'+(OY+ont[1]*K)+'" x2="'+(OX+ep[0]*K)+'" y2="'+(OY+ep[1]*K)+'" class="'+(ext==='cable'?'o8a-cab':'o8a-air')+'"/>';
+      h+='<circle cx="'+(OX+ep[0]*K)+'" cy="'+(OY+ep[1]*K)+'" r="9" class="o8a-ext"/>';}
+    h+='<rect x="'+(OX+ont[0]*K-9)+'" y="'+(OY+ont[1]*K-9)+'" width="18" height="18" rx="3" class="o8a-ont"/>';
+    h+='<text x="'+OX+'" y="'+(OY+9*K+20)+'" style="fill:var(--muted);font-size:12px">frente de la casa (entrada de la fibra) a la izquierda · 15 m × 9 m</text>';
+    $('#o8a-svg').innerHTML=h;
+    $('#o8a-tab').innerHTML=res.map(x=>'<tr><td>'+x.n+'</td><td class="num">'+f0(x.sig)+'</td><td>'+x.via+'</td><td class="num">'+f0(x.v)+'</td></tr>').join('');
+    const fondo=res.find(x=>x.n==='Cuarto del fondo'),buenas=res.filter(x=>x.v>=100).length,peor=res.reduce((a,b)=>b.v<a.v?b:a);
+    const s=[];
+    s.push('<span class="'+(fondo.v>=100?'big':'warn')+'">Cuarto del fondo: '+f0(fondo.v)+' Mbps · '+buenas+' de 7 habitaciones con 100 Mbps o más</span>');
+    s.push('<span>La peor habitación es '+peor.n.toLowerCase()+', con '+f0(peor.v)+' Mbps y una señal de '+f0(peor.sig)+' dBm.</span>');
+    if(pos[2]>0)s.push('<span>La ubicación suma '+pos[2]+' dB de pérdida en todas las direcciones antes de la primera pared.</span>');
+    if(bhTxt)s.push('<span>'+bhTxt+'.</span>');
+    if(ext==='rep')s.push('<span>El repetidor usa el mismo canal para recibir y para repetir: cada dato cruza dos veces el aire, y lo que entrega es menos de la mitad del más lento de sus dos tramos.</span>');
+    if(ext==='mesh')s.push('<span>Con retorno por radio, el nodo depende de qué tan bien oye a la ONT: lejos de ella, el retorno pone el techo.</span>');
+    if(ext==='cable')s.push('<span>Con retorno por cable, el nodo entrega casi lo mismo que la ONT: el límite vuelve a ser el aire entre el nodo y el celular.</span>');
+    if(banda==='6')s.push('<span>6 GHz: la banda más rápida y la de menos alcance. Necesita una ONT y un celular Wi-Fi 6E o 7, y que el país la permita.</span>');
+    if(banda==='2.4')s.push('<span>2,4 GHz: llega a todas partes, pero ni pegado a la ONT pasa de unos 170 Mbps con este celular.</span>');
+    $('#o8a-out').innerHTML=s.join('');
+  }
+  root.querySelectorAll('button[data-b]').forEach(b=>b.addEventListener('click',()=>{banda=b.dataset.b;root.querySelectorAll('button[data-b]').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));calc();}));
+  ['#o8a-pos','#o8a-mat','#o8a-ext','#o8a-exp'].forEach(s=>$(s).addEventListener('change',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const DEV=[
+    {n:'la laptop vieja',g:4,ss:2,b:['2.4'],w:40},
+    {n:'el televisor',g:5,ss:1,b:['2.4','5'],w:80},
+    {n:'el celular de hace cinco años',g:5,ss:2,b:['2.4','5'],w:80},
+    {n:'el celular actual',g:6,ss:2,b:['2.4','5'],w:160},
+    {n:'el celular Wi-Fi 6E',g:6,ss:2,b:['2.4','5','6'],w:160},
+    {n:'la laptop Wi-Fi 7',g:7,ss:2,b:['2.4','5','6'],w:320}];
+  const ONT={6:{b:['2.4','5'],w:{'2.4':40,'5':160}},7:{b:['2.4','5','6'],w:{'2.4':40,'5':160,'6':320}}};
+  const SS={4:{20:72.2,40:150},5:{20:86.7,40:200,80:433.3,160:866.7},6:{20:143.4,40:286.8,80:600.5,160:1201},7:{20:172.1,40:344.1,80:720.6,160:1441,320:2882}};
+  const REQ={4:-57,5:-52,6:-47,7:-42};
+  const DIST=['junto a la ONT','misma habitación','una pared','dos paredes','tres paredes u otro piso'];
+  const R5=[-40,-50,-60,-68,-76];
+  const f0=v=>Math.round(v).toLocaleString('es');
+  function frac(m){const t=[[0,1],[-5,.75],[-10,.6],[-15,.45],[-20,.3],[-25,.15],[-30,.06]];for(const [a,b] of t)if(m>=a)return b;return 0;}
+  function calc(){
+    const d=DEV[+$('#o8b-dev').value],o=ONT[$('#o8b-ont').value],og=+$('#o8b-ont').value;
+    let band=$('#o8b-band').value,w=+$('#o8b-w').value;const avisos=[];
+    if(!d.b.includes(band)||!o.b.includes(band)){const quien=!d.b.includes(band)?d.n:'la ONT';avisos.push('Ese equipo no puede usar '+band.replace('.',',')+' GHz: '+quien+' no tiene esa banda. Se conecta en '+(d.b.includes('5')&&o.b.includes('5')?'5':'2,4')+' GHz.');band=d.b.includes('5')&&o.b.includes('5')?'5':'2.4';}
+    const bmax={'2.4':40,'5':160,'6':320}[band];
+    let g=Math.min(d.g,og);if(band==='2.4'&&g===5)g=4;if(g===4&&w>40)w=40;
+    const wEf=Math.min(w,d.w,o.w[band],bmax,g===5?160:320);
+    if(wEf<+$('#o8b-w').value)avisos.push('Se usan '+wEf+' MHz: '+(d.w<+$('#o8b-w').value?d.n+' no acepta un canal más ancho':(o.w[band]<+$('#o8b-w').value?'la ONT no ofrece más en esa banda':'la banda o la generación no dan para más'))+'.');
+    const ss=Math.min(d.ss,2);
+    const tabla=SS[g];const p0=(tabla[wEf]||tabla[40])*ss;
+    const di=+$('#o8b-d').value;const off={'2.4':6,'5':0,'6':-3}[band];const r=R5[di]+off;
+    const req=REQ[g]+3*Math.log2(wEf/20);const fr=frac(r-req);
+    const p1=p0*fr,p2=p1*0.65;
+    const k=+$('#o8b-n').value;const fv=1/(1+0.35*k*Math.sqrt(wEf/40));const p3=p2*fv;const fin=Math.min(500,p3);
+    $('#o8b-dv').textContent=DIST[di];$('#o8b-nv').textContent=k;
+    const pasos=[['Plan contratado',500,'plan'],['Máximo del equipo',p0,''],['Con la señal ('+f0(r)+' dBm)',p1,''],['Menos turnos y cabeceras',p2,''],['Con '+k+(k===1?' vecino':' vecinos')+' en el canal',p3,''],['Lo que mide la prueba',fin,'fin']];
+    const max=Math.max(500,Math.min(p0,1300)),X0=230,W=330,sx=v=>Math.min(v,max)/max*W;
+    let h='<line x1="'+(X0+sx(500))+'" y1="8" x2="'+(X0+sx(500))+'" y2="286" class="o8b-plan"/><text x="'+(X0+sx(500)+4)+'" y="296" class="o8b-tm">plan: 500</text>';
+    pasos.forEach((p,i)=>{const y=12+i*45;
+      h+='<text x="8" y="'+(y+22)+'" class="o8b-t">'+(p[0].length>34?p[0].slice(0,33)+'…':p[0])+'</text>';
+      if(i>1&&i<5){const prev=pasos[i-1][1];if(prev>p[1])h+='<rect x="'+(X0+sx(p[1]))+'" y="'+(y+6)+'" width="'+Math.max(0,sx(prev)-sx(p[1]))+'" height="24" class="o8b-perd"/>';}
+      h+='<rect x="'+X0+'" y="'+(y+6)+'" width="'+Math.max(1,sx(p[1]))+'" height="24" rx="3" class="o8b-bar '+p[2]+'"/>';
+      h+='<text x="'+(X0+Math.max(sx(p[1]),i>1&&i<5?sx(pasos[i-1][1]):0)+6)+'" y="'+(y+23)+'" class="o8b-v">'+f0(p[1])+(p[1]>max?' →':'')+'</text>';});
+    $('#o8b-svg').innerHTML=h;
+    const perd=[['el equipo',p0*0.65<500?500-p0*0.65:0],['la señal',p0-p1],['los vecinos',p2-p3]];
+    perd.sort((a,b)=>b[1]-a[1]);
+    let culpa;
+    if(fin>=480)culpa='nada: el plan se ve casi completo. Aquí el límite es el propio plan.';
+    else if(perd[0][0]==='el equipo')culpa='el equipo: aun pegado a la ONT y sin vecinos, '+d.n+' no puede pasar de unos '+f0(p0*0.65)+' Mbps. Ni otra ONT ni otro plan lo arreglan.';
+    else if(perd[0][0]==='la señal')culpa='la señal: a '+DIST[di]+', la modulación baja y se pierden '+f0(p0-p1)+' Mbps de radio. Se arregla acercando la ONT, con un nodo de malla o con un cable.';
+    else culpa='los vecinos: comparten el tiempo de aire del canal. Se gana cambiando a un canal más libre o, en 5 GHz, bajando el ancho.';
+    const s=['<span class="'+(fin>=400?'big':'warn')+'">La prueba de velocidad mide unos '+f0(fin)+' Mbps de los 500 del plan</span>','<span>La conexión se hace en Wi-Fi '+g+', con '+ss+(ss>1?' antenas':' antena')+' y un canal de '+wEf+' MHz en '+band.replace('.',',')+' GHz.</span>','<span>Culpable principal: '+culpa+'</span>'];
+    avisos.forEach(a=>s.push('<span>'+a+'</span>'));
+    s.push('<span>Con cable, en un puerto de 1 Gbps, la misma conexión mediría los 500 completos.</span>');
+    $('#o8b-out').innerHTML=s.join('');
+  }
+  ['#o8b-dev','#o8b-ont','#o8b-band','#o8b-w'].forEach(s=>$(s).addEventListener('change',calc));
+  ['#o8b-d','#o8b-n'].forEach(s=>$(s).addEventListener('input',calc));
+  calc();
+})();
+</script>
+</body>
+</html>

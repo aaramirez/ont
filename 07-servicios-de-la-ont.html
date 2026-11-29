@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Los servicios · ONT: el equipo en casa del cliente · ONT: el equipo en casa del cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La cajita de la casa donde termina la fibra: tipos de ONT, cómo se activa y se autentica (número de serie y LOID), cómo la configura la OLT por OMCI, los servicios que entrega, el Wi-Fi y la red de la casa, y cómo se diagnostica una falla desde la casa del cliente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="servicios-de-la-ont">
+<header class="topbar"><a class="brand" href="index.html"><b>ONT</b>: el equipo en casa del cliente</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 12</span><h1>Internet, voz y TV: los servicios que entrega la ONT</h1><p class="lede">Por la misma fibra llegan a la casa Internet, teléfono, televisión y la gestión del operador, y la ONT los mantiene separados de punta a punta. Este capítulo abre la caja por el lado de los servicios: qué conexión arma la ONT para cada uno, por qué puerto sale cada servicio y por qué el teléfono puede quedar mudo mientras Internet sigue andando.</p></header>
+<section><div class="prose"><p>Un mes después de la instalación, Carmen, la clienta de la casa 214 de Las Acacias, sumó la televisión a su plan de 500 Mbps con teléfono fijo. Jorge, el técnico de Fibra Ejemplo, volvió con un decodificador, lo conectó al cuarto puerto de la ONT con un cable de red y, en cinco minutos, el televisor de la sala mostraba los canales. No tocó la fibra ni cambió la caja: la ONT ya sabía hacer TV. Solo faltaba que alguien se lo pidiera.</p><p>Dos semanas más tarde, Carmen llamó al centro de atención: «El teléfono no tiene tono, pero Internet anda perfecto». Del otro lado atendió Lucía, y para ella esa frase dice mucho. Si un servicio anda y el otro no, la fibra está bien, la ONT está encendida y registrada en la central, y el problema está en algo que solo usa el teléfono. Para entender qué es ese «algo» hay que mirar cómo arma la ONT cada servicio por dentro. De eso trata este capítulo.</p></div></section>
+<section><h2>Una conexión por servicio dentro de la ONT</h2><div class="prose"><p>Hasta ahora el curso miró la ONT de la puerta para afuera: cómo se activa (capítulo 4), cómo demuestra quién es (capítulo 5) y cómo la OLT le arma sus piezas por <b>OMCI</b> (<i>ONU Management and Control Interface</i>, interfaz de gestión y control de la ONU) en el capítulo 6. Ahora toca mirar de la puerta para adentro: qué hace la ONT con lo que llega.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un edificio de oficinas con una sola entrada de servicio. Por esa puerta llegan cuatro tipos de entregas: paquetería para los empleados, la valija del correo certificado, los diarios del día y el técnico de mantenimiento. En la recepción hay cuatro mostradores, uno por tipo de entrega, cada uno con su libro de registro, su horario y su ascensor. Si se rompe el ascensor de la paquetería, los diarios igual llegan a cada piso. Y si el técnico de mantenimiento no puede entrar, nadie en las oficinas se entera hasta que algo necesita un arreglo.</p></div><div class="prose"><p>La ONT es esa recepción. Por la fibra llegan, mezclados, los cuatro servicios de Fibra Ejemplo, y la ONT los separa en cuatro <b>conexiones</b> independientes, una por servicio. En las pantallas de muchas ONT del mercado se llaman <b>conexiones WAN</b> (<i>WAN connections</i>), donde <b>WAN</b> (<i>Wide Area Network</i>, red de área amplia) es el lado que mira hacia el operador; algunos fabricantes las nombran con el número, el servicio, el modo y la VLAN, como <code>1_INTERNET_R_VID_100</code>.</p><p>Cada conexión se apoya en las piezas que vimos en los cursos vecinos. Dentro de la fibra, cada servicio viaja por su propio canal, un <b>puerto GEM</b> (<i>GPON Encapsulation Method</i>, método de encapsulado de GPON), con un número que solo conocen la OLT y esa ONT. Al salir de ese canal, la ONT etiqueta cada servicio con su <b>VLAN</b> (<i>Virtual Local Area Network</i>, red de área local virtual), un número de 12 bits que la red usa para saber qué es cada trama. En la ONT de Carmen, una marca A que la OLT conoce como la ONT 5 del puerto 0/5/3, esos canales son los que el capítulo 6 le armó por OMCI: el 1013, el 1014 y el 1015, que aquí llamamos GEM 1, 2 y 3. Las VLAN son las mismas en todas las ONT de Fibra Ejemplo, como explica el capítulo 7 del curso <a href="https://aaramirez.github.io/olt/07-vlan-y-servicios.html" target="_blank" rel="noopener">OLT</a>:</p><div class="tbl"><table><thead><tr><th>Servicio</th><th>Canal en la fibra</th><th>VLAN</th><th>Cómo se conecta la ONT</th><th>Sale hacia la casa por</th></tr></thead><tbody><tr><td>Internet</td><td>GEM 1 (1013)</td><td>100</td><td>Abre una sesión PPPoE con usuario y clave</td><td>Puertos LAN 1 a 3 y el Wi-Fi</td></tr><tr><td>Voz</td><td>GEM 2 (1014)</td><td>30</td><td>Pide su propia dirección y se registra con SIP</td><td>El puerto de teléfono</td></tr><tr><td>Gestión</td><td>GEM 3 (1015)</td><td>50</td><td>Pide su propia dirección y llama al ACS</td><td>Ninguno: es para el operador</td></tr><tr><td>TV</td><td>GEM multicast, compartido</td><td>40</td><td>Escucha los pedidos de canal del decodificador</td><td>El puerto LAN 4</td></tr></tbody></table></div><p>Fíjate en la última columna. Cada conexión termina en un lugar distinto de la casa, y eso no es casualidad: la ONT <b>ata</b> cada puerto a una conexión. A esa atadura se le dice <b>asignación de puertos</b> (<i>port binding</i>). El puerto 4 de la casa de Carmen está atado a la TV; si ella enchufa ahí su computadora, la computadora no navega, porque ese puerto no lleva a Internet.</p></div><figure class="fig fig-arquitectura" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:680px" role="img" aria-label="Arquitectura de los servicios dentro de la ONT de la casa 214. A la izquierda llega la fibra con cuatro canales: GEM 1, GEM 2 y GEM 3 en los dos sentidos y el GEM multicast de la TV, solo de bajada. En el medio, dentro de la ONT, una conexión por servicio: Internet en la VLAN 100 con sesión PPPoE en modo router; voz en la VLAN 30 con cliente SIP y dirección propia; gestión en la VLAN 50 con TR-069 hacia el ACS; TV en la VLAN 40 con IGMP y filtro de canales. A la derecha, dónde termina cada una: los puertos LAN 1 a 3 y el Wi-Fi, el puerto de teléfono, ningún puerto para la gestión y el puerto LAN 4 para el decodificador.">
+  <defs>
+    <marker id="o71-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+    <marker id="o71-fl-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+  </defs>
+  <rect x="10" y="10" width="140" height="420" rx="10" class="d-oper" style="opacity:.55"/>
+  <text x="80" y="32" text-anchor="middle" class="t t-xs t-b k-oper">DESDE LA OLT</text>
+  <rect x="180" y="10" width="520" height="420" rx="12" class="caja" style="stroke-width:2"/>
+  <text x="440" y="32" text-anchor="middle" class="t t-xs t-b t-m">DENTRO DE LA ONT DE LA CASA 214</text>
+  <rect x="720" y="10" width="230" height="420" rx="10" class="d-casa" style="opacity:.55"/>
+  <text x="835" y="32" text-anchor="middle" class="t t-xs t-b k-casa">HACIA LA CASA</text>
+
+  
+  <line x1="20" y1="230" x2="196" y2="230" class="ln s-fis" style="stroke-width:3"/>
+  <text x="24" y="218" class="t t-s k-fis">fibra</text>
+  <text x="24" y="252" class="t t-s t-m">1490 nm baja</text>
+  <text x="24" y="268" class="t t-s t-m">1310 nm sube</text>
+  <line x1="196" y1="70" x2="196" y2="380" class="ln s-fis" style="stroke-width:3"/>
+
+  
+  <g class="t t-s">
+    <rect x="210" y="54" width="120" height="44" rx="7" class="c-enl"/><text x="270" y="74" text-anchor="middle" class="t-b">GEM 1 · 1013</text><text x="270" y="90" text-anchor="middle">sube y baja</text>
+    <rect x="210" y="144" width="120" height="44" rx="7" class="c-enl"/><text x="270" y="164" text-anchor="middle" class="t-b">GEM 2 · 1014</text><text x="270" y="180" text-anchor="middle">sube y baja</text>
+    <rect x="210" y="234" width="120" height="44" rx="7" class="c-enl"/><text x="270" y="254" text-anchor="middle" class="t-b">GEM 3 · 1015</text><text x="270" y="270" text-anchor="middle">sube y baja</text>
+    <rect x="210" y="324" width="120" height="44" rx="7" class="c-enl" style="stroke-dasharray:5 3"/><text x="270" y="344" text-anchor="middle" class="t-b">GEM multicast</text><text x="270" y="360" text-anchor="middle">solo baja, compartido</text>
+  </g>
+  <g class="ln s-enl" style="stroke-width:2">
+    <line x1="196" y1="76" x2="208" y2="76"/><line x1="196" y1="166" x2="208" y2="166"/><line x1="196" y1="256" x2="208" y2="256"/><line x1="196" y1="346" x2="208" y2="346"/>
+    <line x1="330" y1="76" x2="368" y2="76" marker-end="url(#o71-fl-enl)"/>
+    <line x1="330" y1="166" x2="368" y2="166" marker-end="url(#o71-fl-enl)"/>
+    <line x1="330" y1="256" x2="368" y2="256" marker-end="url(#o71-fl-enl)"/>
+    <line x1="330" y1="346" x2="368" y2="346" marker-end="url(#o71-fl-enl)"/>
+  </g>
+
+  
+  <g class="t t-s">
+    <rect x="372" y="48" width="310" height="58" rx="8" class="c-red"/>
+    <text x="386" y="70" class="t-b">Internet · VLAN 100</text><text x="386" y="90">abre la sesión PPPoE · modo router (R)</text>
+    <rect x="372" y="138" width="310" height="58" rx="8" class="c-apl"/>
+    <text x="386" y="160" class="t-b">Voz · VLAN 30</text><text x="386" y="180">dirección propia · se registra con SIP</text>
+    <rect x="372" y="228" width="310" height="58" rx="8" class="c-apl"/>
+    <text x="386" y="250" class="t-b">Gestión · VLAN 50</text><text x="386" y="270">dirección propia · llama al ACS (TR-069)</text>
+    <rect x="372" y="318" width="310" height="58" rx="8" class="c-red"/>
+    <text x="386" y="340" class="t-b">TV · VLAN 40</text><text x="386" y="360">revisa pedidos IGMP · filtra canales (B)</text>
+  </g>
+
+  
+  <g class="ln" style="stroke-width:2">
+    <line x1="682" y1="77" x2="736" y2="77" marker-end="url(#o71-fl)"/>
+    <line x1="682" y1="167" x2="736" y2="167" marker-end="url(#o71-fl)"/>
+    <line x1="682" y1="347" x2="736" y2="347" marker-end="url(#o71-fl)"/>
+  </g>
+  <line x1="682" y1="257" x2="736" y2="257" class="ln ln-d" style="stroke-width:2"/>
+  <g class="t t-s">
+    <rect x="740" y="48" width="196" height="58" rx="8" class="caja"/><text x="752" y="70" class="t-b">LAN 1 a 3 y Wi-Fi</text><text x="752" y="90" class="t-m">computadora, celulares</text>
+    <rect x="740" y="138" width="196" height="58" rx="8" class="caja"/><text x="752" y="160" class="t-b">Puerto de teléfono</text><text x="752" y="180" class="t-m">FXS: el teléfono de siempre</text>
+    <rect x="740" y="228" width="196" height="58" rx="8" class="caja ln-d"/><text x="752" y="250" class="t-b">Ningún puerto</text><text x="752" y="270" class="t-m">la usa la propia ONT</text>
+    <rect x="740" y="318" width="196" height="58" rx="8" class="caja"/><text x="752" y="340" class="t-b">LAN 4</text><text x="752" y="360" class="t-m">el decodificador de TV</text>
+  </g>
+  <text x="480" y="456" text-anchor="middle" class="t t-s t-m">Cada servicio: su canal en la fibra, su VLAN, su conexión y su puerto. La atadura de puertos (port binding) la fija la configuración.</text>
+</svg></div><figcaption><b>Cuatro servicios, cuatro caminos dentro de la ONT.</b> A la izquierda, la fibra que llega a la casa de Carmen, con los cuatro canales que la OLT le abrió: GEM 1, 2 y 3 en los dos sentidos y el GEM multicast de la TV, solo de bajada. En el medio, dentro de la ONT, la conexión de cada servicio con su VLAN y su forma de conectarse: Internet con PPPoE, la voz con SIP, la gestión con TR-069 y la TV con IGMP. A la derecha, dónde termina cada una: los puertos LAN 1 a 3 y el Wi-Fi para Internet, el puerto de teléfono para la voz, el puerto 4 para el decodificador y, para la gestión, ningún puerto: esa conexión la usa la propia ONT para hablar con el ACS. Los colores son los de las capas: verde para el enlace (canales y VLAN), azul para la red y rosa para las aplicaciones.</figcaption></figure><div class="prose"><p>¿Por qué tanta separación? Por tres razones. <b>La prioridad</b>: un paquete de voz que llega tarde ya no sirve, así que la voz viaja en un canal con turnos asegurados y nunca hace fila detrás de una película. <b>La seguridad</b>: la conexión de gestión no se ve desde la casa. <b>El diagnóstico</b>: cuando falla un servicio, falla en su conexión y los demás siguen, y eso permite encontrar el problema con una sola pregunta.</p><p>¿Quién arma estas conexiones? La OLT, por OMCI, arma los canales, las VLAN y la atadura de puertos (capítulo 6); el <b>ACS</b> (<i>Auto Configuration Server</i>, servidor de autoconfiguración) suele cargar después, por TR-069, el usuario de PPPoE, la cuenta de voz y el Wi-Fi. El reparto exacto es tema del curso <a href="https://aaramirez.github.io/gestion-remota-de-equipos/temario.html" target="_blank" rel="noopener">Gestión remota de equipos</a>.</p></div></section>
+<section><h2>Internet: la ONT abre la sesión PPPoE o pide dirección por IPoE</h2><div class="prose"><p>Cuando la ONT es también el router de la casa, como la de Carmen, Internet necesita un paso más que los demás servicios: alguien tiene que <b>pedir permiso</b> para entrar a Internet. Ese permiso lo da el <b>BNG</b> (<i>Broadband Network Gateway</i>, pasarela de red de banda ancha), el equipo de la red del operador que reconoce a cada cliente, le da su dirección y le aplica la velocidad del plan. La ONT es la que pide. Hay dos formas de hacerlo, y cada operador elige una.</p><p><b>Con usuario y clave: PPPoE.</b> <b>PPPoE</b> (<i>PPP over Ethernet</i>, PPP sobre Ethernet) toma un protocolo de la época de los módems telefónicos, <b>PPP</b> (<i>Point-to-Point Protocol</i>, protocolo punto a punto), y lo hace viajar por Ethernet. Lo describe la <a href="https://www.rfc-editor.org/rfc/rfc2516" target="_blank" rel="noopener">RFC 2516</a> de la <b>IETF</b> (<i>Internet Engineering Task Force</i>, grupo de trabajo de ingeniería de Internet). La ONT de Carmen tiene cargados un usuario, como <code>c214@fibraejemplo</code>, y una clave. Al encenderse, y cada vez que la sesión se cae, hace esto:</p><ol class="steps"><li><span><b>Busca un BNG.</b> Manda por la VLAN 100 un mensaje a todos, el <b>PADI</b> (<i>PPPoE Active Discovery Initiation</i>, inicio del descubrimiento): «¿hay algún servidor de PPPoE?».</span></li><li><span><b>Recibe una oferta.</b> El BNG contesta con un <b>PADO</b> (<i>Offer</i>, oferta). Si contestan varios, la ONT elige uno.</span></li><li><span><b>Pide la sesión.</b> La ONT manda un <b>PADR</b> (<i>Request</i>, pedido) a ese BNG.</span></li><li><span><b>Recibe su número de sesión.</b> El BNG contesta con un <b>PADS</b> (<i>Session-confirmation</i>, confirmación), que trae un número de sesión. Desde ahí, cada trama de Internet de la casa lleva ese número.</span></li><li><span><b>Acuerda las reglas.</b> Con <b>LCP</b> (<i>Link Control Protocol</i>, protocolo de control del enlace), los dos se ponen de acuerdo en el tamaño máximo de los paquetes y en cómo se va a autenticar la ONT.</span></li><li><span><b>Se identifica.</b> La ONT manda el usuario y la prueba de que conoce la clave, con <b>PAP</b> (<i>Password Authentication Protocol</i>, protocolo de autenticación por contraseña) o, mejor, con <b>CHAP</b> (<i>Challenge-Handshake Authentication Protocol</i>, protocolo de autenticación por desafío), que no manda la clave sino una respuesta calculada con ella. El BNG consulta con sus servidores y dice sí o no.</span></li><li><span><b>Recibe su dirección.</b> Con <b>IPCP</b> (<i>IP Control Protocol</i>, protocolo de control de IP), el BNG le da a la ONT su dirección pública, como <code>203.0.113.25</code>, y los servidores de nombres que debe usar.</span></li></ol><p>Desde ese momento, la ONT y el BNG se mandan cada pocos segundos un pequeño «¿sigues ahí?» (los mensajes de eco de LCP). Si varios seguidos no tienen respuesta, la ONT da la sesión por muerta y vuelve a empezar desde el paso 1. En la pantalla de la ONT, la conexión de Internet dice «conectada» o «desconectada»; en el frente, la luz de Internet suele encenderse solo cuando la sesión está arriba.</p><p><b>Sin usuario ni clave: IPoE.</b> En <b>IPoE</b> (<i>IP over Ethernet</i>, IP sobre Ethernet), la ONT no se presenta con usuario: pide una dirección con <b>DHCP</b> (<i>Dynamic Host Configuration Protocol</i>, protocolo de configuración dinámica de equipos), el mismo protocolo que usa un celular para pedir dirección en el Wi-Fi de la casa, con sus cuatro mensajes: descubrir, ofrecer, pedir y confirmar. ¿Cómo sabe entonces el BNG quién es? Por la línea: la OLT agrega al pedido la ubicación del puerto y de la ONT, o la red ya lo sabe por la VLAN propia de ese cliente. El cliente queda identificado por <b>dónde</b> está conectado, no por <b>qué clave</b> sabe. El capítulo 10 del curso OLT explica cómo la OLT agrega ese dato.</p></div><figure class="fig fig-flujo" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 670" style="min-width:680px" role="img" aria-label="Flujo para abrir Internet visto desde la ONT. Participantes: la ONT de la casa 214, la OLT y el BNG. PPPoE: uno, la ONT manda un PADI a todos por la VLAN 100; dos, el BNG responde con un PADO; tres, la ONT pide la sesión con un PADR; cuatro, el BNG confirma con un PADS y un número de sesión; cinco, acuerdan las reglas con LCP, con tamaño máximo de 1492 bytes; seis, la ONT se identifica con CHAP y el BNG la acepta; siete, el BNG le da la dirección 203.0.113.25 y los servidores de nombres con IPCP. Luego se mandan ecos de LCP cada pocos segundos. Debajo, para comparar, IPoE: los cuatro mensajes de DHCP, descubrir, ofrecer, pedir y confirmar, con la OLT agregando al pedido dónde está la línea.">
+  <defs>
+    <marker id="o72-fl-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+    <marker id="o72-fl-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker>
+  </defs>
+  <rect x="80" y="14" width="160" height="50" rx="10" class="d-casa"/><text x="160" y="36" text-anchor="middle" class="t t-b">ONT</text><text x="160" y="54" text-anchor="middle" class="t t-s">casa 214 · cliente PPPoE</text>
+  <rect x="340" y="14" width="160" height="50" rx="10" class="caja"/><text x="420" y="36" text-anchor="middle" class="t t-b">OLT</text><text x="420" y="54" text-anchor="middle" class="t t-s t-m">deja pasar la VLAN 100</text>
+  <rect x="600" y="14" width="160" height="50" rx="10" class="d-oper"/><text x="680" y="36" text-anchor="middle" class="t t-b">BNG</text><text x="680" y="54" text-anchor="middle" class="t t-s">servidor PPPoE</text>
+  <line x1="160" y1="64" x2="160" y2="640" class="vida"/>
+  <line x1="420" y1="64" x2="420" y2="640" class="vida"/>
+  <line x1="680" y1="64" x2="680" y2="640" class="vida"/>
+
+  <g class="t t-s">
+    <line x1="160" y1="110" x2="678" y2="110" class="ln s-enl" style="stroke-width:2.2" marker-end="url(#o72-fl-enl)"/>
+    <text x="172" y="102">① <tspan class="t-b t-mono">PADI</tspan> · «¿hay algún servidor PPPoE?» (a todos)</text>
+    <line x1="680" y1="150" x2="162" y2="150" class="ln s-enl" style="stroke-width:2" marker-end="url(#o72-fl-enl)"/>
+    <text x="300" y="142">② <tspan class="t-b t-mono">PADO</tspan> · «yo atiendo»</text>
+    <line x1="160" y1="190" x2="678" y2="190" class="ln s-enl" style="stroke-width:2" marker-end="url(#o72-fl-enl)"/>
+    <text x="172" y="182">③ <tspan class="t-b t-mono">PADR</tspan> · «quiero una sesión contigo»</text>
+    <line x1="680" y1="230" x2="162" y2="230" class="ln s-enl" style="stroke-width:2" marker-end="url(#o72-fl-enl)"/>
+    <text x="300" y="222">④ <tspan class="t-b t-mono">PADS</tspan> · número de sesión <tspan class="t-mono">0x1A2B</tspan></text>
+
+    <line x1="162" y1="280" x2="678" y2="280" class="ln s-enl" style="stroke-width:2" marker-start="url(#o72-fl-enl)" marker-end="url(#o72-fl-enl)"/>
+    <text x="172" y="272">⑤ <tspan class="t-b t-mono">LCP</tspan> · paquetes de hasta 1.492 bytes, identificarse con CHAP</text>
+    <line x1="160" y1="322" x2="678" y2="322" class="ln s-enl" style="stroke-width:2" marker-end="url(#o72-fl-enl)"/>
+    <text x="172" y="314">⑥ <tspan class="t-b t-mono">CHAP</tspan> · usuario <tspan class="t-mono">c214@fibraejemplo</tspan> y prueba de la clave</text>
+    <line x1="680" y1="350" x2="162" y2="350" class="ln s-enl" style="stroke-width:2" marker-end="url(#o72-fl-enl)"/>
+    <text x="440" y="344">«aceptado»</text>
+    <line x1="680" y1="396" x2="162" y2="396" class="ln s-red" style="stroke-width:2.4" marker-end="url(#o72-fl-red)"/>
+    <text x="240" y="388">⑦ <tspan class="t-b t-mono">IPCP</tspan> · dirección <tspan class="t-mono">203.0.113.25</tspan> y servidores DNS</text>
+    <line x1="162" y1="436" x2="678" y2="436" class="ln s-enl ln-d" style="stroke-width:1.6" marker-start="url(#o72-fl-enl)" marker-end="url(#o72-fl-enl)"/>
+    <text x="172" y="428" class="t-m">ecos de LCP cada pocos segundos: «¿sigues ahí?»</text>
+  </g>
+
+  <line x1="40" y1="462" x2="920" y2="462" class="ln ln-d"/>
+  <text x="40" y="484" class="t t-b">IPoE, para comparar: sin usuario ni clave</text>
+  <g class="t t-s">
+    <line x1="160" y1="520" x2="418" y2="520" class="ln s-red" style="stroke-width:2" marker-end="url(#o72-fl-red)"/>
+    <line x1="420" y1="520" x2="678" y2="520" class="ln s-red" style="stroke-width:2" marker-end="url(#o72-fl-red)"/>
+    <text x="172" y="512">a. DHCP <tspan class="t-b">descubrir</tspan></text>
+    <text x="430" y="512">+ la OLT agrega dónde está la línea</text>
+    <line x1="680" y1="556" x2="162" y2="556" class="ln s-red" style="stroke-width:2" marker-end="url(#o72-fl-red)"/>
+    <text x="440" y="548">b. <tspan class="t-b">ofrecer</tspan> 203.0.113.25</text>
+    <line x1="160" y1="592" x2="678" y2="592" class="ln s-red" style="stroke-width:2" marker-end="url(#o72-fl-red)"/>
+    <text x="172" y="584">c. <tspan class="t-b">pedir</tspan> esa dirección</text>
+    <line x1="680" y1="628" x2="162" y2="628" class="ln s-red" style="stroke-width:2" marker-end="url(#o72-fl-red)"/>
+    <text x="440" y="620">d. <tspan class="t-b">confirmar</tspan> · concesión por horas</text>
+  </g>
+
+  <g class="t t-xs t-b">
+    <path d="M790 96v144" class="ln s-enl" style="stroke-width:3"/><text x="802" y="150" class="k-enl">DESCUBRIMIENTO</text><text x="802" y="166" class="t-m">4 mensajes</text><text x="802" y="180" class="t-m">por la VLAN 100</text>
+    <path d="M790 266v140" class="ln s-enl" style="stroke-width:3"/><text x="802" y="320" class="k-enl">SESIÓN</text><text x="802" y="336" class="t-m">reglas, identidad</text><text x="802" y="350" class="t-m">y dirección</text>
+    <path d="M790 426v20" class="ln s-enl ln-d" style="stroke-width:3"/><text x="802" y="440" class="t-m">MANTENER</text>
+    <path d="M790 504v130" class="ln s-red" style="stroke-width:3"/><text x="802" y="560" class="k-red">IPoE</text><text x="802" y="576" class="t-m">el cliente se reconoce</text><text x="802" y="590" class="t-m">por su línea</text>
+  </g>
+  <text x="480" y="660" text-anchor="middle" class="t t-s t-m">Verde: capa de enlace (PPPoE y PPP). Azul: capa de red (la dirección IP). Lo que hace el BNG detrás está en el curso «BNG».</text>
+</svg></div><figcaption><b>Abrir Internet, visto desde la ONT.</b> Tres participantes: la ONT de la casa 214 (la 0/5/3/5 de la OLT), la OLT y el BNG; el tiempo corre hacia abajo. Arriba, PPPoE: en el <b>descubrimiento</b> (① a ④) la ONT busca un BNG con un PADI, recibe la oferta, pide la sesión y recibe su número; en la <b>sesión</b> (⑤ a ⑦) acuerdan las reglas con LCP, la ONT se identifica con CHAP y recibe su dirección con IPCP; después se mandan ecos para saber que el otro sigue ahí. Abajo, para comparar, IPoE: los cuatro mensajes de DHCP, con la OLT agregando la ubicación de la línea al pedido. Las flechas verdes son de la capa de enlace y las azules, de la capa de red; la OLT solo deja pasar los mensajes por la VLAN 100, salvo el dato de la línea que agrega en IPoE. Lo que pasa del otro lado del BNG, con sus servidores, está en el curso «BNG».</figcaption></figure><div class="prose"><p>Lo que hace el BNG con esos mensajes es tema del curso <a href="https://aaramirez.github.io/bng/temario.html" target="_blank" rel="noopener">BNG: la puerta de banda ancha</a>, en sus capítulos 3 y 4. Para la ONT, lo que importa es que <b>el usuario y la clave están cargados en ella</b>, y que un error en esos datos deja la luz de la fibra perfecta y a Carmen sin Internet.</p><p>PPPoE tiene un costo pequeño que se nota en un lugar inesperado. Cada trama de la sesión lleva 8 bytes más de cabecera, así que el paquete más grande que cabe ya no es de 1.500 bytes, el tamaño normal de Ethernet, sino de 1.492. A ese tamaño máximo se le dice <b>MTU</b> (<i>Maximum Transmission Unit</i>, unidad máxima de transmisión). Algunos operadores agrandan las tramas de su red para devolverle al cliente los 1.500 bytes completos, una opción que describe la <a href="https://www.rfc-editor.org/rfc/rfc4638" target="_blank" rel="noopener">RFC 4638</a>. Puedes buscar tu propio límite.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>¿Cuál es el paquete más grande que sale de tu casa?</h3></div><p>Vas a mandar unos pocos <code>ping</code> de distinto tamaño marcados como «no fragmentar» y ver cuál es el más grande que pasa. No cambia nada en tu red.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac">macOS</button><button type="button" role="tab" data-so="linux">Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>ping -n 2 -f -l 1472 1.1.1.1</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>ping -n 2 -f -l 1464 1.1.1.1</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>ping -n 2 -f -l 1400 1.1.1.1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac"><div class="cmd-l"><code>ping -c 2 -D -s 1472 1.1.1.1</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>ping -c 2 -D -s 1464 1.1.1.1</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>ping -c 2 -D -s 1400 1.1.1.1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="linux"><div class="cmd-l"><code>ping -c 2 -M do -s 1472 1.1.1.1</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>ping -c 2 -M do -s 1464 1.1.1.1</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>ping -c 2 -M do -s 1400 1.1.1.1</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>El número es el tamaño de los datos del <code>ping</code>. Súmale 28 bytes de cabeceras (20 de IP y 8 de ICMP) para obtener el tamaño del paquete: 1.472 da un paquete de 1.500, y 1.464, uno de 1.492.</span></li><li><span>Anota cuál es el primero que recibe respuesta. Si el sistema dice «Es necesario fragmentar» o «Message too long», ese tamaño no pasó.</span></li><li><span>Si ninguno pasa, prueba con números más chicos (1.300, 1.200) hasta encontrar uno que sí.</span></li></ol><p><b>Qué observar:</b> si pasa el de 1.472, tu camino admite paquetes de 1.500 bytes: tu conexión es IPoE o una sesión PPPoE con tramas agrandadas. Si falla el de 1.472 y pasa el de 1.464, el límite es de 1.492: la huella típica de una sesión PPPoE como la de Carmen. Si el límite es todavía menor, hay otro túnel en el camino, como una VPN o el Wi-Fi de una oficina con sus propias reglas. En redes móviles el resultado cambia. Algunos servidores no contestan <code>ping</code>; <code>1.1.1.1</code> suele hacerlo.</p></div></section>
+<section><h2>Voz: el puerto de teléfono y el cliente SIP de la ONT</h2><div class="prose"><p>El teléfono de Carmen es el mismo aparato de siempre, con su cable en espiral, conectado a un conector que la ONT tiene atrás, más chico que los de red. Ese puerto se llama <b>FXS</b> (<i>Foreign Exchange Station</i>, estación de intercambio externo), un nombre heredado de la telefonía clásica que quiere decir «aquí se enchufa un teléfono». Del otro lado del cable, el teléfono cree que está conectado a una central telefónica de las de antes. Para que lo crea, la ONT hace todo lo que hacía esa central:</p><ul><li><b>Da el tono</b> cuando Carmen levanta el auricular.</li><li><b>Hace sonar el timbre</b> con la tensión que necesita la campanilla del teléfono.</li><li><b>Entiende las teclas</b>: los tonos que suenan al marcar, llamados <b>DTMF</b> (<i>Dual-Tone Multi-Frequency</i>, multifrecuencia de dos tonos).</li><li><b>Convierte la voz</b> en datos y al revés: toma la señal del micrófono, la digitaliza con un <b>códec</b> (<i>codec</i>, codificador-decodificador), casi siempre <b>G.711</b>, que usa 64 kbps (kilobits por segundo), y la manda en paquetes.</li></ul><p>Todo eso lo hace una parte de la ONT que, si fuera una caja aparte, se llamaría <b>ATA</b> (<i>Analog Telephone Adapter</i>, adaptador de teléfono analógico). En la ONT de Carmen viene adentro.</p><p>Pero digitalizar la voz no alcanza: hay que <b>armar las llamadas</b>. Para eso la ONT habla <b>SIP</b> (<i>Session Initiation Protocol</i>, protocolo de inicio de sesión), la norma de la IETF (<a href="https://www.rfc-editor.org/rfc/rfc3261" target="_blank" rel="noopener">RFC 3261</a>) con la que se arman casi todas las llamadas por Internet. La ONT es un <b>cliente SIP</b> (<i>SIP user agent</i>, agente de usuario SIP), igual que una aplicación de llamadas en un celular. Del otro lado está la <b>plataforma de voz</b> del operador, el conjunto de servidores que hace hoy el trabajo de la antigua central.</p><p>La conexión de voz de la ONT tiene sus propios datos, separados de los de Internet: su propia dirección IP, que pide por DHCP en la VLAN 30; la dirección de la plataforma de voz; el número de teléfono de Carmen, y una clave de voz que no es la de PPPoE. Esos datos se los carga la OLT por OMCI o el ACS por TR-069, según el operador. En el árbol de parámetros que usa el ACS viven en la rama <code>Device.Services.VoiceService</code>, que define la norma <b>TR-104</b> del Broadband Forum.</p><p>Con esos datos, el trabajo de la ONT con la voz tiene dos momentos:</p><ol class="steps"><li><span><b>Registrarse.</b> Apenas tiene dirección, la ONT manda un <code>REGISTER</code> a la plataforma: «el número de Carmen está aquí, en esta dirección». La plataforma le pide que demuestre que conoce la clave y, si la prueba es buena, contesta <code>200 OK</code>. El registro vence, típicamente en una hora, y la ONT lo renueva antes. Mientras el registro esté vigente, la plataforma sabe adónde mandar las llamadas que entran.</span></li><li><span><b>Llamar.</b> Cuando Carmen marca, la ONT manda un <code>INVITE</code> con el número de destino; la plataforma contesta <code>100 Trying</code> (lo estoy intentando), luego <code>180 Ringing</code> (está sonando) y, cuando atienden, <code>200 OK</code>. La ONT confirma con un <code>ACK</code> y empieza a mandar y recibir la voz en paquetes <b>RTP</b> (<i>Real-time Transport Protocol</i>, protocolo de transporte en tiempo real). Al colgar, uno de los dos manda un <code>BYE</code>.</span></li></ol></div><figure class="fig fig-flujo" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 580" style="min-width:680px" role="img" aria-label="Flujo de la voz de Carmen. Participantes: el teléfono de la casa, la ONT con su puerto de teléfono y su cliente SIP, y la plataforma de voz del operador. Registro: uno, al encenderse la ONT manda un REGISTER con el número de Carmen; dos, la plataforma responde 200 OK. Llamada: tres, Carmen levanta el auricular y la ONT le da tono; cuatro, marca y la ONT entiende los tonos; cinco, la ONT manda un INVITE; seis, la plataforma responde 100 Trying y 180 Ringing; siete, responde 200 OK cuando atienden; ocho, la ONT confirma con ACK y empiezan a ir y venir los paquetes de voz RTP, mientras entre el teléfono y la ONT viaja la señal analógica. Al final, quien cuelga manda un BYE.">
+  <defs>
+    <marker id="o73-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+    <marker id="o73-fl-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="o73-fl-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+  </defs>
+  <rect x="70" y="14" width="160" height="52" rx="10" class="caja"/><text x="150" y="36" text-anchor="middle" class="t t-b">Teléfono</text><text x="150" y="54" text-anchor="middle" class="t t-s t-m">el aparato de siempre</text>
+  <rect x="330" y="14" width="200" height="52" rx="10" class="d-casa"/><text x="430" y="36" text-anchor="middle" class="t t-b">ONT</text><text x="430" y="54" text-anchor="middle" class="t t-s">puerto FXS + cliente SIP</text>
+  <rect x="620" y="14" width="200" height="52" rx="10" class="c-apl"/><text x="720" y="36" text-anchor="middle" class="t t-b">Plataforma de voz</text><text x="720" y="54" text-anchor="middle" class="t t-s">del operador · VLAN 30</text>
+  <line x1="150" y1="66" x2="150" y2="540" class="vida"/>
+  <line x1="430" y1="66" x2="430" y2="540" class="vida"/>
+  <line x1="720" y1="66" x2="720" y2="540" class="vida"/>
+
+  <g class="t t-s">
+    <line x1="430" y1="106" x2="718" y2="106" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#o73-fl-apl)"/>
+    <text x="440" y="98">① <tspan class="t-b t-mono">REGISTER</tspan> · «este número está aquí»</text>
+    <line x1="720" y1="144" x2="432" y2="144" class="ln s-apl" style="stroke-width:2" marker-end="url(#o73-fl-apl)"/>
+    <text x="470" y="136">② <tspan class="t-b t-mono">200 OK</tspan> · vale por 1 hora</text>
+
+    <line x1="150" y1="198" x2="428" y2="198" class="ln" style="stroke-width:2" marker-end="url(#o73-fl)"/>
+    <text x="160" y="190">③ levanta el auricular</text>
+    <line x1="430" y1="226" x2="152" y2="226" class="ln" style="stroke-width:2" marker-end="url(#o73-fl)"/>
+    <text x="250" y="244" class="t-m">tono (lo da la ONT)</text>
+    <line x1="150" y1="272" x2="428" y2="272" class="ln" style="stroke-width:2" marker-end="url(#o73-fl)"/>
+    <text x="160" y="264">④ marca (tonos DTMF)</text>
+
+    <line x1="430" y1="310" x2="718" y2="310" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#o73-fl-apl)"/>
+    <text x="440" y="302">⑤ <tspan class="t-b t-mono">INVITE</tspan> · al número marcado</text>
+    <line x1="720" y1="346" x2="432" y2="346" class="ln s-apl" style="stroke-width:2" marker-end="url(#o73-fl-apl)"/>
+    <text x="446" y="338">⑥ <tspan class="t-b t-mono">100 Trying</tspan>, <tspan class="t-b t-mono">180 Ringing</tspan></text>
+    <line x1="430" y1="356" x2="152" y2="356" class="ln" style="stroke-width:2" marker-end="url(#o73-fl)"/>
+    <text x="196" y="374" class="t-m">tono de llamada</text>
+    <line x1="720" y1="400" x2="432" y2="400" class="ln s-apl" style="stroke-width:2" marker-end="url(#o73-fl-apl)"/>
+    <text x="446" y="392">⑦ <tspan class="t-b t-mono">200 OK</tspan> · «atendieron»</text>
+    <line x1="430" y1="434" x2="718" y2="434" class="ln s-apl" style="stroke-width:2" marker-end="url(#o73-fl-apl)"/>
+    <text x="440" y="428">⑧ <tspan class="t-b t-mono">ACK</tspan></text>
+
+    <line x1="434" y1="474" x2="716" y2="474" class="ln s-tra" style="stroke-width:4" marker-start="url(#o73-fl-tra)" marker-end="url(#o73-fl-tra)"/>
+    <text x="446" y="466" class="k-tra t-b">voz en paquetes RTP · G.711, 64 kbps</text>
+    <line x1="154" y1="474" x2="426" y2="474" class="ln" style="stroke-width:3" marker-start="url(#o73-fl)" marker-end="url(#o73-fl)"/>
+    <text x="164" y="466" class="t-m">voz analógica por el cable</text>
+    <line x1="430" y1="520" x2="718" y2="520" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#o73-fl-apl)"/>
+    <text x="440" y="514"><tspan class="t-b t-mono">BYE</tspan> · al colgar</text>
+  </g>
+
+  <g class="t t-xs t-b">
+    <path d="M850 92v62" class="ln s-apl" style="stroke-width:3"/><text x="862" y="116" class="k-apl">REGISTRO</text><text x="862" y="132" class="t-m">al encender y</text><text x="862" y="146" class="t-m">cada hora</text>
+    <path d="M850 186v340" class="ln s-apl" style="stroke-width:3"/><text x="862" y="300" class="k-apl">LLAMADA</text><text x="862" y="316" class="t-m">cada vez que</text><text x="862" y="330" class="t-m">alguien marca</text>
+  </g>
+  <text x="480" y="566" text-anchor="middle" class="t t-s t-m">Gris: telefonía analógica entre el aparato y la ONT. Rosa: mensajes SIP. Morado: la voz en paquetes.</text>
+</svg></div><figcaption><b>La voz de Carmen, del auricular a la plataforma.</b> Tres participantes: el teléfono de la casa, la ONT con su puerto de teléfono y su cliente SIP, y la plataforma de voz del operador; el tiempo corre hacia abajo. En el <b>registro</b> (① y ②), apenas se enciende, la ONT manda un REGISTER con el número de Carmen y la plataforma lo acepta. En la <b>llamada</b> (③ a ⑧), Carmen levanta el auricular y la ONT le da tono; marca, la ONT manda un INVITE, recibe «está sonando» y «atendieron», confirma con un ACK y empiezan a ir y venir los paquetes de voz. Las flechas grises entre el teléfono y la ONT son señal eléctrica de telefonía analógica; las rosadas son SIP y la doble, la voz en paquetes RTP. A la derecha, cuántas veces pasa cada fase: el registro, cada hora; la llamada, cada vez que alguien marca.</figcaption></figure><div class="prose"><p>SIP, los códecs y la plataforma de voz se explican desde cero en «Voz sobre IP», el <a href="https://aaramirez.github.io/telco/22-voz-sobre-ip.html" target="_blank" rel="noopener">capítulo 22 de <i>Cómo funciona un telco</i></a>. Para la ONT, conviene recordar tres cosas. La primera: <b>el tono lo da la ONT, no la plataforma</b>. Muchas ONT dan tono aunque su registro haya fallado (otras lo cortan o dan un tono distinto, según cómo las configure el operador), así que un teléfono con tono no prueba que la línea funcione. La segunda: <b>sin registro no hay llamadas</b>, ni las que salen ni las que entran, aunque Internet ande perfecto. Y la tercera: <b>sin electricidad no hay voz</b>. El teléfono de cobre de antes recibía energía de la central; el de Carmen depende del enchufe de la ONT. El capítulo 2 explica qué cambia con una batería de respaldo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira un registro y una llamada SIP de verdad</h3></div><p>Vas a abrir una captura pública de ejemplo con una llamada SIP y leerla mensaje por mensaje. Necesitas <b>Wireshark</b>, el analizador de tráfico gratuito (<a href="https://www.wireshark.org/download.html" target="_blank" rel="noopener">wireshark.org</a>). No se captura nada de tu red: solo se abre un archivo.</p><ol class="steps"><li><span>Descarga la captura <a href="https://wiki.wireshark.org/uploads/__moin_import__/attachments/SampleCaptures/sip-rtp-g711.pcap" target="_blank" rel="noopener">sip-rtp-g711.pcap</a> de la página de capturas de ejemplo de Wireshark y ábrela.</span></li><li><span>Escribe <code>sip</code> en la barra de filtro y presiona Enter. Mira la columna <i>Info</i>: verás el <code>INVITE</code>, las respuestas y el <code>BYE</code>.</span></li><li><span>Abre el menú <i>Telefonía</i> → <i>Llamadas VoIP</i> (<i>Telephony</i> → <i>VoIP Calls</i>), elige la llamada y aprieta <i>Diagrama de flujo</i> (<i>Flow Sequence</i>).</span></li><li><span>Cambia el filtro a <code>rtp</code> y mira cada cuánto sale un paquete de voz y cuántos bytes lleva.</span></li></ol><p><b>Qué observar:</b> el diagrama de flujo que dibuja Wireshark es el de la figura de esta sección, sin el teléfono analógico: <code>INVITE</code>, <code>100 Trying</code>, <code>200 OK</code>, <code>ACK</code>, la voz y el <code>BYE</code>. Esta captura la armó un programa de pruebas que atiende al instante, así que no trae el <code>180 Ringing</code>, y tampoco un <code>REGISTER</code>; en una ONT real, el registro sale apenas se enciende. Los paquetes RTP salen cada 20 milisegundos, 50 por segundo, con 160 bytes de voz cada uno: 160 × 8 × 50 da los 64 kbps de G.711. Es exactamente lo que hace la ONT de Carmen mientras ella habla.</p></div></section>
+<section><h2>TV: el decodificador, la VLAN de TV y la salida de RF</h2><div class="prose"><p>La televisión es el servicio más distinto de los cuatro, porque <b>no viaja por un canal propio de la casa</b>. Un partido de fútbol lo miran cientos de vecinos a la vez, y mandar una copia por casa llenaría la fibra. Por eso la TV en vivo viaja como <b>multicast</b> (difusión a un grupo): una sola copia de cada canal baja por cada puerto de la OLT, y la reciben solo las casas que la pidieron. Cada canal tiene una dirección de grupo, como <code>239.1.1.11</code> para el de deportes de Fibra Ejemplo. Dentro de la fibra, esa copia baja por un único <b>GEM multicast</b>, el mismo para todas las ONT del puerto, y afuera, por la VLAN 40.</p><p>El que pide los canales es el <b>decodificador</b> (<i>set-top box</i>, STB), la caja que Jorge conectó al puerto 4. Cuando Carmen aprieta un número en el control remoto, el decodificador manda un mensaje <b>IGMP</b> (<i>Internet Group Management Protocol</i>, protocolo de gestión de grupos de Internet): «quiero unirme al grupo <code>239.1.1.11</code>». Cuando cambia de canal, manda otro: «dejo el grupo anterior». La ONT tiene tres trabajos en ese ir y venir:</p><ol class="steps"><li><span><b>Revisar el pedido.</b> La OLT le dejó por OMCI una lista de grupos permitidos según el paquete que pagó Carmen. Si el decodificador pide un canal que no está en la lista, la ONT no lo deja pasar.</span></li><li><span><b>Avisar hacia arriba.</b> La ONT sube el pedido hacia la OLT, que se encarga de que el canal baje al puerto. En muchas ONT, en vez de pasar el mensaje tal cual, la ONT lo lee al pasar (<b>IGMP snooping</b>, «espiar IGMP») o lo contesta en nombre de la red (<b>IGMP proxy</b>, intermediario IGMP).</span></li><li><span><b>Filtrar lo que baja.</b> Como la luz llega a todas las casas, por el GEM multicast bajan todos los canales que pidió cualquier vecino del puerto. La ONT deja pasar hacia el puerto 4 <b>solo</b> los grupos que pidió su decodificador. Si no filtrara, el cable del decodificador recibiría treinta canales a la vez.</span></li></ol></div><figure class="fig fig-flujo" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 520" style="min-width:680px" role="img" aria-label="Flujo de un cambio de canal con la ONT en el medio. Participantes: el decodificador de la sala, la ONT, la OLT y la cabecera de TV. Uno, el decodificador pide el grupo 239.1.1.11 del canal de deportes con IGMP. Dos, la ONT revisa que el canal esté en su lista de permitidos y anota que el puerto 4 lo quiere. Tres, la ONT sube el pedido a la OLT. Cuatro, el canal baja de la cabecera a la OLT por la VLAN 40 y la OLT lo copia al GEM multicast del puerto. Cinco, la ONT recibe todos los canales del puerto y deja pasar al puerto 4 solo el de deportes. Seis, al cambiar de canal el decodificador avisa que deja el grupo y la ONT deja de copiarlo.">
+  <defs>
+    <marker id="o74-fl-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker>
+    <marker id="o74-fl-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+  </defs>
+  <rect x="40" y="14" width="160" height="52" rx="10" class="caja"/><text x="120" y="36" text-anchor="middle" class="t t-b">Decodificador</text><text x="120" y="54" text-anchor="middle" class="t t-s t-m">en el puerto LAN 4</text>
+  <rect x="280" y="14" width="160" height="52" rx="10" class="d-casa"/><text x="360" y="36" text-anchor="middle" class="t t-b">ONT</text><text x="360" y="54" text-anchor="middle" class="t t-s">revisa y filtra</text>
+  <rect x="520" y="14" width="160" height="52" rx="10" class="caja"/><text x="600" y="36" text-anchor="middle" class="t t-b">OLT</text><text x="600" y="54" text-anchor="middle" class="t t-s t-m">tabla de grupos</text>
+  <rect x="740" y="14" width="180" height="52" rx="10" class="d-oper"/><text x="830" y="36" text-anchor="middle" class="t t-b">Cabecera de TV</text><text x="830" y="54" text-anchor="middle" class="t t-s">un grupo por canal</text>
+  <line x1="120" y1="66" x2="120" y2="480" class="vida"/>
+  <line x1="360" y1="66" x2="360" y2="480" class="vida"/>
+  <line x1="600" y1="66" x2="600" y2="480" class="vida"/>
+  <line x1="830" y1="66" x2="830" y2="480" class="vida"/>
+
+  <g class="t t-s">
+    <line x1="120" y1="110" x2="358" y2="110" class="ln s-red" style="stroke-width:2.2" marker-end="url(#o74-fl-red)"/>
+    <text x="128" y="102">① IGMP: «me uno a <tspan class="t-mono">239.1.1.11</tspan>»</text>
+    <rect x="372" y="124" width="216" height="46" rx="6" class="c-red"/>
+    <text x="380" y="143">② ¿está en el paquete? sí:</text><text x="380" y="161">anoto «puerto 4 → deportes»</text>
+    <line x1="360" y1="196" x2="598" y2="196" class="ln s-red" style="stroke-width:2.2" marker-end="url(#o74-fl-red)"/>
+    <text x="370" y="188">③ sube el pedido</text>
+    <line x1="830" y1="246" x2="602" y2="246" class="ln s-tra" style="stroke-width:4" marker-end="url(#o74-fl-tra)"/>
+    <text x="612" y="234" class="k-tra">④ el canal baja por la VLAN 40</text>
+    <line x1="600" y1="290" x2="362" y2="290" class="ln s-tra" style="stroke-width:4" marker-end="url(#o74-fl-tra)"/>
+    <text x="372" y="278" class="k-tra">por el GEM multicast del puerto</text>
+    <text x="372" y="310" class="t-m">(junto con los canales de los vecinos)</text>
+    <line x1="360" y1="340" x2="122" y2="340" class="ln s-tra" style="stroke-width:4" marker-end="url(#o74-fl-tra)"/>
+    <text x="134" y="328" class="k-tra">⑤ solo deportes, al puerto 4</text>
+    <line x1="120" y1="400" x2="358" y2="400" class="ln s-red" style="stroke-width:2" marker-end="url(#o74-fl-red)"/>
+    <text x="128" y="392">⑥ IGMP: «dejo <tspan class="t-mono">239.1.1.11</tspan>»</text>
+    <text x="128" y="420" class="t-m">la ONT deja de copiarlo hacia la sala</text>
+    <line x1="360" y1="450" x2="598" y2="450" class="ln s-red ln-d" style="stroke-width:2" marker-end="url(#o74-fl-red)"/>
+    <text x="370" y="442" class="t-m">y avisa a la OLT</text>
+  </g>
+  <text x="480" y="508" text-anchor="middle" class="t t-s t-m">Azul: pedidos IGMP. Morado grueso: el video. La copia por puerto la decide la OLT (curso «OLT», capítulo 8).</text>
+</svg></div><figcaption><b>Cambiar de canal, con la ONT en el medio.</b> Cuatro participantes: el decodificador de la sala, la ONT, la OLT y la cabecera de TV del operador; el tiempo corre hacia abajo. ① Carmen aprieta un número y el decodificador pide el grupo del canal de deportes con un mensaje IGMP. ② La ONT revisa que ese canal esté en su lista de permitidos y anota que el puerto 4 lo quiere. ③ La ONT sube el pedido hacia la OLT. ④ El canal baja de la cabecera a la OLT por la VLAN 40 y la OLT lo copia al GEM multicast del puerto. ⑤ La ONT, que recibe todos los canales del puerto, deja pasar al puerto 4 solo el de deportes. ⑥ Al cambiar de canal, el decodificador avisa que deja el grupo y la ONT deja de copiarlo. Las flechas azules son IGMP; la morada gruesa, el video.</figcaption></figure><div class="prose"><p>Lo que pasa en la OLT con esos pedidos está en el capítulo 8 del curso <a href="https://aaramirez.github.io/olt/08-tv-en-la-olt.html" target="_blank" rel="noopener">OLT</a>, y cómo funcionan el multicast y la TV por IP en general, en el <a href="https://aaramirez.github.io/telco/23-television-por-ip.html" target="_blank" rel="noopener">capítulo 23 de <i>Cómo funciona un telco</i></a>.</p><p>Hay una segunda forma de llevar la TV que no usa nada de esto. Algunas ONT tienen una salida coaxial de <b>RF</b> (<i>radio frequency</i>, radiofrecuencia), la que el capítulo 1 presentó: la central manda los canales como una tercera luz de 1550 nm por la misma fibra, y la ONT la convierte en la señal de antena de siempre, que va directo al televisor sin decodificador. Para la ONT ese servicio es casi pasivo: no hay VLAN, ni pedidos, ni lista de permitidos; cada televisor sintoniza lo que quiera de lo que llega. Si la luz de 1550 nm no llega, no hay TV por RF, aunque Internet y voz anden perfecto.</p></div></section>
+<section><h2>Puente o router: qué cambia para cada servicio</h2><div class="prose"><p>El capítulo 1 presentó las dos formas de trabajar de una ONT: <b>puente</b> (<i>bridge</i>), cuando solo traduce y entrega la conexión tal cual a un router de atrás, y <b>router</b>, cuando hace también el trabajo de la casa. Ahora se puede decir con precisión qué cambia, porque la elección no es para toda la caja: <b>se hace conexión por conexión</b>. Por eso las pantallas del mercado muestran una <code>R</code> (<i>route</i>, enrutar) o una <code>B</code> (<i>bridge</i>, puente) en el nombre de cada conexión.</p><p>Supón que el vecino de Carmen, el de la casa 215, tiene un router propio muy bueno y pide usarlo. Fibra Ejemplo pasa <b>solo la conexión de Internet</b> de su ONT a modo puente:</p><ul><li><b>Internet</b>: la ONT ya no abre la sesión. Deja pasar la VLAN 100 hacia el puerto 1, y es el router del vecino el que manda el PADI, se identifica con el usuario y la clave y recibe la dirección pública. Las direcciones de la casa y el Wi-Fi también pasan a ser del router del vecino. El Wi-Fi de la ONT se apaga, para que no haya dos redes peleando por el aire.</li><li><b>Voz</b>: no cambia. La conexión de voz sigue en modo router, dentro de la ONT, con su propia dirección y su registro SIP. El teléfono sigue enchufado a la ONT.</li><li><b>TV</b>: casi no cambia. Suele trabajar en puente desde el principio: la ONT deja pasar la VLAN 40 hacia el puerto del decodificador y solo revisa y filtra los pedidos IGMP.</li><li><b>Gestión</b>: no cambia. La ONT sigue hablando con el ACS por la VLAN 50. Lo que cambia es <b>lo que el ACS puede ver</b>: la ONT, sí; el router del vecino y su Wi-Fi, no.</li></ul></div><figure class="fig fig-comparacion" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:680px" role="img" aria-label="Comparación de la misma ONT en dos casas. En la casa 214 la ONT trabaja como router para Internet: abre la sesión PPPoE, reparte direcciones y da el Wi-Fi. En la casa 215 la conexión de Internet está en puente: la VLAN 100 pasa al puerto 1 y el router del cliente abre la sesión, reparte direcciones y da su Wi-Fi; el Wi-Fi de la ONT se apaga. La voz, la TV y la gestión son iguales en las dos casas. Última fila: en la casa 214 el ACS ve la ONT y el Wi-Fi; en la 215 ve la ONT pero no el Wi-Fi.">
+  <text x="20" y="34" class="t t-xs t-b t-m">CONEXIÓN</text>
+  <rect x="200" y="14" width="360" height="34" rx="8" class="d-casa"/><text x="380" y="36" text-anchor="middle" class="t t-b">Casa 214 · ONT router</text>
+  <rect x="580" y="14" width="360" height="34" rx="8" class="d-casa"/><text x="760" y="36" text-anchor="middle" class="t t-b">Casa 215 · Internet en puente</text>
+
+  <g class="t t-s">
+    <text x="20" y="86" class="t-b">Internet (VLAN 100)</text>
+    <rect x="200" y="60" width="360" height="66" rx="8" class="c-red"/>
+    <text x="214" y="82">La ONT abre la sesión PPPoE (R)</text><text x="214" y="100">reparte direcciones, hace NAT</text><text x="214" y="118">y da el Wi-Fi</text>
+    <rect x="580" y="60" width="360" height="66" rx="8" class="c-enl"/>
+    <text x="594" y="82">La ONT deja pasar la VLAN 100 al puerto 1 (B)</text><text x="594" y="100">el router del cliente abre la sesión y da su Wi-Fi</text><text x="594" y="118">el Wi-Fi de la ONT se apaga</text>
+
+    <text x="20" y="160" class="t-b">Voz (VLAN 30)</text>
+    <rect x="200" y="140" width="360" height="40" rx="8" class="caja"/><text x="214" y="165" class="t-m">En la ONT: dirección propia y registro SIP</text>
+    <rect x="580" y="140" width="360" height="40" rx="8" class="caja"/><text x="594" y="165" class="t-m">Igual: el teléfono sigue en la ONT</text>
+
+    <text x="20" y="214" class="t-b">TV (VLAN 40)</text>
+    <rect x="200" y="194" width="360" height="40" rx="8" class="caja"/><text x="214" y="219" class="t-m">Puente al puerto 4, con filtro de canales</text>
+    <rect x="580" y="194" width="360" height="40" rx="8" class="caja"/><text x="594" y="219" class="t-m">Igual</text>
+
+    <text x="20" y="268" class="t-b">Gestión (VLAN 50)</text>
+    <rect x="200" y="248" width="360" height="40" rx="8" class="caja"/><text x="214" y="273" class="t-m">La ONT llama al ACS</text>
+    <rect x="580" y="248" width="360" height="40" rx="8" class="caja"/><text x="594" y="273" class="t-m">Igual</text>
+  </g>
+
+  <line x1="20" y1="310" x2="940" y2="310" class="ln"/>
+  <g class="t t-s">
+    <text x="20" y="340" class="t-b">Qué ve el ACS</text>
+    <rect x="200" y="320" width="360" height="56" rx="8" class="d-casa"/>
+    <text x="214" y="342" class="t-b">La ONT, la sesión y el Wi-Fi</text><text x="214" y="362">el agente puede cambiar canal y clave</text>
+    <rect x="580" y="320" width="360" height="56" rx="8" class="d-sis"/>
+    <text x="594" y="342" class="t-b k-sis">La ONT, pero no el Wi-Fi</text><text x="594" y="362">el Wi-Fi es del router del cliente</text>
+    <text x="20" y="400" class="t-b">Quién recibe la llamada</text>
+    <text x="214" y="400">el operador</text>
+    <text x="594" y="400">el operador, igual</text>
+  </g>
+  <text x="480" y="432" text-anchor="middle" class="t t-s t-m">El modo puente se elige conexión por conexión: aquí solo cambió Internet. Las filas grises no cambian.</text>
+</svg></div><figcaption><b>La misma ONT, en modo router y con Internet en puente.</b> Dos columnas, una por casa. En la casa 214, la ONT hace de router para Internet: abre la sesión PPPoE, reparte direcciones y da el Wi-Fi. En la casa 215, la conexión de Internet de la ONT está en puente: la VLAN 100 pasa al puerto 1 y el router del cliente abre la sesión, reparte direcciones y da su propio Wi-Fi. Las filas de voz, TV y gestión son iguales en las dos casas, en gris, porque no cambian. Abajo, la fila que más pesa para atención: en la casa 215 el ACS ve la ONT, pero no el Wi-Fi.</figcaption></figure><div class="prose"><p>La consecuencia práctica es para quien atiende. En una casa con Internet en puente, cuando el cliente dice «Internet anda lento», el agente puede confirmar que la ONT está bien y que la sesión está abierta, pero no puede mirar ni ajustar el Wi-Fi: ese pertenece al router del cliente. Las razones por las que un operador decide una cosa u otra, y la trampa de dos routers en fila, siguen en el capítulo 9.</p></div></section>
+<section><h2>Cuando un servicio anda y otro no</h2><div class="prose"><p>Con las cuatro conexiones a la vista, la frase de Carmen («el teléfono no tiene tono, pero Internet anda perfecto») se puede leer como la lee Lucía. Si Internet anda, hay luz, la ONT está activa y registrada en la OLT, y los canales GEM funcionan. Lo que falla está en algo que solo usa la voz: el puerto de teléfono, el canal GEM 2, la conexión de voz o el registro SIP.</p><p>Pero hay un detalle: Carmen dijo «no tiene tono». Como el tono lo da la ONT, un teléfono sin tono apunta primero a lo más cercano: el aparato, el cable o el puerto FXS. Si eso está bien, sigue el registro, porque hay ONT configuradas para cortar el tono cuando no están registradas. Un teléfono <b>con</b> tono que no puede llamar apunta más lejos: el registro SIP o la plataforma. En el caso de Carmen, el cable del teléfono se había salido a medias del conector cuando movieron el mueble. Lucía lo resolvió con una pregunta y sin visita.</p><div class="tbl"><table><thead><tr><th>Lo que dice el cliente</th><th>Lo que eso descarta</th><th>Dónde mirar primero</th></tr></thead><tbody><tr><td>«Nada funciona y hay una luz roja»</td><td>Nada: es la fibra o la activación</td><td>Potencia y estado en la OLT (capítulos 4 y 10)</td></tr><tr><td>«Hay TV y teléfono, pero no Internet»</td><td>La luz y la activación</td><td>La sesión PPPoE: usuario, clave, estado de la cuenta (curso «BNG»)</td></tr><tr><td>«Internet anda, pero el teléfono no tiene tono»</td><td>La luz, la activación y la red</td><td>El aparato, el cable y el puerto de teléfono; después, el registro SIP</td></tr><tr><td>«El teléfono tiene tono, pero no puede llamar»</td><td>El aparato y el puerto</td><td>El registro SIP: la cuenta de voz y el canal GEM 2</td></tr><tr><td>«Internet anda, pero la TV dice "sin señal"»</td><td>La luz y la activación</td><td>El decodificador en el puerto 4, la lista de canales permitidos, el GEM multicast</td></tr><tr><td>«Todo anda, pero no pueden cambiarme la clave del Wi-Fi»</td><td>Todos los servicios del cliente</td><td>La conexión de gestión: el canal GEM 3 y la VLAN 50 hacia el ACS</td></tr></tbody></table></div><p>La última fila merece una nota. Si la conexión de gestión se cae, <b>el cliente no nota nada</b>; lo nota el operador, que ya no puede ver ni cambiar esa ONT desde el ACS. Por eso conviene vigilar las ONT que no llaman al ACS desde hace días: el día que tengan un problema no se van a poder atender a distancia.</p><p>Pruébalo tú: sigue cada servicio de la fibra al puerto y corta, de a uno, los tramos que lo sostienen.</p></div><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Dentro de la ONT</h3></div><p class="hint">Elige un servicio y mira su camino, de la fibra al puerto: el canal GEM, la conexión con su VLAN y el puerto de la casa. Después corta un tramo por vez (un canal GEM, la sesión PPPoE, el registro SIP o la luz entera) y mira qué servicios caen, qué luces ve Carmen y dónde buscaría Lucía. Al final pasa Internet a modo puente y mira qué cambia.</p><style>
+[id="07-lab-1"] .o7a-cortes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:6px 14px;margin:0;padding:0;border:0}
+[id="07-lab-1"] .o7a-cortes legend{font:700 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+[id="07-lab-1"] .o7a-cortes label{display:flex;gap:8px;align-items:flex-start;font:500 .9rem/1.35 var(--f-display);color:var(--ink);cursor:pointer}
+[id="07-lab-1"] .o7a-cortes input{accent-color:var(--warm);margin-top:3px}
+[id="07-lab-1"] .o7a-fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:600 .86rem var(--f-display)}
+[id="07-lab-1"] svg{min-width:560px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="07-lab-1"] svg .o7a-t{fill:var(--ink);font-size:13px}
+[id="07-lab-1"] svg .o7a-tb{fill:var(--ink);font-size:13px;font-weight:700}
+[id="07-lab-1"] svg .o7a-tm{fill:var(--muted);font-size:12px}
+[id="07-lab-1"] svg .o7a-box{fill:var(--card);stroke:var(--line);stroke-width:1.4}
+[id="07-lab-1"] svg .o7a-gem{fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.4}
+[id="07-lab-1"] svg .o7a-con{fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1.4}
+[id="07-lab-1"] svg .o7a-con.apl{fill:var(--c-apl-s);stroke:var(--c-apl)}
+[id="07-lab-1"] svg .o7a-port{fill:var(--d-casa-s);stroke:var(--d-casa);stroke-width:1.4}
+[id="07-lab-1"] svg .o7a-ln{stroke:var(--muted);stroke-width:2;fill:none}
+[id="07-lab-1"] svg .o7a-fib{stroke:var(--c-fis);stroke-width:4;fill:none}
+[id="07-lab-1"] svg .sel .o7a-ln{stroke:var(--accent);stroke-width:3.5;stroke-dasharray:9 6;animation:o7a-run 1s linear infinite}
+[id="07-lab-1"] svg .sel rect{stroke-width:2.6}
+[id="07-lab-1"] svg .roto .o7a-ln{stroke:var(--warm);stroke-dasharray:4 4;animation:none}
+[id="07-lab-1"] svg .apag{opacity:.32}
+[id="07-lab-1"] svg .o7a-x{stroke:var(--warm);stroke-width:4;stroke-linecap:round}
+[id="07-lab-1"] svg .o7a-luz{stroke:var(--line);stroke-width:1.4}
+[id="07-lab-1"] svg .o7a-luz.ok{fill:var(--good)} [id="07-lab-1"] svg .o7a-luz.off{fill:var(--grid)} [id="07-lab-1"] svg .o7a-luz.mal{fill:var(--warm)}
+@keyframes o7a-run{to{stroke-dashoffset:-15}}
+@media (prefers-reduced-motion: reduce){[id="07-lab-1"] svg .sel .o7a-ln{animation:none}}
+</style>
+<div class="o7a-fila" role="group" aria-label="Servicio a seguir">Seguir el tráfico de:
+  <div class="btns">
+    <button type="button" data-s="inet" aria-pressed="true">Internet</button>
+    <button type="button" data-s="voz" aria-pressed="false">Voz</button>
+    <button type="button" data-s="tv" aria-pressed="false">TV</button>
+    <button type="button" data-s="ges" aria-pressed="false">Gestión</button>
+  </div>
+</div>
+<fieldset class="o7a-cortes">
+  <legend>Corta un tramo</legend>
+  <label><input type="checkbox" id="o7a-luz"> Sin luz en la fibra (acometida cortada)</label>
+  <label><input type="checkbox" id="o7a-g1"> Falta el canal GEM 1 (Internet)</label>
+  <label><input type="checkbox" id="o7a-g2"> Falta el canal GEM 2 (voz)</label>
+  <label><input type="checkbox" id="o7a-g3"> Falta el canal GEM 3 (gestión)</label>
+  <label><input type="checkbox" id="o7a-gm"> Falta el GEM multicast (TV)</label>
+  <label><input type="checkbox" id="o7a-ppp"> Clave de PPPoE equivocada</label>
+  <label><input type="checkbox" id="o7a-sip"> La plataforma rechaza el registro SIP</label>
+  <label><input type="checkbox" id="o7a-cab"> Cable del teléfono suelto</label>
+</fieldset>
+<label class="o7a-fila"><input type="checkbox" id="o7a-puente"> Internet en modo puente (el cliente usa su propio router)</label>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o7a-svg" viewBox="0 0 680 350" role="img" aria-label="La ONT por dentro: canales GEM, conexiones por servicio y puertos de la casa, con el servicio elegido resaltado y los tramos cortados marcados"></svg></div>
+<div class="readout texto" id="o7a-out" aria-live="polite"></div>
+<p class="hint">Modelo simplificado de la ONT de Carmen. En este modelo la ONT da tono aunque no esté registrada, como hacen muchas; otras lo cortan.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región empezó a recibir llamadas de clientes recién instalados que «no tenían TV» aunque el decodificador estaba encendido. La fibra estaba bien e Internet funcionaba. El patrón apareció al cruzar las órdenes: en todos los casos, el técnico había conectado el decodificador en el primer puerto libre, no en el que la ONT tenía atado a la TV. El decodificador pedía su canal por un puerto que llevaba a Internet, y ningún canal le llegaba. La solución fue doble: una etiqueta de color en el puerto de TV de cada ONT y una línea más en el guion de atención («¿en qué número de puerto está conectado el decodificador?»). La lección: la asignación de puertos es invisible para el cliente y para el técnico apurado, y conviene hacerla visible.</p></div><div class="ml"><b>En la práctica</b><p>Cuando un cliente tiene un servicio y no otro, la pregunta útil no es «¿ya reinició?», sino «¿qué servicio anda?». Lo que anda descarta la fibra, la activación y todo lo que los servicios comparten. Desde los sistemas del operador se puede confirmar sin molestar al cliente: la OLT muestra si la ONT está activa y con qué potencia; el BNG, si hay sesión de Internet; la plataforma de voz, si el número está registrado, y el ACS, cuándo llamó la ONT por última vez. Cuatro miradas, una por conexión, y casi siempre una sola está en rojo.</p></div><div class="prose"><p>A las once de la mañana, el teléfono de Carmen volvió a tener tono. En la central, nada había cambiado: la OLT la seguía viendo activa, el BNG mantenía su sesión de 500 Mbps, la plataforma de voz la tenía registrada desde el amanecer y el decodificador seguía pidiendo el canal de noticias. Cuatro conexiones, cada una por su lado.</p><p>La idea con la que cierra este capítulo es la que ordena todo el diagnóstico de servicios: <b>cada servicio tiene su propia conexión dentro de la ONT; por eso puede fallar el teléfono y seguir andando Internet.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué cuatro conexiones arma la ONT de Carmen y con qué VLAN sale cada una?</summary><p>Internet por la VLAN 100, la voz por la 30, la gestión por la 50 y la TV por la 40, cada una con su propio canal GEM dentro de la fibra (la TV, con un GEM multicast compartido por todo el puerto).</p></details><details><summary>¿Qué diferencia hay entre conectar Internet por PPPoE y por IPoE?</summary><p>En PPPoE la ONT abre una sesión y se identifica con un usuario y una clave guardados en ella; en IPoE pide una dirección por DHCP y el operador la reconoce por la línea donde está conectada, sin usuario ni clave.</p></details><details><summary>Un teléfono tiene tono pero no puede llamar ni recibir llamadas. ¿Qué conviene revisar?</summary><p>El registro SIP de la ONT en la plataforma de voz: la cuenta de voz, su clave y el canal de voz. El tono lo da la propia ONT, y muchas lo dan aunque no estén registradas: tenerlo solo prueba que la ONT está encendida y el puerto funciona.</p></details><details><summary>¿Por qué la ONT tiene que filtrar los canales de TV que deja pasar al decodificador?</summary><p>Porque por el GEM multicast llegan a todas las ONT del puerto los canales que pidió cualquier vecino; la ONT deja pasar solo los que pidió su decodificador y están permitidos en su paquete.</p></details><details><summary>Si la conexión de Internet de una ONT se pasa a modo puente, ¿qué pasa con la voz?</summary><p>Nada: la voz es otra conexión, sigue en modo router dentro de la ONT, con su dirección y su registro SIP, y el teléfono sigue enchufado a la ONT.</p></details><details><summary>Si se corta solo el canal de gestión de una ONT, ¿qué nota el cliente?</summary><p>Nada: sus servicios siguen andando. Lo nota el operador, que deja de poder ver y cambiar la ONT desde el ACS.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un SBC y por qué las plataformas de voz suelen poner uno entre las ONT y sus servidores?<small>Pista: busca «Session Border Controller VoIP».</small></li><li>¿Por qué CHAP es más seguro que PAP, y qué es un «desafío» en autenticación?<small>Pista: busca «<a href="https://www.rfc-editor.org/rfc/rfc1994" target="_blank" rel="noopener">RFC 1994</a> CHAP challenge».</small></li><li>¿Qué son las tensiones de llamada (<i>ringing voltage</i>) de una línea telefónica analógica y por qué un puerto FXS puede hacer sonar solo unos pocos teléfonos a la vez?<small>Pista: busca «FXS REN ringer equivalence number».</small></li><li>¿Cómo hace una llamada de emergencia para llegar desde una línea de voz por IP y qué pasa si la casa se quedó sin energía?<small>Pista: busca «VoIP emergency calls battery backup ONT».</small></li><li>¿Qué diferencia hay entre IGMPv2 e IGMPv3 y por qué algunos operadores de TV usan multicast «de fuente específica»?<small>Pista: busca «IGMPv3 SSM source specific multicast».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/22-voz-sobre-ip.html" target="_blank" rel="noopener">Voz sobre IP, capítulo 22 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/telco/23-television-por-ip.html" target="_blank" rel="noopener">Televisión por IP, capítulo 23 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/olt/07-vlan-y-servicios.html" target="_blank" rel="noopener">VLAN y servicios, capítulo 7 del curso OLT <small>lectura</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc2516" target="_blank" rel="noopener">RFC 2516: A Method for Transmitting PPP Over Ethernet (PPPoE) (inglés) <small>norma</small></a><a class="vid" href="https://www.broadband-forum.org/pdfs/tr-104-2-0-0.pdf" target="_blank" rel="noopener">TR-104: modelo de datos del servicio de voz (Broadband Forum, inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const root=document.getElementById('07-lab-1');
+  let sel='inet';
+  const ids=['luz','g1','g2','g3','gm','ppp','sip','cab','puente'];
+  const filas=[
+    {k:'inet',y:24,gem:'GEM 1 · 1013',con:'Internet · VLAN 100',sub:'sesión PPPoE',cls:'',port:'LAN 1–3 y Wi-Fi',psub:'computadora, celulares'},
+    {k:'voz',y:104,gem:'GEM 2 · 1014',con:'Voz · VLAN 30',sub:'registro SIP',cls:' apl',port:'Puerto de teléfono',psub:'el teléfono'},
+    {k:'ges',y:184,gem:'GEM 3 · 1015',con:'Gestión · VLAN 50',sub:'llama al ACS',cls:' apl',port:'Ningún puerto',psub:'la usa la ONT'},
+    {k:'tv',y:264,gem:'GEM multicast',con:'TV · VLAN 40',sub:'filtra canales IGMP',cls:'',port:'LAN 4',psub:'decodificador'}];
+  function leer(){const o={};ids.forEach(k=>o[k]=$('#o7a-'+k).checked);return o;}
+  function estado(o){
+    const luz=!o.luz;
+    const inet=luz&&!o.g1&&!o.ppp;
+    const reg=luz&&!o.g2&&!o.sip;
+    const tono=!o.cab;
+    const voz=reg&&tono;
+    const tv=luz&&!o.gm;
+    const ges=luz&&!o.g3;
+    return {luz,inet,reg,tono,voz,tv,ges};
+  }
+  function x(cx,cy){return '<line x1="'+(cx-8)+'" y1="'+(cy-8)+'" x2="'+(cx+8)+'" y2="'+(cy+8)+'" class="o7a-x"/><line x1="'+(cx+8)+'" y1="'+(cy-8)+'" x2="'+(cx-8)+'" y2="'+(cy+8)+'" class="o7a-x"/>';}
+  function dibujar(o,e){
+    const corteGem={inet:o.g1,voz:o.g2,ges:o.g3,tv:o.gm};
+    const corteCon={inet:o.ppp,voz:o.sip,ges:false,tv:false};
+    const ok={inet:e.inet,voz:e.voz,ges:e.ges,tv:e.tv};
+    let h='<line x1="14" y1="40" x2="14" y2="300" class="o7a-fib"/><text x="22" y="330" class="o7a-tm">fibra</text>';
+    if(o.luz)h+=x(14,170);
+    h+='<text x="100" y="16" text-anchor="middle" class="o7a-tm">canal</text><text x="300" y="16" text-anchor="middle" class="o7a-tm">conexión en la ONT</text><text x="560" y="16" text-anchor="middle" class="o7a-tm">hacia la casa</text>';
+    filas.forEach(f=>{
+      const yc=f.y+30;
+      const puente=f.k==='inet'&&o.puente;
+      const roto=!ok[f.k];
+      h+='<g class="'+(f.k===sel?'sel ':'')+(roto?'roto':'')+'">';
+      h+='<path d="M14 '+yc+' H44" class="o7a-ln"/><path d="M156 '+yc+' H196" class="o7a-ln"/><path d="M404 '+yc+' H446" class="o7a-ln"/>';
+      h+='<rect x="44" y="'+(f.y+10)+'" width="112" height="40" rx="6" class="o7a-gem'+(corteGem[f.k]||o.luz?' apag':'')+'"/>';
+      h+='<text x="100" y="'+(yc+5)+'" text-anchor="middle" class="o7a-tb">'+f.gem+'</text>';
+      h+='<rect x="196" y="'+(f.y+6)+'" width="208" height="48" rx="7" class="o7a-con'+f.cls+'"/>';
+      h+='<text x="208" y="'+(f.y+26)+'" class="o7a-tb">'+f.con+'</text>';
+      h+='<text x="208" y="'+(f.y+44)+'" class="o7a-tm">'+(puente?'puente: la sesión la abre el router':f.sub)+'</text>';
+      const pname=puente?'Puerto 1 → router propio':f.port, psub=puente?'Wi-Fi de la ONT apagado':f.psub;
+      h+='<rect x="446" y="'+(f.y+6)+'" width="222" height="48" rx="7" class="o7a-port'+(f.k==='ges'?' apag':'')+'"/>';
+      h+='<text x="458" y="'+(f.y+26)+'" class="o7a-tb">'+pname+'</text><text x="458" y="'+(f.y+44)+'" class="o7a-tm">'+psub+'</text>';
+      h+='</g>';
+      if(corteGem[f.k])h+=x(176,yc);
+      if(corteCon[f.k])h+=x(425,yc);
+      if(f.k==='voz'&&o.cab)h+=x(650,f.y+30);
+    });
+    // luces
+    const L=[['PON',e.luz?'ok':'off'],['LOS',e.luz?'off':'mal'],['Internet',o.puente?'off':(e.inet?'ok':'off')],['Tel',e.reg?'ok':'off']];
+    const LX=[420,484,548,640];L.forEach((l,i)=>{const cx=LX[i];h+='<circle cx="'+cx+'" cy="336" r="6" class="o7a-luz '+l[1]+'"/><text x="'+(cx+9)+'" y="340" class="o7a-tm">'+l[0]+'</text>';});
+    $('#o7a-svg').innerHTML=h;
+  }
+  function texto(o,e){
+    const s=[];
+    s.push('<span class="big">Internet '+(e.inet?'anda':'caído')+' · Voz '+(e.voz?'anda':(e.tono?'tono sin llamadas':'sin tono'))+' · TV '+(e.tv?'anda':'caída')+' · Gestión '+(e.ges?'anda':'caída')+'</span>');
+    const nombre={inet:'Internet',voz:'la voz',tv:'la TV',ges:'la gestión'}[sel];
+    const camino={inet:o.puente?'fibra → GEM 1 → VLAN 100 en puente → puerto 1 → el router del cliente abre la sesión PPPoE con el BNG':'fibra → GEM 1 → VLAN 100 → la ONT abre la sesión PPPoE con el BNG → puertos LAN 1 a 3 y Wi-Fi',
+      voz:'fibra → GEM 2 → VLAN 30 → la ONT se registra con SIP en la plataforma → puerto de teléfono',
+      tv:'fibra → GEM multicast (compartido) → VLAN 40 → la ONT deja pasar solo los canales pedidos → LAN 4',
+      ges:'fibra → GEM 3 → VLAN 50 → la ONT llama al ACS; no sale por ningún puerto de la casa'}[sel];
+    s.push('<span>Camino de '+nombre+': '+camino+'.</span>');
+    let d;
+    if(!e.luz) d='Sin luz cae todo a la vez y se enciende la LOS roja. Ningún reinicio lo arregla: el problema está en la fibra (curso «GPON») y hace falta revisar la potencia en la OLT.';
+    else {
+      const malos=[];
+      if(!e.inet) malos.push(o.g1?'Internet: falta su canal GEM 1, así que la OLT no tiene por dónde llevar la VLAN 100. Se mira el puerto de servicio en la OLT.':'Internet: la luz y el canal están bien, pero el BNG rechaza la clave. '+(o.puente?'Con Internet en puente, la clave está en el router del cliente, no en la ONT.':'La clave cargada en la ONT no coincide con la cuenta: se mira la sesión en el BNG.'));
+      if(!e.reg) malos.push(o.g2?'Voz: falta el canal GEM 2. El teléfono puede tener tono, porque lo da la ONT, pero no hay registro ni llamadas.':'Voz: la plataforma rechaza el registro (cuenta o clave de voz). Tono sí, llamadas no.');
+      if(o.cab) malos.push('Voz: con el cable suelto el teléfono no tiene tono aunque la ONT esté registrada (la luz Tel sigue encendida). Se resuelve con una pregunta, sin visita.');
+      if(!e.tv) malos.push('TV: sin el GEM multicast el decodificador pide canales y no le llega ninguno. Internet y voz siguen andando.');
+      if(!e.ges) malos.push('Gestión: el cliente no nota nada; el operador pierde el acceso desde el ACS (no puede cambiar el Wi-Fi ni ver la ONT).');
+      d=malos.length?malos.join(' '):'Todo en orden: cuatro conexiones, cada una con su canal, su VLAN y su puerto.';
+    }
+    s.push('<span>'+d+'</span>');
+    if(o.puente) s.push('<span>Modo puente: solo cambió la conexión de Internet. Voz, TV y gestión siguen igual, pero el ACS ya no ve el Wi-Fi de la casa, que es del router del cliente.</span>');
+    $('#o7a-out').innerHTML=s.join('');
+  }
+  function calc(){const o=leer(),e=estado(o);dibujar(o,e);texto(o,e);}
+  root.querySelectorAll('button[data-s]').forEach(b=>b.addEventListener('click',()=>{sel=b.dataset.s;root.querySelectorAll('button[data-s]').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));calc();}));
+  ids.forEach(k=>$('#o7a-'+k).addEventListener('change',calc));
+  calc();
+})();
+</script>
+</body>
+</html>

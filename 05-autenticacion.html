@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Autenticación · ONT: el equipo en casa del cliente · ONT: el equipo en casa del cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La cajita de la casa donde termina la fibra: tipos de ONT, cómo se activa y se autentica (número de serie y LOID), cómo la configura la OLT por OMCI, los servicios que entrega, el Wi-Fi y la red de la casa, y cómo se diagnostica una falla desde la casa del cliente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="autenticacion">
+<header class="topbar"><a class="brand" href="index.html"><b>ONT</b>: el equipo en casa del cliente</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 12</span><h1>La autenticación: número de serie, contraseña y LOID</h1><p class="lede">Cualquier ONT del mismo estándar puede presentarse en un puerto de la OLT. La autenticación decide cuáles se quedan: por el número de serie que trae de fábrica, por una contraseña o por una identidad de la línea que escribe el técnico. Este capítulo compara los tres métodos, explica la falla de instalación más común y muestra qué protege cada uno frente a equipos robados o clonados.</p></header>
+<section><div class="prose"><p>Dos semanas después de la instalación de Carmen, Jorge está en la casa 231 de Las Acacias, tres manzanas más allá. Conecta la ONT, mira la caja y la luz PON parpadea. Espera un minuto. Sigue parpadeando. Llama a la oficina de altas: «La ONT no levanta». La respuesta llega rápido: «En la orden dice <code>EJMP0002E351</code>. ¿Qué dice la etiqueta?». Jorge da vuelta la caja: <code>EJMP0002E531</code>. Dos dígitos cambiados de lugar, en una orden escrita a mano el viernes.</p><p>En la central, la OLT hizo exactamente lo que debía: vio una ONT que se presentaba con un número que no estaba en su lista y no la dejó pasar. Desde la casa, eso se ve igual que una ONT dañada. Desde la oficina, se arregla en un minuto, si alguien sabe dónde mirar.</p><p>El capítulo 4 mostró que, en algún momento de la activación, la OLT compara a la ONT con su lista. Este capítulo trata de esa comparación: con qué dato se hace, quién lo carga, qué pasa cuando no coincide y qué tan difícil es engañarla.</p></div></section>
+<section><h2>Por qué autenticar: que nadie conecte un equipo ajeno a la red</h2><div class="prose"><p>La PON es una red compartida. La fibra que llega a la casa de Carmen sale del mismo splitter que la de otras 63 casas, y cualquier ONT que se enchufe en cualquiera de esas rosetas ve la misma luz de bajada y puede presentarse en la misma ventana. Si la OLT aceptara a todas, bastaría comprar una ONT del mismo estándar en una tienda en línea y enchufarla en una roseta para tener servicio gratis, ocupar un número del puerto o, peor, hacerse pasar por un cliente que sí paga.</p><p>La <b>autenticación</b> (<i>authentication</i>) es el paso en que la ONT demuestra que es la que el operador espera en ese lugar. Conviene no confundirla con dos cosas parecidas:</p><ul><li><b>No es la sesión de Internet.</b> Esa la abre el router de la ONT con el <b>BNG</b> (<i>Broadband Network Gateway</i>, pasarela de red de banda ancha), con su propio usuario y clave, y es tema del capítulo 7 y del curso <a href="https://aaramirez.github.io/bng/temario.html" target="_blank" rel="noopener">BNG</a>. Una ONT autenticada en la OLT puede no tener Internet si la cuenta está suspendida.</li><li><b>No es la configuración.</b> Autenticar dice «te conozco»; configurar dice «esto es lo que tienes». La configuración llega después, por OMCI, en el capítulo 6.</li></ul></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en dos hoteles. En el primero, la recepción tiene una lista con el <b>nombre y el documento</b> de cada huésped: llegas, muestras el documento y, si estás en la lista, te dan la llave de tu habitación. Si mañana viene otra persona en tu lugar, aunque traiga tu reserva, no entra hasta que alguien cambie el nombre en la lista. En el segundo hotel, cada habitación tiene un <b>código en la puerta</b>. A la recepción no le importa quién eres: el que sabe el código de la habitación 214, entra a la 214. Si cambias de huésped, no tocas ninguna lista; le dices el código al nuevo. Lo cómodo del segundo hotel es también su riesgo: el código lo puede saber cualquiera a quien se lo digan.</p></div><div class="prose"><p>El primer hotel es la autenticación <b>por equipo</b>: el número de serie. El segundo es la autenticación <b>por línea</b>: el LOID. La contraseña de la ONT queda en el medio, y en la práctica se combina con las otras dos.</p></div></section>
+<section><h2>Por número de serie: simple, pero atado al equipo</h2><div class="prose"><p>Es el método más común en la región, y el que usa Fibra Ejemplo en Las Acacias. Cada ONT GPON sale de fábrica con un <b>número de serie</b> (<i>serial number</i>) de ocho bytes: cuatro letras que identifican al fabricante, el <b>identificador de fabricante</b> (<i>Vendor ID</i>), y ocho dígitos <b>hexadecimales</b> (que van del 0 al 9 y de la A a la F) propios del equipo. El de Carmen es <code>EJMP0002D214</code>: <code>EJMP</code> es el identificador inventado de la marca A, la de su ONT, y <code>0002D214</code>, su equipo.</p><h3>Cómo viaja y dónde se compara</h3><p>La ONT manda ese número en la presentación del estado O3 del capítulo 4, dentro del mensaje <b>PLOAM</b> (<i>Physical Layer Operations, Administration and Maintenance</i>, operación, administración y mantenimiento de la capa física) <code>Serial_Number_ONU</code>. La OLT lo busca en su lista de ONT autorizadas <b>de ese puerto</b>. Si está, le asigna su número dentro del puerto y la activación sigue. Si no está, la ONT queda en la lista de equipos sin configurar y se sigue presentando en cada ventana.</p><p>Es la comprobación más temprana posible: se hace antes de que la ONT tenga número, con el primer mensaje que dice. Por eso es también la más barata para la OLT.</p><h3>Quién carga el número</h3><p>El número tiene que llegar a la OLT antes que la ONT, o casi a la vez. En Fibra Ejemplo lo hace así: el técnico <b>escanea el código de barras</b> de la ONT con la aplicación de su celular al llegar a la casa, el número viaja con la orden de instalación y el sistema que coordina el alta lo escribe en la OLT. Otros operadores lo asocian en el almacén, cuando la ONT sale hacia la casa del cliente, y algunos lo escriben a mano en la oficina. Cómo lo hace la OLT por dentro, con perfiles y puertos de servicio, está en el capítulo 9 del curso <a href="https://aaramirez.github.io/olt/09-aprovisionamiento.html" target="_blank" rel="noopener">OLT</a>.</p><h3>Lo bueno y lo malo</h3><p>Lo bueno: <b>el técnico no escribe nada en la ONT.</b> La saca de la caja, la enchufa y listo; el número ya viene grabado y nadie puede equivocarse al teclearlo en la casa. Y como el número queda registrado en el inventario, el operador sabe en todo momento qué equipo está en qué casa.</p><p>Lo malo: <b>la identidad queda atada al equipo.</b> Si la ONT de Carmen se quema en una tormenta, la ONT nueva tiene otro número, aunque sea del mismo modelo de la marca A, y la OLT no la va a aceptar hasta que alguien reemplace el número de serie en la configuración de la casa 214. Lo mismo si el técnico se equivoca de caja en la camioneta, o si la orden trae un dígito cambiado, como en la casa 231. Cada cambio de equipo es un cambio en los sistemas.</p><p>Y una debilidad de fondo: <b>el número de serie no es un secreto.</b> Está impreso en la etiqueta de la ONT, en la caja y en el inventario, y viaja por la fibra sin cifrar. Sirve para identificar, no para demostrar. Más abajo se ve qué significa eso frente a la clonación.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>¿Cuántos números de serie posibles hay, y por qué no alcanza?</h3></div><p>Vas a calcular cuántos números de serie distintos admite el formato GPON para un mismo fabricante y cuántas contraseñas y LOID posibles hay, para ver que el problema no es adivinar. Solo se hacen cuentas en tu computadora.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>[math]::Pow(16,8)</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>[math]::Pow(10,10)</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>[math]::Pow(36,12)</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>echo $((16**8))</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>echo $((10**10))</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>echo $((36**12))</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>La primera línea da cuántos equipos distintos puede numerar un fabricante con ocho dígitos hexadecimales.</span></li><li><span>La segunda, cuántas contraseñas de diez dígitos hay (diez caracteres es lo que admite la contraseña de una ONT GPON).</span></li><li><span>La tercera, cuántos LOID de doce caracteres hay si se usan letras y números.</span></li></ol><p><b>Qué observar:</b> el número de serie admite unos 4.300 millones de equipos por fabricante; una contraseña de diez dígitos, diez mil millones; un LOID de doce letras y números, más de 4 mil billones. Nadie va a adivinarlos probando uno por uno, y la OLT, además, solo deja presentarse en ventanas de silencio. El riesgo real no es adivinar, sino <b>copiar</b>: el número de serie está impreso en la etiqueta y viaja por la fibra a la vista, y una contraseña o un LOID que se arman con una regla fácil (el número de la casa, el teléfono del cliente) se copian igual de fácil. La seguridad de cada método depende más de cómo se elige y se guarda el dato que de su tamaño.</p></div></section>
+<section><h2>Por contraseña de la ONT</h2><div class="prose"><p>GPON prevé desde su primera versión un segundo dato: una <b>contraseña</b> (<i>password</i>) de diez caracteres guardada en la ONT. La norma G.984.3 la mete en el mismo canal de control básico de la PON: una vez que la ONT llegó a operación, la OLT le manda el mensaje PLOAM <code>Request_Password</code> y la ONT contesta con un mensaje <code>Password</code>, repetido tres veces para que no se pierda. La OLT la compara con la que tiene cargada para esa casa y, si no coincide, desactiva la ONT.</p><p>¿De dónde sale la contraseña de la ONT? Hay dos formas. La más común es que el técnico la escriba en la ONT durante la instalación, en su página de administración o con una aplicación. La otra es que la ONT ya venga del almacén con una contraseña cargada, que el inventario conoce.</p><p>La contraseña se usa sola o junto con el número de serie:</p><ul><li><b>Solo contraseña.</b> La OLT acepta cualquier ONT que diga la contraseña correcta, sin mirar su número de serie. Funciona como el código en la puerta del hotel: cambiar la ONT no obliga a cambiar nada en la OLT, siempre que la nueva tenga la misma contraseña.</li><li><b>Número de serie y contraseña.</b> La OLT exige las dos cosas. Agrega una barrera contra clones: quien copie el número de la etiqueta todavía no sabe la contraseña.</li></ul><p>Un detalle que conviene conocer: en GPON, la contraseña viaja por la subida <b>sin cifrar</b>. Eso no es tan grave como suena, porque la luz de subida, al llegar al splitter, solo sigue hacia la central: las otras casas no la reciben, como explica el capítulo 7 del curso de GPON, <a href="https://aaramirez.github.io/gpon/07-la-bajada.html" target="_blank" rel="noopener">La bajada</a>. Pero quien tenga acceso a la fibra entre el splitter y la central podría leerla. Las variantes nuevas, como <b>XGS-PON</b> (<i>10-Gigabit-capable Symmetric PON</i>, PON simétrica de 10 gigabits), cerraron esa puerta, como se ve al final del capítulo.</p></div></section>
+<section><h2>Por LOID: una identidad de la línea que el técnico escribe en el equipo</h2><div class="prose"><p>El <b>LOID</b> (<i>Logical ONU Identifier</i>, identificador lógico de la ONU) es una identidad que <b>elige el operador</b> y que pertenece a la línea, no al equipo. Es un texto de hasta 24 caracteres, acompañado de una contraseña lógica opcional de hasta 12. Lo popularizaron grandes operadores asiáticos, que instalaban millones de ONT de varias marcas y no querían depender del número de serie de cada una, y hoy lo admiten casi todas las ONT y OLT GPON del mercado.</p><p>Para Carmen, Fibra Ejemplo podría haber elegido el LOID <code>ACACIAS-0214</code> con la contraseña lógica <code>7731</code>. Esos dos datos se cargan en la OLT al preparar la orden, <b>antes de saber qué ONT va a llevar el técnico</b>, y el técnico los escribe en la ONT en la casa.</p><h3>Cómo viaja y dónde se compara</h3><p>A diferencia del número de serie y de la contraseña, el LOID no viaja en los mensajes PLOAM de GPON. Vive en la ONT como dos atributos de una pieza de su configuración llamada <b>ONU-G</b>, que la norma <b>UIT-T G.988</b> describe: <code>Logical ONU ID</code> (24 bytes) y <code>Logical password</code> (12 bytes). La OLT los lee con <b>OMCI</b> (<i>ONU Management and Control Interface</i>, interfaz de gestión y control de la ONU), el canal de configuración que explica el capítulo 6.</p><p>La secuencia, simplificada, es esta: la ONT se presenta con su número de serie, que en este modo la OLT acepta sin compararlo; recibe su número y su medición y llega a operación (O5); entonces la OLT abre el canal de gestión, le pregunta su LOID y su contraseña lógica y los compara con su lista. Si coinciden, sigue con la configuración. Si no, la desactiva y la deja en la lista de equipos sin configurar, ahora con la indicación de que falló el LOID. Cada marca de OLT muestra ese resultado a su manera; en algunas, el gestor dice algo como «autenticación LOID fallida».</p><p>En las variantes de 10 gigabits, la misma idea tiene otro nombre y otro camino: un <b>identificador de registro</b> (<i>Registration ID</i>), que la ONT manda en sus mensajes de control y que, en XGS-PON, sirve además de base para la autenticación mutua.</p></div><figure class="fig fig-flujo" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 1040 640" style="min-width:780px" role="img" aria-label="Flujo de las tres formas de comprobar la identidad de la ONT de la casa 214 ante la OLT. Presentación, igual para todos: uno, la ONT manda su número de serie EJMP0002D214 en el estado O3; si el método es por número de serie, la OLT lo compara ahí con su lista. Dos, la OLT le asigna el número 5 y la mide, y la ONT pasa a O5. Contraseña: tres, la OLT manda Request_Password por PLOAM; cuatro, la ONT responde Password tres veces y la OLT la compara. LOID: cinco, la OLT pide por OMCI los atributos de la pieza ONU-G; seis, la ONT responde ACACIAS-0214 y su contraseña lógica, y la OLT los compara. Siete: si todo coincide empieza la configuración por OMCI; si no, la OLT desactiva la ONT y la anota como sin configurar.">
+  <defs>
+    <marker id="o51-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+    <marker id="o51-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+  </defs>
+  <text x="20" y="30" class="t t-xs t-b t-m">ESTADO</text>
+  <rect x="150" y="14" width="200" height="52" rx="10" class="c-fis"/><text x="250" y="36" text-anchor="middle" class="t t-b">ONT · casa 214</text><text x="250" y="54" text-anchor="middle" class="t t-s">EJMP0002D214</text>
+  <rect x="540" y="14" width="200" height="52" rx="10" class="caja"/><text x="640" y="36" text-anchor="middle" class="t t-b">OLT · puerto 0/5/3</text><text x="640" y="54" text-anchor="middle" class="t t-s t-m">tiene la lista de la casa</text>
+  <line x1="250" y1="66" x2="250" y2="600" class="vida"/>
+  <line x1="640" y1="66" x2="640" y2="600" class="vida"/>
+
+  
+  <text x="20" y="104" class="t t-s t-b">O3</text>
+  <line x1="250" y1="100" x2="638" y2="104" class="ln s-enl" style="stroke-width:2.4" marker-end="url(#o51-enl)"/>
+  <text x="445" y="92" text-anchor="middle" class="t t-s">① <tspan class="t-mono t-b">Serial_Number_ONU</tspan> · EJMP0002D214</text>
+  <path d="M640 116 l14 14 -14 14 -14 -14z" class="caja" style="stroke:var(--c-enl);stroke-width:2"/>
+  <text x="662" y="128" class="t t-s">por número de serie:</text><text x="662" y="143" class="t t-s">¿está en la lista? aquí se decide</text>
+  <line x1="640" y1="176" x2="252" y2="176" class="ln s-enl" style="stroke-width:2" marker-end="url(#o51-enl)"/>
+  <text x="445" y="168" text-anchor="middle" class="t t-s">② número 5 y medición (capítulo 4)</text>
+  <text x="20" y="204" class="t t-s t-b k-enl">O5</text>
+
+  
+  <line x1="20" y1="226" x2="1020" y2="226" class="ln" style="stroke-dasharray:3 5"/>
+  <text x="20" y="250" class="t t-xs t-b k-enl">SI HAY CONTRASEÑA</text>
+  <line x1="640" y1="276" x2="252" y2="276" class="ln s-enl" style="stroke-width:2" marker-end="url(#o51-enl)"/>
+  <text x="445" y="268" text-anchor="middle" class="t t-s">③ <tspan class="t-mono t-b">Request_Password</tspan></text>
+  <line x1="250" y1="318" x2="638" y2="322" class="ln s-enl" style="stroke-width:2.4" marker-end="url(#o51-enl)"/>
+  <text x="445" y="310" text-anchor="middle" class="t t-s">④ <tspan class="t-mono t-b">Password</tspan> ×3 · 10 caracteres</text>
+  <path d="M640 334 l14 14 -14 14 -14 -14z" class="caja" style="stroke:var(--c-enl);stroke-width:2"/>
+  <text x="662" y="352" class="t t-s">¿coincide la contraseña?</text>
+
+  
+  <line x1="20" y1="380" x2="1020" y2="380" class="ln" style="stroke-dasharray:3 5"/>
+  <text x="20" y="404" class="t t-xs t-b k-apl">SI HAY LOID</text>
+  <line x1="640" y1="430" x2="252" y2="430" class="ln s-apl" style="stroke-width:2" marker-end="url(#o51-apl)"/>
+  <text x="445" y="422" text-anchor="middle" class="t t-s">⑤ OMCI <tspan class="t-mono t-b">Get</tspan> ONU-G · ¿tu LOID?</text>
+  <line x1="250" y1="472" x2="638" y2="476" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#o51-apl)"/>
+  <text x="445" y="464" text-anchor="middle" class="t t-s">⑥ <tspan class="t-mono t-b">ACACIAS-0214</tspan> · contraseña lógica</text>
+  <path d="M640 488 l14 14 -14 14 -14 -14z" class="caja" style="stroke:var(--c-apl);stroke-width:2"/>
+  <text x="662" y="506" class="t t-s">¿coinciden los dos?</text>
+
+  
+  <line x1="640" y1="556" x2="252" y2="556" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#o51-apl)"/>
+  <text x="445" y="548" text-anchor="middle" class="t t-s">⑦ sí: empieza la configuración (capítulo 6)</text>
+  <text x="445" y="582" text-anchor="middle" class="t t-s k-warm">no: la OLT la desactiva y la anota como sin configurar</text>
+
+  <g class="t t-xs t-b">
+    <path d="M870 86v100" class="ln s-enl" style="stroke-width:3"/><text x="882" y="124" class="k-enl">PRESENTACIÓN</text><text x="882" y="138" class="t-m">PLOAM, igual para todos</text>
+    <path d="M870 262v96" class="ln s-enl" style="stroke-width:3"/><text x="882" y="302" class="k-enl">CONTRASEÑA</text><text x="882" y="316" class="t-m">PLOAM, en O5</text>
+    <path d="M870 416v100" class="ln s-apl" style="stroke-width:3"/><text x="882" y="456" class="k-apl">LOID</text><text x="882" y="470" class="t-m">OMCI, en O5</text>
+  </g>
+  <text x="520" y="628" text-anchor="middle" class="t t-s t-m">Verde: mensajes PLOAM. Rosado: OMCI. Cada rombo es una comparación de la OLT con su lista.</text>
+</svg></div><figcaption><b>Tres maneras de comprobar la identidad, mensaje por mensaje.</b> Dos participantes, la ONT de la casa 214 y la OLT; el tiempo corre hacia abajo y a la izquierda está el estado de la ONT. Arriba, la <b>presentación</b> que es igual para todos los métodos: ① la ONT manda su número de serie <code>EJMP0002D214</code> en O3; con autenticación por número de serie, la OLT lo compara aquí mismo con su lista (rombo de decisión) y, si coincide, sigue; ② la OLT le asigna el número 5 y la mide (O4 → O5). En el medio, la <b>contraseña</b>: ③ <code>Request_Password</code> de la OLT; ④ la ONT responde <code>Password</code> tres veces; la OLT la compara. Abajo, el <b>LOID</b>: ⑤ la OLT abre el canal de gestión y le pide por OMCI los atributos de la pieza ONU-G; ⑥ la ONT responde <code>ACACIAS-0214</code> y su contraseña lógica; la OLT los compara. Al final, ⑦ si todo coincide, empieza la configuración del capítulo 6; si algo falla, la OLT desactiva la ONT y la anota como sin configurar. Las flechas verdes son mensajes PLOAM; las rosadas, OMCI.</figcaption></figure><div class="prose"><h3>Lo bueno y lo malo</h3><p>Lo bueno: <b>cambiar el equipo no cambia el sistema.</b> Si la ONT de Carmen se quema, el técnico lleva cualquier ONT compatible, le escribe <code>ACACIAS-0214</code> y <code>7731</code>, y la casa vuelve a tener servicio sin que nadie toque la OLT. La orden se puede preparar días antes, sin saber qué caja saldrá del almacén. Y como el LOID lo elige el operador, puede tener un formato que se lea solo (barrio y casa, o el número de cuenta) y que la gente de atención entienda.</p><p>Lo malo: <b>hay un paso manual en la casa.</b> El técnico tiene que entrar a la ONT y escribir dos datos, y cada tecleo es una oportunidad de error. Además, la OLT ya no sabe por su cuenta qué equipo físico hay en cada casa: si el operador quiere seguir sus ONT por número de serie, como pide el capítulo 12, tiene que leerlo y registrarlo aparte. Y si el LOID se arma con una regla fácil de adivinar, cualquiera que la conozca puede escribirlo en una ONT comprada en otro lado.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>El LOID en la definición pública de OMCI</h3></div><p>Vas a leer la definición de la pieza ONU-G tal como la publica un proyecto de código abierto que implementa OMCI, y a encontrar los campos del LOID. Solo se lee.</p><ol class="steps"><li><span>Abre el archivo <a href="https://github.com/opencord/omci-lib-go/blob/master/generated/onu-g.go" target="_blank" rel="noopener">onu-g.go de la biblioteca omci-lib-go</a>, del proyecto de código abierto que usa VOLTHA, una plataforma abierta para controlar OLT.</span></li><li><span>Busca (Ctrl+F) <code>ClassID</code> y anota el número de la pieza ONU-G.</span></li><li><span>Busca <code>LogicalOnuId</code> y <code>LogicalPassword</code> y mira el número que aparece después del nombre del tipo de atributo: es su tamaño en bytes.</span></li><li><span>Busca <code>SerialNumber</code> y <code>VendorId</code> en el mismo archivo.</span></li></ol><p><b>Qué observar:</b> la pieza ONU-G tiene el número de clase 256 y guarda en un mismo lugar el número de serie (8 bytes), el identificador de fabricante (4 bytes) y los dos datos del LOID: 24 bytes para el identificador y 12 para la contraseña lógica. Es la definición de la norma G.988, pasada a código: cualquier OLT que quiera autenticar por LOID lee esos dos atributos por OMCI. No necesitas entender el lenguaje de programación: basta con reconocer los nombres y los números. El archivo es generado a partir de la norma, así que su estructura puede cambiar entre versiones del proyecto.</p></div></section>
+<section><h2>Métodos combinados y cuál elegir</h2><div class="prose"><p>Casi todas las OLT del mercado permiten elegir el método por casa o por puerto, y combinarlos. Los modos más comunes son estos:</p><div class="tbl"><table><thead><tr><th>Modo</th><th>Qué compara la OLT</th><th>Qué hace el técnico en la casa</th><th>Si se cambia la ONT</th></tr></thead><tbody><tr><td>Número de serie</td><td>El número que la ONT trae de fábrica</td><td>Escanea el código de barras</td><td>Hay que cambiar el número en la OLT</td></tr><tr><td>Número de serie y contraseña</td><td>El número y una contraseña de diez caracteres</td><td>Escanea y escribe la contraseña</td><td>Hay que cambiar el número; la contraseña se vuelve a escribir</td></tr><tr><td>Contraseña</td><td>Solo la contraseña</td><td>Escribe la contraseña</td><td>Nada en la OLT; se escribe la contraseña en la nueva</td></tr><tr><td>LOID</td><td>El identificador de la línea, de hasta 24 caracteres</td><td>Escribe el LOID</td><td>Nada en la OLT; se escribe el LOID en la nueva</td></tr><tr><td>LOID y contraseña lógica</td><td>El identificador y su contraseña de hasta 12 caracteres</td><td>Escribe los dos</td><td>Nada en la OLT; se escriben los dos en la nueva</td></tr></tbody></table></div><p>Algunas OLT agregan un modo de respaldo: «por número de serie o, si no está, por LOID», útil cuando un operador está pasando de un método al otro.</p></div><figure class="fig fig-comparacion" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 500" style="min-width:760px" role="img" aria-label="Comparación de tres métodos de autenticación: número de serie, contraseña y LOID. De quién es la identidad: del equipo; del equipo o de la línea según se combine; de la línea. Quién la pone: el fabricante; el técnico o el almacén; el operador al preparar la orden. Cuándo la mira la OLT: en la presentación O3; en operación O5 por PLOAM; en operación O5 por OMCI. Si se cambia la ONT: con número de serie hay que cambiar el número en la OLT; con contraseña y con LOID solo se escribe el dato en la ONT nueva. Abajo, lo que cuesta en la casa: nada, escribir un dato, escribir uno o dos datos; y en la oficina por cada cambio de equipo: un cambio en la OLT, ninguno, ninguno.">
+  <g class="t t-xs t-b t-m"><text x="20" y="34">PREGUNTA</text></g>
+  <rect x="230" y="14" width="230" height="40" rx="10" class="c-fis"/><text x="345" y="39" text-anchor="middle" class="t t-b">Número de serie</text>
+  <rect x="475" y="14" width="230" height="40" rx="10" class="c-enl"/><text x="590" y="39" text-anchor="middle" class="t t-b">Contraseña</text>
+  <rect x="720" y="14" width="230" height="40" rx="10" class="c-apl"/><text x="835" y="39" text-anchor="middle" class="t t-b">LOID</text>
+
+  <line x1="20" y1="70" x2="950" y2="70" class="ln"/>
+  <text x="20" y="96" class="t t-s t-b">¿De quién es</text><text x="20" y="112" class="t t-s t-b">la identidad?</text>
+  <text x="345" y="104" text-anchor="middle" class="t t-s">del equipo</text>
+  <text x="590" y="96" text-anchor="middle" class="t t-s">del equipo o de la línea,</text><text x="590" y="112" text-anchor="middle" class="t t-s">según se combine</text>
+  <text x="835" y="104" text-anchor="middle" class="t t-s">de la línea</text>
+
+  <line x1="20" y1="130" x2="950" y2="130" class="ln" style="stroke-dasharray:3 5"/>
+  <text x="20" y="156" class="t t-s t-b">¿Quién la pone?</text>
+  <text x="345" y="156" text-anchor="middle" class="t t-s">el fabricante, de fábrica</text>
+  <text x="590" y="148" text-anchor="middle" class="t t-s">el técnico en la casa</text><text x="590" y="164" text-anchor="middle" class="t t-s">o el almacén</text>
+  <text x="835" y="148" text-anchor="middle" class="t t-s">el operador al preparar</text><text x="835" y="164" text-anchor="middle" class="t t-s">la orden; el técnico la escribe</text>
+
+  <line x1="20" y1="182" x2="950" y2="182" class="ln" style="stroke-dasharray:3 5"/>
+  <text x="20" y="208" class="t t-s t-b">¿Cuándo la mira</text><text x="20" y="224" class="t t-s t-b">la OLT?</text>
+  <text x="345" y="208" text-anchor="middle" class="t t-s">en la presentación (O3),</text><text x="345" y="224" text-anchor="middle" class="t t-s t-mono">Serial_Number_ONU</text>
+  <text x="590" y="208" text-anchor="middle" class="t t-s">en operación (O5),</text><text x="590" y="224" text-anchor="middle" class="t t-s">por PLOAM · 10 caracteres</text>
+  <text x="835" y="208" text-anchor="middle" class="t t-s">en operación (O5), por OMCI</text><text x="835" y="224" text-anchor="middle" class="t t-s">hasta 24 + 12 caracteres</text>
+
+  <line x1="20" y1="242" x2="950" y2="242" class="ln" style="stroke-dasharray:3 5"/>
+  <text x="20" y="276" class="t t-s t-b">¿Y si se cambia</text><text x="20" y="292" class="t t-s t-b">la ONT?</text>
+  <rect x="240" y="256" width="210" height="50" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+  <text x="345" y="277" text-anchor="middle" class="t t-s t-b k-warm">hay que cambiar el</text><text x="345" y="294" text-anchor="middle" class="t t-s t-b k-warm">número en la OLT</text>
+  <rect x="485" y="256" width="210" height="50" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+  <text x="590" y="277" text-anchor="middle" class="t t-s t-b">nada en la OLT: se escribe</text><text x="590" y="294" text-anchor="middle" class="t t-s t-b">la contraseña en la nueva</text>
+  <rect x="730" y="256" width="210" height="50" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+  <text x="835" y="277" text-anchor="middle" class="t t-s t-b">nada en la OLT: se escribe</text><text x="835" y="294" text-anchor="middle" class="t t-s t-b">el LOID en la nueva</text>
+
+  <line x1="20" y1="324" x2="950" y2="324" class="ln"/>
+  <text x="20" y="350" class="t t-xs t-b t-m">CUÁNTO CUESTA</text>
+  
+  <text x="20" y="384" class="t t-s">en la casa</text>
+  <rect x="240" y="370" width="8" height="20" rx="3" class="c-fis"/><text x="256" y="385" class="t t-s">escanear: nada que teclear</text>
+  <rect x="485" y="370" width="90" height="20" rx="3" class="c-enl"/><text x="583" y="385" class="t t-s">1 dato</text>
+  <rect x="730" y="370" width="150" height="20" rx="3" class="c-apl"/><text x="888" y="385" class="t t-s">1 o 2</text>
+  
+  <text x="20" y="430" class="t t-s">en la oficina, por</text><text x="20" y="446" class="t t-s">cada cambio de ONT</text>
+  <rect x="240" y="420" width="150" height="20" rx="3" class="c-fis"/><text x="398" y="435" class="t t-s">1 cambio</text>
+  <rect x="485" y="420" width="8" height="20" rx="3" class="c-enl"/><text x="501" y="435" class="t t-s">ninguno</text>
+  <rect x="730" y="420" width="8" height="20" rx="3" class="c-apl"/><text x="746" y="435" class="t t-s">ninguno</text>
+  <text x="480" y="484" text-anchor="middle" class="t t-s t-m">La contraseña suele ir junto con el número de serie; el LOID, con su contraseña lógica.</text>
+</svg></div><figcaption><b>Tres métodos, cuatro preguntas.</b> Tres columnas: número de serie, contraseña y LOID. En las filas, cuatro preguntas. ¿De quién es la identidad?: del equipo, del equipo o de la línea según se combine, y de la línea. ¿Quién la pone?: el fabricante, el técnico o el almacén, y el operador al preparar la orden. ¿Cuándo la mira la OLT?: en la presentación (O3), en operación por PLOAM (O5) y en operación por OMCI (O5). ¿Qué pasa si se cambia la ONT?: con número de serie hay que tocar la OLT (resaltado en naranja); con contraseña y LOID solo se escribe el dato en la ONT nueva (resaltado en verde). Abajo, una barra por método con lo que cuesta en la casa, de nada a dos datos tecleados, y lo que cuesta en la oficina por cada cambio de equipo.</figcaption></figure><div class="prose"><p>¿Cuál conviene? Depende menos de la tecnología que de <b>cómo trabaja el operador</b>:</p><ul><li><b>Si el operador conoce cada equipo antes de que llegue a la casa</b>, porque escanea en el almacén o en la casa con una aplicación que alimenta los sistemas sin que nadie copie números, el número de serie es lo más simple, y además deja el inventario al día solo.</li><li><b>Si las ONT se reemplazan seguido</b> (zonas con tormentas, equipos que fallan, clientes que cambian de modelo), el LOID ahorra un cambio en la OLT por cada reemplazo.</li><li><b>Si el operador trabaja con contratistas que llevan equipos de un depósito común</b>, sin escanear, el LOID evita que la orden dependa de qué caja tomó el técnico.</li><li><b>Si el riesgo de clones es alto</b>, conviene sumar un segundo factor: número de serie con contraseña, o LOID con contraseña lógica, y nunca contraseñas armadas con una regla obvia.</li></ul><p>Fibra Ejemplo eligió el número de serie en Las Acacias porque sus técnicos escanean cada ONT con la aplicación, y porque así cada equipo queda seguido en el inventario desde el almacén. Para su zona rural, con contratistas y tormentas frecuentes, evalúa pasar a LOID con contraseña lógica.</p></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Elige el método</h3></div><p class="hint">Elige cómo autentica la OLT (número de serie, número de serie y contraseña, contraseña o LOID) e instala la ONT de la casa 214. Después aprieta «Se quemó la ONT: poner una nueva» y mira qué hay que cambiar en la OLT, qué escribe el técnico y cuánto tarda el cliente en volver a tener servicio. Al final prueba «Alguien conecta un clon» y mira qué método lo detiene.</p><style>
+[id="05-lab-1"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="05-lab-1"] svg .o5a-pan{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+[id="05-lab-1"] svg .o5a-pan.olt{fill:var(--d-oper-s);stroke:var(--d-oper)}
+[id="05-lab-1"] svg .o5a-pan.casa{fill:var(--d-casa-s);stroke:var(--d-casa)}
+[id="05-lab-1"] svg .o5a-h{fill:var(--ink);font-size:13px;font-weight:700}
+[id="05-lab-1"] svg .o5a-t{fill:var(--ink);font-size:12px}
+[id="05-lab-1"] svg .o5a-m{fill:var(--ink);font:600 12px var(--f-mono)}
+[id="05-lab-1"] svg .o5a-mu{fill:var(--muted);font-size:12px}
+[id="05-lab-1"] svg .o5a-ok{fill:var(--good);font-size:14px;font-weight:700}
+[id="05-lab-1"] svg .o5a-no{fill:var(--warm);font-size:14px;font-weight:700}
+[id="05-lab-1"] svg .o5a-dato{fill:var(--card);stroke:var(--line)}
+[id="05-lab-1"] svg .o5a-dato.si{stroke:var(--good);stroke-width:2}
+[id="05-lab-1"] svg .o5a-dato.no{stroke:var(--warm);stroke-width:2}
+[id="05-lab-1"] svg .o5a-dato.na{opacity:.35}
+[id="05-lab-1"] .btns button[aria-pressed="true"]{outline:2px solid var(--accent)}
+</style>
+<div class="opciones">
+  <label>Cómo autentica la OLT
+    <select id="o5a-met">
+      <option value="sn">Número de serie</option>
+      <option value="snpw">Número de serie y contraseña</option>
+      <option value="pw">Solo contraseña</option>
+      <option value="loid">LOID y contraseña lógica</option>
+    </select></label>
+</div>
+<div class="btns" role="group" aria-label="Qué pasa en la casa">
+  <button type="button" data-esc="inst" aria-pressed="true">1. Instalar la ONT de Carmen</button>
+  <button type="button" data-esc="cambio" aria-pressed="false">2. Se quemó la ONT: poner una nueva</button>
+  <button type="button" data-esc="clon" aria-pressed="false">3. Alguien conecta un clon</button>
+  <button type="button" data-esc="robo" aria-pressed="false">4. La ONT robada aparece en otro puerto</button>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o5a-svg" viewBox="0 0 640 300" role="img" aria-label="A la izquierda, lo que la OLT tiene cargado para la casa 214; a la derecha, lo que dice la ONT conectada; en el medio, cada dato comparado y el resultado"></svg></div>
+<div class="readout texto" id="o5a-out" aria-live="polite"></div></div></section>
+<section><h2>El número de serie que no coincide: la falla de instalación más común</h2><div class="prose"><p>Volvamos a la casa 231. Lo que le pasó a Jorge es, con mucha diferencia, la falla de alta más frecuente en los operadores que autentican por número de serie. Tiene muchas variantes:</p><ul><li><b>Un dígito mal copiado.</b> <code>E351</code> por <code>E531</code>, un <code>0</code> por una <code>O</code>, una <code>B</code> por un <code>8</code>. Pasa cuando alguien copia el número de una etiqueta a un formulario.</li><li><b>El número equivocado de la etiqueta.</b> La etiqueta de una ONT trae varios números: el de serie GPON, la dirección <b>MAC</b> (<i>Media Access Control</i>, control de acceso al medio, la dirección física de red), un número de serie de fábrica distinto del GPON y el código del modelo. Copiar la MAC en lugar del número GPON es un clásico.</li><li><b>Las dos formas del mismo número.</b> Algunas pantallas muestran <code>EJMP0002D214</code> y otras <code>454A4D500002D214</code>, con las letras del fabricante pasadas a hexadecimal. Quien copia de una a otra sin saberlo escribe un número que no existe.</li><li><b>La caja equivocada.</b> El técnico escaneó la caja de una ONT y se llevó otra, o cambió de equipo con un compañero en la camioneta.</li><li><b>El vecino.</b> El técnico, o la oficina, autoriza la ONT que aparece primero en la lista de sin configurar del puerto, que resulta ser la del vecino que se instaló la misma mañana.</li></ul><p>Lo útil es saber <b>qué ve cada uno</b> cuando pasa:</p><ul><li><b>El técnico</b> ve una ONT con luz y sin servicio: LOS apagada, PON parpadeando, como en el estado O3 del capítulo 4. Desde la caja no puede distinguirla de una ONT dañada.</li><li><b>La OLT</b> ve dos cosas que no se juntan: en la lista de autorizadas hay una casa configurada con un número que nunca aparece (<code>EJMP0002E351</code>, siempre fuera de línea), y en la lista de sin configurar del mismo puerto hay una ONT que se presenta con otro número (<code>EJMP0002E531</code>). Puestas lado a lado, el error salta a la vista.</li><li><b>El cliente</b> ve a un técnico que no se va, una caja que parpadea y, si el técnico se rinde, una segunda visita.</li></ul><p>Y en el caso del vecino, el error es doble: la casa equivocada recibe el servicio y la configuración de otra, y la correcta sigue sin nada.</p></div><figure class="fig fig-esquema" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:760px" role="img" aria-label="El número de serie que no coincide, visto desde tres lugares. A la izquierda, la casa 231: la ONT con su etiqueta EJMP0002E531, la luz LOS apagada y la PON parpadeando. Al centro, la OLT con dos listas del puerto: autorizadas, donde la casa 231 figura con EJMP0002E351 y fuera de línea; y sin configurar, donde aparece EJMP0002E531 con su hora de llegada. Una flecha une los dos números y marca los dígitos cambiados. A la derecha, la orden de instalación de donde salió el número equivocado. Abajo, la corrección: reemplazar el número de serie de la casa 231 en la OLT, sin borrar nada ni mover al técnico.">
+  <defs>
+    <marker id="o53-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+    <marker id="o53-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  
+  <rect x="20" y="20" width="230" height="300" rx="12" class="d-casa"/>
+  <text x="36" y="44" class="t t-xs t-b k-casa">LA CASA 231 · EL TÉCNICO</text>
+  <rect x="50" y="70" width="170" height="110" rx="10" class="caja"/>
+  <text x="135" y="94" text-anchor="middle" class="t t-b">ONT</text>
+  <circle cx="90" cy="120" r="8" style="fill:var(--good);stroke:var(--good)"/><text x="90" y="144" text-anchor="middle" class="t t-xs t-m">power</text>
+  <circle cx="135" cy="120" r="8" style="fill:var(--good);stroke:var(--good);opacity:.45"/><text x="135" y="144" text-anchor="middle" class="t t-xs t-m">pon</text>
+  <circle cx="180" cy="120" r="8" class="caja"/><text x="180" y="144" text-anchor="middle" class="t t-xs t-m">los</text>
+  <rect x="60" y="196" width="150" height="46" rx="6" class="caja" style="stroke-dasharray:4 3"/>
+  <text x="135" y="214" text-anchor="middle" class="t t-xs t-m">ETIQUETA · GPON SN</text>
+  <text x="135" y="232" text-anchor="middle" class="t t-s t-mono t-b">EJMP0002E531</text>
+  <text x="135" y="270" text-anchor="middle" class="t t-s">«hay luz, la PON</text><text x="135" y="286" text-anchor="middle" class="t t-s">parpadea y no levanta»</text>
+
+  
+  <rect x="280" y="20" width="400" height="300" rx="12" class="d-oper"/>
+  <text x="296" y="44" class="t t-xs t-b k-oper">LA OLT · PUERTO 0/5/3</text>
+  <text x="300" y="74" class="t t-s t-b">Autorizadas</text>
+  <rect x="300" y="84" width="360" height="44" rx="6" class="caja"/>
+  <text x="312" y="104" class="t t-s">casa 231 · ONT 9</text><text x="312" y="120" class="t t-s t-mono t-b">EJMP0002E351</text>
+  <text x="648" y="112" text-anchor="end" class="t t-s t-b k-warm">fuera de línea</text>
+  <text x="300" y="204" class="t t-s t-b">Sin configurar</text>
+  <rect x="300" y="214" width="360" height="44" rx="6" class="caja" style="stroke:var(--warm)"/>
+  <text x="312" y="234" class="t t-s">apareció 10:31</text><text x="312" y="250" class="t t-s t-mono t-b">EJMP0002E531</text>
+  <path d="M400 128 V214" class="ln s-warm" style="stroke-width:2" marker-end="url(#o53-warm)"/>
+  <text x="412" y="166" class="t t-s k-warm">E<tspan class="t-b">35</tspan>1 ≠ E<tspan class="t-b">53</tspan>1:</text>
+  <text x="412" y="182" class="t t-s k-warm">dos dígitos cambiados</text>
+  <text x="480" y="296" text-anchor="middle" class="t t-s t-m">puestas lado a lado, las dos listas delatan el error</text>
+
+  
+  <rect x="710" y="20" width="230" height="300" rx="12" class="d-sis"/>
+  <text x="726" y="44" class="t t-xs t-b k-sis">LA ORDEN DE INSTALACIÓN</text>
+  <rect x="730" y="70" width="190" height="130" rx="8" class="caja"/>
+  <text x="744" y="94" class="t t-s">cliente: casa 231</text>
+  <text x="744" y="114" class="t t-s">plan: 500 Mbps</text>
+  <text x="744" y="134" class="t t-s">puerto: 0/5/3</text>
+  <text x="744" y="160" class="t t-s">número de serie:</text>
+  <text x="744" y="180" class="t t-s t-mono t-b k-warm">EJMP0002E351</text>
+  <path d="M730 176 H698 V106 H662" class="ln" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#o53-gris)"/>
+  <text x="825" y="236" text-anchor="middle" class="t t-s">escrita a mano</text><text x="825" y="252" text-anchor="middle" class="t t-s">el viernes y copiada</text>
+
+  
+  <rect x="20" y="340" width="920" height="64" rx="12" class="c-enl"/>
+  <text x="480" y="366" text-anchor="middle" class="t t-b">Corrección: reemplazar el número de serie de la casa 231 por EJMP0002E531</text>
+  <text x="480" y="388" text-anchor="middle" class="t t-s">sin borrar ni volver a crear nada: el puerto, la ONT 9, los perfiles y las etiquetas siguen iguales · el técnico no se mueve</text>
+</svg></div><figcaption><b>El serial que no coincide, visto desde tres lugares.</b> A la izquierda, la casa 231: la ONT con su etiqueta, que dice <code>EJMP0002E531</code>, la luz LOS apagada y la PON parpadeando. Al centro, la OLT con sus dos listas del puerto: arriba, las autorizadas, donde la casa 231 aparece con <code>EJMP0002E351</code> y en rojo «fuera de línea»; abajo, las sin configurar, donde aparece <code>EJMP0002E531</code> con su hora de llegada. Una flecha naranja une los dos números y marca los dos dígitos cambiados de lugar. A la derecha, la orden de instalación, de donde salió el número equivocado. Abajo, la corrección en una línea: reemplazar el número de serie de la casa 231 en la OLT; no hace falta borrar ni volver a crear nada, ni mover al técnico.</figcaption></figure><div class="prose"><p>La corrección es simple: <b>reemplazar el número de serie</b> de esa casa en la OLT por el de la ONT instalada. No hay que borrar la configuración ni crearla de nuevo; el puerto, el número de ONT, los perfiles y las etiquetas siguen iguales. En la próxima ventana de presentación, la ONT recibe su número y queda en servicio.</p><p>La prevención es mejor que la corrección, y es casi toda de procesos y sistemas:</p><ul><li><b>Escanear, no copiar.</b> El código de barras o el código <b>QR</b> de la etiqueta trae el número GPON exacto.</li><li><b>Validar contra el inventario.</b> Si el número escaneado no es de una ONT que salió del almacén hacia esa cuadrilla, el sistema avisa antes de autorizar.</li><li><b>Confirmar que la ONT está en el puerto.</b> El sistema que da el alta pregunta primero a la OLT si ese número aparece en la lista de sin configurar del puerto de esa casa. Si no aparece, no autoriza, y le dice al técnico por qué.</li></ul><p>Esos tres controles los hace un <b>orquestador</b> (<i>orchestrator</i>), el sistema que coordina los pasos del alta entre el inventario, la OLT y los demás equipos; el curso de OLT lo muestra en su capítulo de <a href="https://aaramirez.github.io/olt/09-aprovisionamiento.html" target="_blank" rel="noopener">aprovisionamiento</a>.</p></div><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El serial equivocado</h3></div><p class="hint">La ONT instalada en la casa 231 es la <code>EJMP0002E531</code>. Elige qué número llegó en la orden (el correcto, uno con dos dígitos cambiados, uno con letras O en lugar de ceros, la dirección MAC o el número de la ONT del vecino) o escríbelo tú, y aprieta «Dar el alta». Mira qué ven el técnico, la OLT y el cliente, y qué hay que hacer para arreglarlo. Prueba con el número del vecino: mira qué casa recibe el servicio.</p><style>
+[id="05-lab-2"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="05-lab-2"] svg .o5b-pan{stroke-width:1.5}
+[id="05-lab-2"] svg .o5b-casa{fill:var(--d-casa-s);stroke:var(--d-casa)}
+[id="05-lab-2"] svg .o5b-olt{fill:var(--d-oper-s);stroke:var(--d-oper)}
+[id="05-lab-2"] svg .o5b-h{fill:var(--ink);font-size:13px;font-weight:700}
+[id="05-lab-2"] svg .o5b-t{fill:var(--ink);font-size:12px}
+[id="05-lab-2"] svg .o5b-m{fill:var(--ink);font:600 12px var(--f-mono)}
+[id="05-lab-2"] svg .o5b-mu{fill:var(--muted);font-size:12px}
+[id="05-lab-2"] svg .o5b-w{fill:var(--warm);font-size:12px;font-weight:700}
+[id="05-lab-2"] svg .o5b-g{fill:var(--good);font-size:12px;font-weight:700}
+[id="05-lab-2"] svg .o5b-fila{fill:var(--card);stroke:var(--line)}
+[id="05-lab-2"] svg .o5b-fila.mal{stroke:var(--warm);stroke-width:2}
+[id="05-lab-2"] svg .o5b-fila.bien{stroke:var(--good);stroke-width:2}
+[id="05-lab-2"] svg .o5b-led{stroke:var(--line);fill:var(--paper)}
+[id="05-lab-2"] svg .o5b-led.v{fill:var(--good);stroke:var(--good)}
+[id="05-lab-2"] svg .o5b-led.p{fill:var(--good);stroke:var(--good);opacity:.4}
+[id="05-lab-2"] input[type=text]{font:500 .95rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box;text-transform:uppercase}
+</style>
+<div class="opciones">
+  <label>Número que llegó en la orden
+    <select id="o5b-sel">
+      <option value="EJMP0002E531">El correcto: EJMP0002E531</option>
+      <option value="EJMP0002E351" selected>Dos dígitos cambiados: EJMP0002E351</option>
+      <option value="EJMP0OO2E531">Letras O en lugar de ceros: EJMP0OO2E531</option>
+      <option value="A4:7B:2C:00:E5:31">La dirección MAC de la etiqueta</option>
+      <option value="EJMP0002E532">El de la ONT del vecino: EJMP0002E532</option>
+    </select></label>
+  <label>O escríbelo tú
+    <input type="text" id="o5b-txt" maxlength="20" spellcheck="false" value="EJMP0002E351"></label>
+</div>
+<div class="btns"><button type="button" id="o5b-alta" class="primary">Dar el alta</button></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o5b-svg" viewBox="0 0 640 330" role="img" aria-label="Tres paneles: la casa 231 con las luces de la ONT, las listas de la OLT del puerto 0/5/3 y la casa 232 del vecino"></svg></div>
+<div class="readout texto" id="o5b-out" aria-live="polite"></div></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región autenticaba por número de serie y tenía una tasa alta de «la ONT no levanta» en las instalaciones de los lunes. Al revisar una muestra, la mayoría eran números mal copiados o ONT intercambiadas entre técnicos, y una parte menor eran altas al vecino. No cambió de método: cambió el proceso. El técnico pasó a escanear la ONT con su celular, el sistema empezó a cruzar ese número con el inventario y con la lista de sin configurar del puerto antes de autorizar, y la oficina de altas pasó a ver, en una sola pantalla, las casas autorizadas que nunca aparecían junto a las ONT sin configurar del mismo puerto. Las segundas visitas por este motivo casi desaparecieron.</p></div></section>
+<section><h2>Clonación y robo de equipos: qué protege cada método</h2><div class="prose"><p>Una ONT es un equipo valioso, fácil de llevar y que funciona en cualquier roseta de la misma red. Eso la hace blanco de tres abusos.</p><p><b>El robo.</b> Alguien se lleva una ONT de una casa, de un almacén o de una camioneta, y la enchufa en otra roseta. Con autenticación por número de serie <b>atada al puerto</b>, que es lo que hace la mayoría de los operadores, la ONT robada aparece sin configurar en el puerto nuevo, con un número que la OLT ya conoce de otro lugar. Un buen gestor lo marca: «este equipo está autorizado en 0/5/3 y apareció en 0/7/1». Con LOID o contraseña, la ONT robada no sirve de nada a menos que el ladrón sepa también los datos de una línea.</p><p><b>El clon del número de serie.</b> Alguien programa en una ONT genérica el número de serie de un cliente legítimo, que copió de la etiqueta. Hay ONT de mercado que permiten cambiar su número de serie desde su página de administración, justamente para facilitar reemplazos. Si el clon aparece en el mismo puerto que el original y los dos están encendidos, la OLT ve dos equipos con el mismo número y levanta una alarma de número duplicado. Si el original está apagado, o el clon está en otro puerto donde ese número está autorizado, el clon entra. Lo único que lo delata es que algo no coincide con lo de antes: la distancia medida, la potencia, el modelo, la versión de firmware. Las defensas desde la OLT están en el capítulo 10 del curso de OLT, <a href="https://aaramirez.github.io/olt/10-seguridad-del-acceso.html" target="_blank" rel="noopener">Seguridad del acceso</a>.</p><p><b>El clon del LOID o de la contraseña.</b> Si el dato secreto se arma con una regla que se adivina (el número de la casa, el teléfono del cliente) o se filtra de una planilla, cualquiera puede escribirlo en una ONT propia. Por eso el LOID cómodo de leer, como <code>ACACIAS-0214</code>, conviene acompañarlo de una contraseña lógica al azar y guardada solo en los sistemas.</p><p>Puesto en una tabla, lo que protege cada método:</p><div class="tbl"><table><thead><tr><th>Amenaza</th><th>Número de serie</th><th>Número de serie y contraseña</th><th>LOID y contraseña lógica</th></tr></thead><tbody><tr><td>ONT comprada en una tienda y enchufada en una roseta</td><td>Protege: su número no está en la lista</td><td>Protege</td><td>Protege</td></tr><tr><td>ONT robada enchufada en otro puerto</td><td>Protege si está atada al puerto, y la OLT la delata</td><td>Protege</td><td>Protege: sin los datos de una línea no sirve</td></tr><tr><td>Clon que copió el número de la etiqueta</td><td>No protege si el original está apagado</td><td>Protege mientras la contraseña no se filtre</td><td>No aplica: el número no importa</td></tr><tr><td>Alguien que conoce los datos de una línea</td><td>No aplica</td><td>No protege</td><td>No protege</td></tr><tr><td>Escucha de la fibra entre el splitter y la central</td><td>No protege: el número viaja a la vista</td><td>No protege en GPON</td><td>Depende de si el canal de gestión va cifrado</td></tr></tbody></table></div><p>La última fila muestra el límite de GPON: sus datos de autenticación son secretos compartidos que viajan, en algún momento, sin protección. <b>XGS-PON</b> y las demás variantes de 10 gigabits agregaron una <b>autenticación mutua</b> (<i>mutual authentication</i>): la ONT y la OLT comparten un secreto que nunca viaja por la fibra, y cada una le demuestra a la otra que lo conoce respondiendo a un desafío al azar. De ese intercambio, que la norma G.988 maneja con una pieza llamada <i>Enhanced security control</i>, salen además las claves que protegen el resto de la conversación. Así, ni una ONT falsa engaña a la OLT ni una OLT falsa engaña a la ONT.</p></div><div class="ml"><b>En la práctica</b><p>Cuando una ONT «no levanta» con luz buena, la primera pregunta para la oficina es una sola: <b>¿aparece en la lista de sin configurar de ese puerto, y con qué número?</b> Si aparece con un número distinto del de la orden, se corrige el número y se termina. Si aparece con el mismo número que la orden, el problema está en el método: falta la contraseña o el LOID, o están mal escritos en la ONT. Si no aparece en absoluto, el problema no es de autenticación: vuelve al capítulo 4 y mira la luz.</p></div><div class="prose"><p>A las once menos cuarto, la oficina de altas reemplaza <code>EJMP0002E351</code> por <code>EJMP0002E531</code> en la configuración de la casa 231. En la siguiente ventana, la ONT se presenta, la OLT la reconoce, le da su número y la mide. La luz PON queda fija. Jorge pasa al capítulo siguiente: la OLT tiene que armarle los servicios por dentro.</p><p>La idea con la que cierra este capítulo: <b>autenticar por equipo es simple; autenticar por línea hace que cambiar el equipo no obligue a cambiar el sistema.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre autenticar por número de serie y por LOID?</summary><p>El número de serie identifica al equipo y lo pone el fabricante; el LOID identifica a la línea y lo elige el operador. Con número de serie, cambiar la ONT obliga a cambiar el número en la OLT; con LOID, basta escribir el mismo LOID en la ONT nueva.</p></details><details><summary>¿En qué momento de la activación compara la OLT el número de serie, y en cuál el LOID?</summary><p>El número de serie, en la presentación (estado O3), con el primer mensaje de la ONT. El LOID, después de que la ONT llega a operación (O5), leyéndolo por OMCI.</p></details><details><summary>Una ONT tiene luz y la PON parpadea. En la OLT, la casa aparece autorizada con <code>EJMP0002E351</code> y fuera de línea, y en la lista de sin configurar del puerto hay una <code>EJMP0002E531</code>. ¿Qué pasó y cómo se arregla?</summary><p>El número de la orden tiene dos dígitos cambiados. Se reemplaza el número de serie de esa casa en la OLT por el de la ONT instalada; no hace falta borrar nada ni mover al técnico.</p></details><details><summary>¿Por qué el número de serie no es un secreto?</summary><p>Porque está impreso en la etiqueta y en la caja, figura en el inventario y viaja por la fibra sin cifrar. Sirve para identificar al equipo, no para demostrar que es él.</p></details><details><summary>¿Qué agrega una contraseña al número de serie frente a un clon?</summary><p>Un dato que no está en la etiqueta: quien copió el número de serie todavía no conoce la contraseña, y la OLT desactiva la ONT si no la dice.</p></details><details><summary>¿Qué tiene de distinto la autenticación de XGS-PON?</summary><p>Es mutua: la ONT y la OLT comparten un secreto que no viaja por la fibra y cada una demuestra que lo conoce respondiendo a un desafío; de ahí salen además claves para proteger la conversación.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un código QR o Data Matrix y cuánta información puede guardar en la etiqueta de un equipo?<small>Pista: busca «Data Matrix vs QR capacidad».</small></li><li>¿Cómo se forma una dirección MAC y qué dicen sus primeros tres bytes?<small>Pista: busca «OUI IEEE dirección MAC».</small></li><li>¿Quién asigna las cuatro letras del fabricante del número de serie GPON y dónde se publica la lista?<small>Pista: busca «ATIS-0300220 vendor ID».</small></li><li>¿Qué diferencia hay entre identificar, autenticar y autorizar en seguridad informática?<small>Pista: busca «AAA authentication authorization accounting».</small></li><li>¿Cómo se genera una contraseña realmente al azar y por qué una regla como «barrio y número de casa» no lo es?<small>Pista: busca «entropía de contraseñas».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/olt/09-aprovisionamiento.html" target="_blank" rel="noopener">Aprovisionamiento: dar de alta a un cliente en la OLT, capítulo 9 del curso OLT <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/olt/10-seguridad-del-acceso.html" target="_blank" rel="noopener">Seguridad del acceso, capítulo 10 del curso OLT, con las ONT robadas o clonadas <small>lectura</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.984.3" target="_blank" rel="noopener">Recomendación UIT-T G.984.3: GPON, con la contraseña de la ONU (inglés) <small>norma</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.988" target="_blank" rel="noopener">Recomendación UIT-T G.988: OMCI, con la pieza ONU-G y el LOID (inglés) <small>norma</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.9807.1" target="_blank" rel="noopener">Recomendación UIT-T G.9807.1: XGS-PON, con la autenticación mutua (inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  let esc='inst';
+  const OLT={sn:'EJMP0002D214',pw:'FE7731K2Q9',loid:'ACACIAS-0214',lpw:'7731'};
+  // lo que dice la ONT en cada escenario
+  function ont(m){
+    const usaPw=m==='snpw'||m==='pw', usaLoid=m==='loid';
+    if(esc==='inst')return {quien:'ONT original de Carmen',sn:'EJMP0002D214',pw:usaPw?OLT.pw:'',loid:usaLoid?OLT.loid:'',lpw:usaLoid?OLT.lpw:'',puerto:'0/5/3'};
+    if(esc==='cambio')return {quien:'ONT nueva, de la camioneta',sn:'EJMP0002F870',pw:usaPw?OLT.pw:'',loid:usaLoid?OLT.loid:'',lpw:usaLoid?OLT.lpw:'',puerto:'0/5/3'};
+    if(esc==='clon')return {quien:'Clon: ONT genérica con el número copiado de la etiqueta',sn:'EJMP0002D214',pw:usaPw?'(no la sabe)':'',loid:usaLoid?'ACACIAS-0214':'',lpw:usaLoid?'(no la sabe)':'',puerto:'0/5/3'};
+    return {quien:'ONT de Carmen, robada, en otro barrio',sn:'EJMP0002D214',pw:usaPw?OLT.pw:'',loid:usaLoid?OLT.loid:'',lpw:usaLoid?OLT.lpw:'',puerto:'0/7/1'};
+  }
+  function evaluar(m,o){
+    const ch=[];// [nombre, cargado, dice, coincide|null]
+    const enPuerto=o.puerto==='0/5/3';
+    if(m==='sn'||m==='snpw')ch.push(['Número de serie',OLT.sn,o.sn,o.sn===OLT.sn&&enPuerto]);
+    if(m==='snpw'||m==='pw')ch.push(['Contraseña',OLT.pw,o.pw,o.pw===OLT.pw&&enPuerto]);
+    if(m==='loid'){ch.push(['LOID',OLT.loid,o.loid,o.loid===OLT.loid&&enPuerto]);ch.push(['Contraseña lógica',OLT.lpw,o.lpw,o.lpw===OLT.lpw&&enPuerto]);}
+    return ch;
+  }
+  const TXT={
+    inst:{
+      sn:['Entra. La OLT encontró EJMP0002D214 en su lista en cuanto la ONT se presentó.','El técnico solo escaneó el código de barras. No tecleó nada en la ONT.'],
+      snpw:['Entra. Número y contraseña coinciden.','El técnico escaneó la ONT y escribió la contraseña de diez caracteres en su página de administración.'],
+      pw:['Entra. La OLT no miró el número de serie: solo la contraseña.','El técnico escribió la contraseña en la ONT.'],
+      loid:['Entra. La OLT leyó por OMCI el LOID y la contraseña lógica, y coinciden.','El técnico escribió ACACIAS-0214 y 7731 en la ONT. La orden se preparó sin saber qué ONT llevaría.']},
+    cambio:{
+      sn:['No entra hasta que alguien cambie el número. La ONT nueva se presenta con EJMP0002F870 y queda en la lista de sin configurar.','Hay que reemplazar el número de serie de la casa 214 en la OLT (y en el inventario). Con una llamada a la oficina, unos 20 minutos de espera; con un sistema que toma el escaneo del técnico, unos segundos. Tiempos de ejemplo.'],
+      snpw:['No entra hasta cambiar el número. La contraseña está bien, pero el número no.','Hay que reemplazar el número en la OLT y, además, escribir la contraseña en la ONT nueva.'],
+      pw:['Entra en cuanto el técnico escribe la contraseña en la ONT nueva.','Nada que cambiar en la OLT. El técnico tarda un par de minutos en escribir la contraseña.'],
+      loid:['Entra en cuanto el técnico escribe el LOID y la contraseña lógica en la ONT nueva.','Nada que cambiar en la OLT. Ojo: el inventario ya no sabe solo qué equipo está en la casa; hay que registrar el número de la nueva aparte.']},
+    clon:{
+      sn:['Entra el clon, si la ONT de Carmen está apagada. Si las dos están encendidas, la OLT levanta una alarma de número duplicado.','El número de serie no es un secreto: está en la etiqueta. Lo único que delata al clon es que la distancia, la potencia o el modelo no coinciden con lo de antes.'],
+      snpw:['No entra. El número coincide, pero el clon no sabe la contraseña.','La contraseña es la segunda barrera: no está en la etiqueta. Protege mientras no se filtre.'],
+      pw:['No entra. El clon copió el número, pero a la OLT no le importa: le pide la contraseña y no la sabe.','Si el clonador conociera la contraseña (por ejemplo, porque se arma con el número de casa), entraría con cualquier ONT.'],
+      loid:['Depende de la contraseña lógica. Este clonador adivinó el LOID, porque se arma con el barrio y el número de casa, pero no sabe la contraseña lógica: no entra.','Un LOID fácil de leer es cómodo, pero se adivina. Por eso conviene una contraseña lógica al azar, guardada solo en los sistemas.']},
+    robo:{
+      sn:['No entra. La autorización está atada al puerto 0/5/3; en el 0/7/1 aparece sin configurar, con un número que la OLT ya conoce de otro lugar.','Un buen gestor lo marca: «este equipo está autorizado en 0/5/3 y apareció en 0/7/1». Puede ser un robo o una mudanza sin avisar.'],
+      snpw:['No entra. Está fuera de su puerto, y en el 0/7/1 ninguna casa tiene ese número ni esa contraseña.','La OLT además la delata, igual que con número de serie.'],
+      pw:['No entra. En el puerto 0/7/1 ninguna línea tiene esa contraseña.','Si el ladrón la conectara en el puerto de Carmen con la ONT de Carmen apagada, entraría: la contraseña viaja con el equipo.'],
+      loid:['No entra. En el puerto 0/7/1 ninguna línea tiene el LOID ACACIAS-0214.','Salvo que la OLT acepte el LOID en cualquier puerto, algo que pocos operadores permiten.']}
+  };
+  function dibujar(m,o,ch){
+    let h='<rect x="10" y="10" width="200" height="280" rx="12" class="o5a-pan olt"/><text x="24" y="34" class="o5a-h">OLT · casa 214</text><text x="24" y="52" class="o5a-mu">lo que tiene cargado · 0/5/3</text>';
+    h+='<rect x="430" y="10" width="200" height="280" rx="12" class="o5a-pan casa"/><text x="444" y="34" class="o5a-h">La ONT conectada</text><text x="444" y="52" class="o5a-mu">en el puerto '+o.puerto+'</text>';
+    const filas=[['Número de serie','sn','sn'],['Contraseña','pw','pw'],['LOID','loid','loid'],['Contraseña lógica','lpw','lpw']];
+    const usa={sn:m==='sn'||m==='snpw',pw:m==='snpw'||m==='pw',loid:m==='loid',lpw:m==='loid'};
+    filas.forEach((f,i)=>{
+      const y=72+i*52;const k=f[1];
+      const c=ch.find(x=>x[0]===f[0]);
+      const cls='o5a-dato '+(usa[k]?(c[3]?'si':'no'):'na');
+      h+='<rect x="20" y="'+y+'" width="180" height="42" rx="6" class="'+cls+'"/><text x="28" y="'+(y+16)+'" class="o5a-mu">'+f[0]+'</text><text x="28" y="'+(y+34)+'" class="o5a-m">'+(usa[k]?OLT[k]:'(no se usa)')+'</text>';
+      const v=k==='sn'?o.sn:(o[k]||'—');
+      h+='<rect x="440" y="'+y+'" width="180" height="42" rx="6" class="'+cls+'"/><text x="448" y="'+(y+16)+'" class="o5a-mu">'+f[0]+'</text><text x="448" y="'+(y+34)+'" class="o5a-m">'+(k==='sn'||usa[k]?v:'—')+'</text>';
+      if(usa[k])h+='<line x1="200" y1="'+(y+21)+'" x2="440" y2="'+(y+21)+'" style="stroke:'+(c[3]?'var(--good)':'var(--warm)')+';stroke-width:2;stroke-dasharray:'+(c[3]?'0':'5 4')+'"/><text x="320" y="'+(y+16)+'" text-anchor="middle" class="'+(c[3]?'o5a-ok':'o5a-no')+'">'+(c[3]?'✓ coincide':'✗ no coincide')+'</text>';
+    });
+    const entra=ch.every(c=>c[3]);
+    h+='<text x="320" y="282" text-anchor="middle" class="'+(entra?'o5a-ok':'o5a-no')+'">'+(entra?'La OLT la acepta':'La OLT la rechaza')+'</text>';
+    $('#o5a-svg').innerHTML=h;
+    return entra;
+  }
+  function mostrar(){
+    const m=$('#o5a-met').value, o=ont(m), ch=evaluar(m,o);
+    const entra=dibujar(m,o,ch);
+    const t=TXT[esc][m];
+    $('#o5a-out').innerHTML='<span class="'+(entra?'ok':'warn')+'">'+o.quien+'</span><span>'+t[0]+'</span><span>'+t[1]+'</span>';
+  }
+  document.querySelectorAll('[id="05-lab-1"] [data-esc]').forEach(b=>b.addEventListener('click',()=>{
+    esc=b.dataset.esc;document.querySelectorAll('[id="05-lab-1"] [data-esc]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));mostrar();}));
+  $('#o5a-met').addEventListener('change',mostrar);
+  mostrar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const REAL='EJMP0002E531', VEC='EJMP0002E532';
+  let orden=null;
+  function valido(s){return /^[A-Z]{4}[0-9A-F]{8}$/.test(s)||/^[0-9A-F]{16}$/.test(s);}
+  function aLetras(s){if(/^[0-9A-F]{16}$/.test(s)){let r='';for(let i=0;i<8;i+=2)r+=String.fromCharCode(parseInt(s.substr(i,2),16));return r+s.substr(8);}return s;}
+  function estado(){
+    if(orden===null)return {fase:'antes'};
+    const s=orden.trim().toUpperCase();
+    if(!valido(s))return {fase:'rechazo',s};
+    const l=aLetras(s);
+    if(l===REAL)return {fase:'ok',s,l};
+    if(l===VEC)return {fase:'vecino',s,l};
+    return {fase:'nocoincide',s,l};
+  }
+  function led(x,y,c,n){return '<circle cx="'+x+'" cy="'+y+'" r="7" class="o5b-led '+c+'"/><text x="'+x+'" y="'+(y+20)+'" text-anchor="middle" class="o5b-mu">'+n+'</text>';}
+  function dibujar(e){
+    let h='';
+    const c231=e.fase==='ok', c232=e.fase==='vecino';
+    // casa 231
+    h+='<rect x="10" y="10" width="190" height="220" rx="12" class="o5b-pan o5b-casa"/><text x="22" y="32" class="o5b-h">Casa 231 · técnico</text>';
+    h+='<text x="22" y="52" class="o5b-mu">ONT instalada:</text><text x="22" y="70" class="o5b-m">'+REAL+'</text>';
+    h+=led(50,100,'v','power')+led(105,100,c231?'v':'p','pon')+led(160,100,'','los');
+    h+='<text x="22" y="150" class="'+(c231?'o5b-g':'o5b-w')+'">'+(c231?'PON fija: en servicio':'PON parpadea')+'</text>';
+    h+='<text x="22" y="170" class="o5b-t">'+(c231?'la ONT recibió su número':'«hay luz y no levanta»')+'</text>';
+    h+='<text x="22" y="200" class="o5b-mu">cliente:</text><text x="22" y="218" class="'+(c231?'o5b-g':'o5b-w')+'">'+(c231?'navega con su plan':'sin servicio')+'</text>';
+    // OLT
+    h+='<rect x="215" y="10" width="415" height="220" rx="12" class="o5b-pan o5b-olt"/><text x="228" y="32" class="o5b-h">OLT · puerto 0/5/3</text>';
+    h+='<text x="228" y="56" class="o5b-t" style="font-weight:700">Autorizadas</text>';
+    let aut='',autCls='o5b-fila',autEst='';
+    if(e.fase==='antes'){aut='(todavía nada para la casa 231)';}
+    else if(e.fase==='rechazo'){aut='(la OLT rechazó la orden)';autCls+=' mal';}
+    else {aut='casa 231 · '+e.l;autCls+=(e.fase==='ok'||e.fase==='vecino')?' bien':' mal';autEst=e.fase==='nocoincide'?'fuera de línea':'en línea';}
+    h+='<rect x="228" y="64" width="390" height="34" rx="6" class="'+autCls+'"/><text x="238" y="86" class="o5b-m">'+aut+'</text>'+(autEst?'<text x="608" y="86" text-anchor="end" class="'+(autEst==='en línea'?'o5b-g':'o5b-w')+'">'+autEst+'</text>':'');
+    h+='<text x="228" y="126" class="o5b-t" style="font-weight:700">Sin configurar</text>';
+    const sc=[];if(!c231)sc.push([REAL,'apareció 10:31 (casa 231)']);if(!c232)sc.push([VEC,'apareció 09:12 (casa 232)']);
+    sc.forEach((r,i)=>{const y=134+i*40;h+='<rect x="228" y="'+y+'" width="390" height="34" rx="6" class="o5b-fila"/><text x="238" y="'+(y+22)+'" class="o5b-m">'+r[0]+'</text><text x="608" y="'+(y+22)+'" text-anchor="end" class="o5b-mu">'+r[1]+'</text>';});
+    if(!sc.length)h+='<text x="238" y="156" class="o5b-mu">(vacía)</text>';
+    // vecino
+    h+='<rect x="10" y="244" width="620" height="76" rx="12" class="o5b-pan o5b-casa"/><text x="22" y="266" class="o5b-h">Casa 232 · el vecino</text>';
+    h+='<text x="22" y="286" class="o5b-t">ONT '+VEC+', instalada esta mañana; su orden sale mañana.</text>';
+    h+='<text x="22" y="306" class="'+(c232?'o5b-w':'o5b-mu')+'">'+(c232?'¡En servicio con el plan y las etiquetas de la casa 231!':'Esperando su propia alta: PON parpadea.')+'</text>';
+    $('#o5b-svg').innerHTML=h;
+  }
+  const EXP={
+    antes:['warn','Elige o escribe el número de la orden y aprieta «Dar el alta».','La ONT de la casa 231 ya se presenta en la ventana: está en la lista de sin configurar, junto con la del vecino.'],
+    ok:['ok','Alta correcta. La OLT encontró el número en la lista de sin configurar del puerto, la autorizó y en la próxima ventana le dio su número y la midió.','Lo que hizo bien el proceso: el número de la orden salió del código de barras de la ONT instalada.'],
+    rechazo:['warn','La OLT rechazó la orden antes de guardarla: el número no tiene el formato de un número de serie GPON (cuatro letras y ocho dígitos hexadecimales, o dieciséis dígitos hexadecimales).','Es el error «bueno»: se ve enseguida. Una letra O no es un dígito hexadecimal, y una dirección MAC tiene otro formato. Hay que leer el número GPON (GPON SN) de la etiqueta, o mejor, escanearlo.'],
+    nocoincide:['warn','La OLT guardó el alta, pero con un número que no existe en el puerto: la casa 231 figura autorizada y siempre fuera de línea, y la ONT real sigue en la lista de sin configurar.','Es el error silencioso: el formato es válido, así que nadie avisa. Se corrige reemplazando el número de serie de la casa 231 por EJMP0002E531, sin borrar nada ni mover al técnico. Un orquestador lo habría evitado preguntando primero si ese número estaba en la lista de sin configurar.'],
+    vecino:['warn','La OLT autorizó la ONT de la casa 232 con la configuración de la casa 231: el vecino tiene servicio con el plan, las etiquetas y, si la tuviera, la línea de teléfono de otra persona. La casa 231 sigue sin nada.','Es el peor caso: hay dos clientes mal, y uno de ellos no sabe que tiene un servicio ajeno. Se corrige poniendo el número correcto en la casa 231; el vecino queda sin servicio hasta su propia alta. Pasa cuando alguien autoriza «la primera que aparece» en la lista.']
+  };
+  function mostrar(){
+    const e=estado();dibujar(e);
+    const x=EXP[e.fase];
+    const dig=e.s?' (número cargado: '+e.s+(e.l&&e.l!==e.s?', que en letras es '+e.l:'')+')':'';
+    $('#o5b-out').innerHTML='<span class="'+x[0]+'">'+(e.fase==='antes'?'Antes del alta':e.fase==='ok'?'Casa 231 en servicio':'Algo salió mal'+dig)+'</span><span>'+x[1]+'</span><span>'+x[2]+'</span>';
+  }
+  $('#o5b-sel').addEventListener('change',()=>{$('#o5b-txt').value=$('#o5b-sel').value;orden=null;mostrar();});
+  $('#o5b-txt').addEventListener('input',()=>{orden=null;mostrar();});
+  $('#o5b-alta').addEventListener('click',()=>{orden=$('#o5b-txt').value;mostrar();});
+  mostrar();
+})();
+</script>
+</body>
+</html>

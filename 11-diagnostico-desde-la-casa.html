@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diagnosticar por teléfono · ONT: el equipo en casa del cliente · ONT: el equipo en casa del cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La cajita de la casa donde termina la fibra: tipos de ONT, cómo se activa y se autentica (número de serie y LOID), cómo la configura la OLT por OMCI, los servicios que entrega, el Wi-Fi y la red de la casa, y cómo se diagnostica una falla desde la casa del cliente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="diagnostico-desde-la-casa">
+<header class="topbar"><a class="brand" href="index.html"><b>ONT</b>: el equipo en casa del cliente</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 12</span><h1>Diagnosticar desde la casa: el guion de la llamada</h1><p class="lede">La mayoría de las fallas que el cliente reporta se resuelven sin que nadie vaya a su casa, si se pregunta en el orden correcto. Este capítulo arma el guion de la llamada desde la ONT: de la energía a la luz, de la luz a la sesión, de la sesión a la red de la casa y al Wi-Fi, y cuándo, por fin, mandar al técnico.</p></header>
+<section><div class="prose"><p>Es lunes, y Lucía, la agente de atención de Fibra Ejemplo que en el capítulo 2 resolvió la luz roja de Carmen, tiene una cola de cinco llamadas que empiezan casi igual. «No tengo Internet.» «El Internet anda pésimo.» «Se me corta.» «El módem está muerto.» «Desde ayer no me anda nada.» Cinco frases parecidas que esconden cinco causas distintas: un cable de la calle arrancado por un camión, una factura vencida, un Wi-Fi que no llega al cuarto del fondo, un enchufe apagado y un conector que se ensucia de a poco.</p><p>Lucía podría mandar un técnico a las cinco casas. Sería lo más rápido para ella y lo más caro para todos: cinco visitas, cinco clientes esperando un día entero, y al menos tres técnicos que llegarían a una casa donde no hay nada que reparar en la fibra. O podría pedirle a todos que reinicien el equipo, que es lo que el cliente ya hizo antes de llamar.</p><p>Hay un camino mejor: <b>preguntar en orden</b>. Este capítulo arma ese orden desde la ONT: qué se revisa primero, qué se le pide al cliente, qué se mira en los sistemas sin molestarlo y cuándo, por fin, vale la pena una visita. El proceso completo de atención, con todos los sistemas del operador, está en el capítulo 42 de «Cómo funciona un telco»; aquí se ve desde la cajita de la pared.</p></div></section>
+<section><h2>El orden: energía, luz, sesión, red de la casa y Wi-Fi</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en la ducha que no da agua. El plomero con oficio no desarma la ducha primero: pregunta si hay agua en la cocina, después si la llave de paso de la casa está abierta, después si el calentador funciona, y recién al final mira la regadera. Cada pregunta descarta media casa. Empezar por la regadera puede ser lo más vistoso, pero si el problema era la llave de paso, todo ese trabajo fue en vano.</p></div><div class="prose"><p>La falla de una conexión de fibra se busca igual, siguiendo el camino del servicio desde la calle hacia adentro. Cada tramo depende del anterior: si un tramo falla, todos los que vienen después fallan con él, y revisarlos es perder tiempo.</p><ol class="steps"><li><span><b>Energía.</b> ¿La ONT está encendida? Sin energía no hay nada más que revisar.</span></li><li><span><b>Luz.</b> ¿Le llega la luz de la OLT, en rango y sin alarmas? Es el capítulo 10.</span></li><li><span><b>Sesión.</b> ¿La ONT abrió su conexión a Internet con el <b>BNG</b> (<i>Broadband Network Gateway</i>, pasarela de red de banda ancha), el equipo del operador que reconoce al cliente y le da su dirección? ¿La cuenta está al día?</span></li><li><span><b>Red de la casa.</b> ¿Los equipos de la casa reciben dirección de la ONT y navegan por cable?</span></li><li><span><b>Wi-Fi.</b> ¿La señal inalámbrica llega bien a donde está el cliente, con la banda y la velocidad que su equipo puede usar?</span></li></ol></div><figure class="fig fig-flujo" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 592" style="min-width:740px" role="img" aria-label="El guion de la llamada como un árbol de cinco preguntas en fila. Uno, energía: ¿la ONT está encendida? Si no, revisar enchufe, regleta y fuente. Dos, luz: ¿llega en rango y sin alarmas? Si no, mirar el latiguillo y, si sigue, mandar al técnico. Tres, sesión: ¿hay conexión con el BNG y la cuenta está al día? Si no, cobranza o revisar la clave de la sesión y reiniciar. Cuatro, red de la casa: ¿navega por cable? Si no, revisar el cable, el puerto o el equipo del cliente. Cinco, Wi-Fi: ¿llega bien la señal? Si no, ubicar mejor la ONT, cambiar de banda o canal, o agregar un punto de acceso. A la izquierda, quién responde cada pregunta; los tres primeros pasos se responden en menos de un minuto desde los sistemas.">
+  <defs>
+    <marker id="o111-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+    <marker id="o111-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <text x="20" y="28" class="t t-s t-b t-m">QUIÉN RESPONDE</text>
+  <text x="300" y="28" class="t t-s t-b t-m">LA PREGUNTA</text>
+  <text x="640" y="28" class="t t-s t-b t-m">SI LA RESPUESTA ES «NO»</text>
+
+  
+  <text x="20" y="70" class="t t-s">la OLT (último aliento)</text><text x="20" y="86" class="t t-s">y el cliente</text>
+  <rect x="220" y="46" width="320" height="56" rx="28" class="c-fis"/>
+  <text x="380" y="70" text-anchor="middle" class="t t-b">① Energía</text>
+  <text x="380" y="88" text-anchor="middle" class="t t-s">¿la ONT está encendida?</text>
+  <line x1="540" y1="74" x2="628" y2="74" class="ln s-warm" marker-end="url(#o111-w)"/>
+  <rect x="630" y="50" width="310" height="48" rx="8" class="caja"/>
+  <text x="644" y="70" class="t t-s t-b">Enchufe, regleta, fuente</text>
+  <text x="644" y="88" class="t t-s t-m">casi siempre sin visita</text>
+
+  
+  <line x1="380" y1="102" x2="380" y2="146" class="ln" marker-end="url(#o111-m)"/><text x="388" y="128" class="t t-s t-m">sí</text>
+  <text x="20" y="174" class="t t-s">la OLT y la ONT</text><text x="20" y="190" class="t t-s">(capítulo 10)</text>
+  <rect x="220" y="150" width="320" height="56" rx="28" class="c-fis"/>
+  <text x="380" y="174" text-anchor="middle" class="t t-b">② Luz</text>
+  <text x="380" y="192" text-anchor="middle" class="t t-s">¿llega en rango, sin alarmas?</text>
+  <line x1="540" y1="178" x2="628" y2="178" class="ln s-warm" marker-end="url(#o111-w)"/>
+  <rect x="630" y="154" width="310" height="48" rx="8" class="caja"/>
+  <text x="644" y="174" class="t t-s t-b">Mirar el latiguillo; si sigue, técnico</text>
+  <text x="644" y="192" class="t t-s t-m">casi siempre con visita</text>
+
+  
+  <line x1="380" y1="206" x2="380" y2="250" class="ln" marker-end="url(#o111-m)"/><text x="388" y="232" class="t t-s t-m">sí</text>
+  <text x="20" y="278" class="t t-s">el BNG y la cuenta</text><text x="20" y="294" class="t t-s">del cliente</text>
+  <rect x="220" y="254" width="320" height="56" rx="28" class="c-red"/>
+  <text x="380" y="278" text-anchor="middle" class="t t-b">③ Sesión</text>
+  <text x="380" y="296" text-anchor="middle" class="t t-s">¿hay conexión? ¿está al día?</text>
+  <line x1="540" y1="282" x2="628" y2="282" class="ln s-warm" marker-end="url(#o111-w)"/>
+  <rect x="630" y="258" width="310" height="48" rx="8" class="caja"/>
+  <text x="644" y="278" class="t t-s t-b">Cobranza, clave de la sesión, reinicio</text>
+  <text x="644" y="296" class="t t-s t-m">casi siempre sin visita</text>
+
+  
+  <line x1="380" y1="310" x2="380" y2="354" class="ln" marker-end="url(#o111-m)"/><text x="388" y="336" class="t t-s t-m">sí</text>
+  <text x="20" y="382" class="t t-s">la ONT y el cliente</text><text x="20" y="398" class="t t-s">(prueba por cable)</text>
+  <rect x="220" y="358" width="320" height="56" rx="28" class="d-casa"/>
+  <text x="380" y="382" text-anchor="middle" class="t t-b">④ Red de la casa</text>
+  <text x="380" y="400" text-anchor="middle" class="t t-s">¿navega bien por cable?</text>
+  <line x1="540" y1="386" x2="628" y2="386" class="ln s-warm" marker-end="url(#o111-w)"/>
+  <rect x="630" y="362" width="310" height="48" rx="8" class="caja"/>
+  <text x="644" y="382" class="t t-s t-b">Cable, puerto o equipo del cliente</text>
+  <text x="644" y="400" class="t t-s t-m">casi siempre sin visita</text>
+
+  
+  <line x1="380" y1="414" x2="380" y2="458" class="ln" marker-end="url(#o111-m)"/><text x="388" y="440" class="t t-s t-m">sí</text>
+  <text x="20" y="486" class="t t-s">el ACS y el cliente</text><text x="20" y="502" class="t t-s">(capítulo 8)</text>
+  <rect x="220" y="462" width="320" height="56" rx="28" class="c-apl"/>
+  <text x="380" y="486" text-anchor="middle" class="t t-b">⑤ Wi-Fi</text>
+  <text x="380" y="504" text-anchor="middle" class="t t-s">¿llega bien la señal adonde está?</text>
+  <line x1="540" y1="490" x2="628" y2="490" class="ln s-warm" marker-end="url(#o111-w)"/>
+  <rect x="630" y="466" width="310" height="48" rx="8" class="caja"/>
+  <text x="644" y="486" class="t t-s t-b">Ubicación, banda, canal, otro punto</text>
+  <text x="644" y="504" class="t t-s t-m">casi siempre sin visita</text>
+
+  
+  <path d="M190 50 V306" class="ln s-red" style="stroke-width:3"/>
+  <text x="182" y="320" text-anchor="end" class="t t-s t-b k-red">desde los sistemas:</text>
+  <text x="182" y="336" text-anchor="end" class="t t-s k-red">menos de 1 minuto</text>
+  <path d="M190 358 V514" class="ln" style="stroke-width:3;stroke:var(--d-casa)"/>
+  <text x="182" y="536" text-anchor="end" class="t t-s t-b">con el cliente:</text>
+  <text x="182" y="552" text-anchor="end" class="t t-s">varios minutos</text>
+  <text x="220" y="580" class="t t-s t-m">Si las cinco responden «sí», el problema está en el dispositivo o en un servicio de Internet.</text>
+</svg></div><figcaption><b>El guion de la llamada.</b> Cinco preguntas en fila, de arriba abajo, cada una con su color de capa: energía y luz en naranja (capa física), sesión en azul (capa de red), red de la casa en verde azulado y Wi-Fi en rosa. Cada pregunta tiene dos salidas: si la respuesta es «sí», la flecha baja a la siguiente pregunta; si es «no», sale hacia la derecha a una acción concreta: revisar el enchufe y la fuente, mirar la fibra o mandar al técnico, derivar a cobranza o reiniciar la sesión, revisar la configuración o el cable, o ubicar mejor la ONT y cambiar de banda. A la izquierda, quién responde cada pregunta: el cliente con las luces, la OLT, el BNG, la ONT y el ACS. Debajo, el tiempo típico de cada paso: los primeros tres se responden en menos de un minuto desde los sistemas.</figcaption></figure><div class="prose"><p>¿Por qué ese orden y no otro? Por tres razones que se refuerzan.</p><p><b>Va de lo que más cosas tumba a lo que menos.</b> Un corte de energía o de luz deja a la casa sin nada; un problema de Wi-Fi deja sin servicio a un cuarto. Si la luz falla, el Wi-Fi puede tener todas las rayitas y no servir de nada.</p><p><b>Va de lo que no se arregla por teléfono a lo que sí.</b> Una fibra cortada necesita un técnico; un Wi-Fi mal ubicado, una buena explicación. Saber pronto que hace falta un técnico ahorra veinte minutos de pruebas inútiles con el cliente.</p><p><b>Las primeras preguntas se responden sin el cliente.</b> La energía, la luz y la sesión se ven en los sistemas del operador en segundos: la OLT sabe si la ONT está en línea, con qué potencia y por qué cayó la última vez; el BNG sabe si hay sesión. Las últimas, en cambio, necesitan al cliente frente a sus equipos. Por eso un buen guion empieza mirando la pantalla, no pidiendo cosas.</p><p>Hay un error frecuente que este orden evita: <b>empezar por el reinicio</b>. Reiniciar es lo que todos hacen, y a veces funciona, pero borra pistas. Una ONT que se reinicia pierde su registro de errores reciente, vuelve a activarse y, si la falla era intermitente, puede quedar bien justo durante la llamada y volver a fallar a la noche. Mirar primero y reiniciar después, si hace falta, cuesta un minuto más y ahorra una segunda llamada.</p><div class="tbl"><table><thead><tr><th>Paso</th><th>Qué se pregunta</th><th>Quién lo sabe</th><th>Si falla, ¿se resuelve sin visita?</th></tr></thead><tbody><tr><td>Energía</td><td>¿Está encendida?</td><td>La OLT (último aliento) y el cliente</td><td>Casi siempre: enchufe, regleta o fuente de repuesto</td></tr><tr><td>Luz</td><td>¿Llega en rango?</td><td>La OLT y la ONT</td><td>Rara vez: salvo un latiguillo pisado, hace falta un técnico</td></tr><tr><td>Sesión</td><td>¿Hay conexión con el BNG?</td><td>El BNG y la cuenta del cliente</td><td>Casi siempre: pago, clave de la sesión o reinicio</td></tr><tr><td>Red de la casa</td><td>¿Navega por cable?</td><td>La ONT y el cliente</td><td>Casi siempre: configuración, cable o equipo del cliente</td></tr><tr><td>Wi-Fi</td><td>¿Llega bien la señal?</td><td>El ACS y el cliente</td><td>Casi siempre: ubicación, banda, canal o un punto de acceso más</td></tr></tbody></table></div></div></section>
+<section><h2>Qué pedirle al cliente: las luces, un reinicio bien hecho y una prueba por cable</h2><div class="prose"><p>Cuando los sistemas no alcanzan, hay que pedirle algo al cliente. El cliente no es técnico, está molesto y casi siempre ya hizo algo por su cuenta. Lo que se le pide tiene que ser poco, claro y en el orden correcto. Son tres cosas.</p><h3>Las luces, dichas en su idioma</h3><p>La pregunta «¿cómo está la luz PON?» no sirve: el cliente no sabe cuál es, y muchas ONT ni siquiera la rotulan igual. Funciona mejor pedirle que describa lo que ve, luz por luz, con lo que dice al lado: «¿qué luces están prendidas y de qué color?, ¿alguna parpadea?, ¿hay alguna roja?». El agente traduce. El capítulo 2 tiene la tabla de las luces y su significado; para el guion basta con tres lecturas:</p><ul><li><b>Ninguna luz</b>: no hay energía. Se revisan el enchufe, la regleta y la fuente, en ese orden. Si la ONT se enchufa en otro tomacorriente que sí funciona y sigue apagada, la fuente o la ONT están dañadas.</li><li><b>Una luz roja (LOS)</b>: no llega la luz de la fibra. Se pregunta si se movió algo, se le pide al cliente que mire el cable delgado de la pared a la ONT, sin desconectarlo, y si no se ve nada raro, es una visita (capítulo 10).</li><li><b>Las luces de la fibra bien, pero la de Internet apagada</b>: el problema está en la sesión. Se mira la cuenta y el BNG antes de pedir nada más.</li></ul><h3>Un reinicio bien hecho</h3><p>Si después de mirar la pantalla el reinicio tiene sentido (por ejemplo, la ONT está en línea pero no abre la sesión, o la página de la ONT no responde), hay que pedirlo bien, porque <b>hay un reinicio que arregla y otro que rompe</b>.</p><p>El que arregla es <b>desenchufar la ONT de la corriente</b>, esperar unos treinta segundos para que se descarguen sus condensadores y vuelva a arrancar desde cero, y enchufarla otra vez. Después hay que esperar, y aquí es donde más se falla: la ONT necesita <b>dos o tres minutos</b> para arrancar su programa interno, escuchar la luz, activarse con la OLT, recibir su configuración, abrir la sesión con el BNG y encender el Wi-Fi. Si el cliente prueba el celular a los cuarenta segundos, va a decir que «sigue igual».</p><p>El que rompe es <b>el botón de atrás</b>. Casi todas las ONT tienen un orificio rotulado <i>Reset</i> que, apretado con un clip durante varios segundos, devuelve el equipo a <b>valores de fábrica</b> (<i>factory defaults</i>): borra el nombre y la clave del Wi-Fi, y en algunos equipos también la identidad con que la ONT se presenta ante la OLT o la clave de su sesión. El cliente cree que «reinició más fuerte» y lo que hizo fue dejar el equipo como salió de la caja. El capítulo 12 explica cuándo conviene volver a fábrica; en una llamada de soporte, casi nunca.</p><p>Y hay un tercer reinicio que no hay que pedir nunca: <b>desconectar la fibra</b>. No acelera nada, ensucia el conector y es la forma más rápida de convertir una falla de sesión en una falla de luz.</p></div><figure class="fig fig-flujo" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 600" style="min-width:740px" role="img" aria-label="Flujo de un reinicio bien hecho, con cinco participantes: cliente, ONT, OLT, BNG y ACS, y una escala de tiempo en segundos. En 0 segundos el cliente desenchufa la ONT y espera unos 30. Al enchufarla, la ONT arranca su programa interno durante unos 30 a 60 segundos. Luego escucha la luz y se activa con la OLT, que le manda su configuración por OMCI. Después abre la sesión con el BNG y recibe su dirección. Con la sesión abierta llama al ACS con el evento de arranque y enciende el Wi-Fi. El servicio vuelve a los dos o tres minutos. Abajo, los dos reinicios que no hay que pedir: el botón Reset, que vuelve a valores de fábrica, y desconectar la fibra.">
+  <defs>
+    <marker id="o112-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+    <marker id="o112-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker>
+    <marker id="o112-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+  </defs>
+  <rect x="80" y="14" width="110" height="46" rx="10" class="d-casa"/><text x="135" y="35" text-anchor="middle" class="t t-b">Cliente</text><text x="135" y="51" text-anchor="middle" class="t t-s">al teléfono</text>
+  <rect x="230" y="14" width="110" height="46" rx="10" class="c-fis"/><text x="285" y="35" text-anchor="middle" class="t t-b">ONT</text><text x="285" y="51" text-anchor="middle" class="t t-s">casa</text>
+  <rect x="380" y="14" width="110" height="46" rx="10" class="caja"/><text x="435" y="35" text-anchor="middle" class="t t-b">OLT</text><text x="435" y="51" text-anchor="middle" class="t t-s t-m">central</text>
+  <rect x="530" y="14" width="110" height="46" rx="10" class="c-red"/><text x="585" y="35" text-anchor="middle" class="t t-b">BNG</text><text x="585" y="51" text-anchor="middle" class="t t-s">sesión</text>
+  <rect x="680" y="14" width="110" height="46" rx="10" class="c-apl"/><text x="735" y="35" text-anchor="middle" class="t t-b">ACS</text><text x="735" y="51" text-anchor="middle" class="t t-s">gestión</text>
+  <line x1="135" y1="60" x2="135" y2="470" class="vida"/>
+  <line x1="285" y1="60" x2="285" y2="470" class="vida"/>
+  <line x1="435" y1="60" x2="435" y2="470" class="vida"/>
+  <line x1="585" y1="60" x2="585" y2="470" class="vida"/>
+  <line x1="735" y1="60" x2="735" y2="470" class="vida"/>
+  
+  <g class="t t-s t-m t-mono">
+    <text x="16" y="98">0 s</text><text x="16" y="148">30 s</text><text x="16" y="208">≈ 90 s</text><text x="16" y="288">≈ 120 s</text><text x="16" y="358">≈ 140 s</text><text x="16" y="428">≈ 150 s</text>
+  </g>
+  
+  <rect x="80" y="82" width="260" height="24" rx="6" class="caja"/>
+  <text x="210" y="99" text-anchor="middle" class="t t-s">① desenchufa la ONT y espera</text>
+  
+  <rect x="80" y="132" width="260" height="24" rx="6" class="caja"/>
+  <text x="210" y="149" text-anchor="middle" class="t t-s">② la vuelve a enchufar</text>
+  <rect x="235" y="166" width="100" height="44" rx="6" class="c-fis"/>
+  <text x="285" y="185" text-anchor="middle" class="t t-s t-b">③ arranca</text>
+  <text x="285" y="201" text-anchor="middle" class="t t-s">30 a 60 s</text>
+  
+  <line x1="433" y1="234" x2="287" y2="234" class="ln s-enl" style="stroke-width:2" marker-end="url(#o112-enl)"/>
+  <line x1="287" y1="252" x2="433" y2="252" class="ln s-enl" style="stroke-width:2" marker-end="url(#o112-enl)"/>
+  <text x="296" y="228" class="t t-s">④ activación</text>
+  <line x1="433" y1="280" x2="287" y2="280" class="ln s-enl" style="stroke-width:2.4" marker-end="url(#o112-enl)"/>
+  <text x="296" y="298" class="t t-s">⑤ configuración por OMCI</text>
+  
+  <line x1="287" y1="330" x2="583" y2="330" class="ln s-red" style="stroke-width:2" marker-end="url(#o112-red)"/>
+  <text x="296" y="324" class="t t-s">⑥ pide la sesión (PPPoE o IPoE)</text>
+  <line x1="583" y1="352" x2="287" y2="352" class="ln s-red" style="stroke-width:2.4" marker-end="url(#o112-red)"/>
+  <text x="440" y="370" class="t t-s">⑦ dirección y plan</text>
+  
+  <line x1="287" y1="404" x2="733" y2="404" class="ln s-apl" style="stroke-width:2" marker-end="url(#o112-apl)"/>
+  <text x="296" y="398" class="t t-s">⑧ Inform «1 BOOT» al ACS</text>
+  <rect x="80" y="420" width="260" height="34" rx="6" class="d-casa"/>
+  <text x="210" y="442" text-anchor="middle" class="t t-s t-b">⑨ Wi-Fi encendido: ya puede probar</text>
+  
+  <g class="t t-s">
+    <rect x="820" y="82" width="22" height="66" class="caja"/>
+    <rect x="820" y="148" width="22" height="70" class="c-fis"/>
+    <rect x="820" y="218" width="22" height="90" class="c-enl"/>
+    <rect x="820" y="308" width="22" height="64" class="c-red"/>
+    <rect x="820" y="372" width="22" height="82" class="c-apl"/>
+    <text x="852" y="118" class="t-m">espera</text>
+    <text x="852" y="186" class="t-m">arranque</text>
+    <text x="852" y="266" class="t-m">activación</text>
+    <text x="852" y="344" class="t-m">sesión</text>
+    <text x="852" y="410" class="t-m">gestión</text>
+    <text x="852" y="426" class="t-m">y Wi-Fi</text>
+  </g>
+  
+  <rect x="20" y="490" width="920" height="96" rx="10" class="caja"/>
+  <text x="36" y="514" class="t t-b">Los reinicios que no hay que pedir</text>
+  <text x="36" y="540" class="t t-s"><tspan class="t-b">Botón Reset varios segundos:</tspan> vuelve a valores de fábrica; borra el Wi-Fi y, en algunos equipos, la LOID o la clave de la sesión (capítulo 12).</text>
+  <text x="36" y="564" class="t t-s"><tspan class="t-b">Desconectar la fibra:</tspan> no acelera nada, ensucia el conector y convierte una falla de sesión en una falla de luz.</text>
+  <text x="560" y="514" class="t t-s t-m">Tiempos de ejemplo: cambian con cada modelo.</text>
+</svg></div><figcaption><b>Qué pasa durante un reinicio bien hecho.</b> Cinco participantes: el cliente, la ONT, la OLT, el BNG y el ACS; el tiempo corre hacia abajo con una escala en segundos a la izquierda. En 0 s el cliente desenchufa la ONT y espera unos 30. Al enchufarla, la ONT arranca su programa interno (unos 30 a 60 s más), escucha la luz y se activa con la OLT, que le manda su configuración por OMCI (verde). Luego abre la sesión con el BNG (azul) y, con la sesión abierta, llama al ACS con el evento de arranque (rosa) y enciende el Wi-Fi. A la derecha, una barra con el reloj acumulado: el servicio vuelve recién a los dos o tres minutos. Abajo, en gris, los dos reinicios que no hay que pedir: el botón Reset, que vuelve a fábrica, y desconectar la fibra.</figcaption></figure><div class="prose"><h3>Una prueba por cable</h3><p>Cuando la luz y la sesión están bien y el cliente igual dice que «anda lento», la pregunta que separa todo es: <b>¿y por cable?</b> Si una computadora conectada con un cable de red a la ONT navega a la velocidad del plan, el servicio del operador está entregando lo que vende, y el problema está en el aire de la casa: el Wi-Fi, la distancia, las paredes, el celular viejo. El capítulo 8 explica por qué un plan de 500 Mbps casi nunca llega entero por Wi-Fi.</p><p>La prueba por cable tiene sus trampas, y conviene conocerlas antes de sacar conclusiones:</p><ul><li><b>El puerto y el cable importan.</b> Un cable viejo o un puerto que negocia a 100 Mbps, en vez de a 1 Gbps, limita la prueba a menos de 100 Mbps aunque todo lo demás esté perfecto.</li><li><b>La computadora importa.</b> Una laptop con un adaptador lento o con muchos programas descargando cosas en segundo plano mide menos.</li><li><b>El sitio de la prueba importa.</b> Una medición contra un servidor lejano o saturado da menos que la capacidad real.</li></ul><p>Por eso la prueba que más vale es la que hace <b>la propia ONT</b>: muchas ONT pueden medir la velocidad hacia un servidor del operador por orden del ACS, sin pasar por el Wi-Fi ni por la computadora del cliente. Ese diagnóstico remoto es tema del capítulo <a href="https://aaramirez.github.io/gestion-remota-de-equipos/09-diagnosticos-remotos.html" target="_blank" rel="noopener">Diagnósticos remotos</a> del curso «Gestión remota de equipos».</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>¿A qué velocidad está conectada tu computadora?</h3></div><p>Antes de culpar al plan, mira a qué velocidad negocia tu computadora con la ONT o el router, por cable y por Wi-Fi. Solo se lee: no cambia nada.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac">macOS</button><button type="button" role="tab" data-so="linux">Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>Get-NetAdapter | Format-Table Name, Status, LinkSpeed</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>netsh wlan show interfaces</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac"><div class="cmd-l"><code>networksetup -listallhardwareports</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>ifconfig en0 | grep media</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="linux"><div class="cmd-l"><code>ip -br link</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>nmcli device wifi list</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En Windows, la primera línea muestra cada adaptador con su velocidad de enlace (<code>LinkSpeed</code>): un adaptador cableado conectado debería decir <code>1 Gbps</code>. La segunda, si estás por Wi-Fi, muestra la banda, el canal, la señal en porcentaje y la velocidad de recepción y transmisión.</span></li><li><span>En macOS, busca cuál es tu puerto de red (<code>en0</code>, <code>en1</code>…) con la primera línea y mira su velocidad en la línea <code>media</code>; para el Wi-Fi, mantén apretada la tecla Opción y haz clic en el ícono de Wi-Fi: verás la velocidad de transmisión (<i>Tx Rate</i>).</span></li><li><span>En Linux, <code>ip -br link</code> lista las interfaces y si están arriba; <code>nmcli</code> muestra las redes Wi-Fi con su señal y su velocidad (la que tiene un asterisco es la tuya).</span></li><li><span>Si puedes, conecta un cable de red y compara.</span></li></ol><p><b>Qué observar:</b> la velocidad de enlace es un techo: si tu cable negocia a <code>100 Mbps</code>, ninguna prueba va a pasar de unos 94 Mbps aunque tengas un plan de 500; es la prueba por cable con trampa de este capítulo. Por Wi-Fi, la velocidad que negocia tu equipo cambia con la distancia y las paredes, y la que obtienes de verdad suele ser bastante menor que la que dice el enlace. Si tu computadora no tiene puerto de red, eso también explica por qué la prueba por cable a veces no se puede hacer en la llamada.</p></div></section>
+<section><h2>La página de la ONT y la app del operador: lo que muestran</h2><div class="prose"><p>El cliente tiene dos ventanas para mirar su ONT por su cuenta. Las dos sirven en la llamada, siempre que se usen para <b>mirar</b> y no para tocar.</p><h3>La página de la ONT</h3><p>Casi todas las ONT con router tienen una <b>interfaz web</b> (<i>web interface</i>), una página que se abre en el navegador escribiendo la dirección de la <b>puerta de enlace</b> (<i>default gateway</i>) de la casa, por lo general algo como <code>192.168.1.1</code>. Pide un usuario y una clave que vienen en la etiqueta del equipo o que el operador administra. Los nombres cambian con cada fabricante, pero casi todas muestran las mismas secciones:</p><ul><li><b>Estado PON u óptico</b>: si la ONT está activada (muchas dicen «O5» o «en operación», el estado final de la activación del capítulo 4), la potencia recibida y la enviada, y a veces la temperatura del módulo.</li><li><b>Estado de Internet o WAN</b> (<i>Wide Area Network</i>, red de área amplia, el lado del operador): si la sesión está conectada, qué dirección recibió y desde cuándo.</li><li><b>Red local o LAN</b> (<i>Local Area Network</i>, red de área local, el lado de la casa): qué equipos están conectados, por cable o por Wi-Fi, y qué dirección les dio.</li><li><b>Wi-Fi</b>: el nombre de la red, la banda, el canal y la cantidad de equipos conectados.</li></ul><p>En la llamada, la página sirve para confirmar lo que el agente ya ve desde los sistemas y para lo que los sistemas no ven: qué dispositivos de la casa están conectados y con qué señal. Lo que no conviene es guiar al cliente a cambiar cosas desde ahí: un canal mal elegido o una opción de seguridad desactivada por error se convierten en la próxima llamada. Si hay que cambiar algo del Wi-Fi, lo hace el operador desde el ACS.</p><p>Una regla de seguridad que atención debe tener grabada: <b>el agente nunca pide la clave de administración de la ONT ni la del Wi-Fi.</b> Si la necesita, ya la tiene en sus sistemas; si no la tiene, no debería tenerla. Muchos fraudes empiezan con una llamada que dice ser «del soporte del operador» y pide justamente esa clave.</p><h3>La app del operador</h3><p>Muchos operadores dan a sus clientes una aplicación para el celular que muestra el estado del servicio y permite algunas acciones guiadas: ver si la ONT está en línea, reiniciarla a distancia, cambiar el nombre o la clave del Wi-Fi, ver qué equipos están conectados y medir la velocidad desde la propia ONT. Por debajo, casi todo lo que hace la app pasa por el ACS: la app le pide al sistema del operador, y el sistema le da la orden a la ONT. El capítulo 41 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/41-autogestion-del-wi-fi-y-actualizaciones-de-firmware.html" target="_blank" rel="noopener">Autogestión del Wi-Fi y actualizaciones de firmware</a>, cuenta ese flujo.</p><p>Para el guion, la app tiene una ventaja enorme: <b>el cliente puede resolver solo</b> lo más común, y cuando llama, el agente puede guiarlo por pantallas que ya conoce. Y tiene un límite: si la ONT no tiene luz o no tiene sesión, la app no llega a ella, y lo único que puede mostrar es «tu equipo no está conectado».</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira, sin tocar, la página de tu ONT o tu router</h3></div><p>Vas a abrir la página de estado del equipo que te da Internet. <b>Solo vas a mirar</b>: no cambies ninguna opción ni guardes nada. Si la página pide una clave que no conoces, no intentes adivinarla: la práctica termina ahí.</p><ol class="steps"><li><span>Busca la dirección de tu puerta de enlace (en Windows, <code>ipconfig</code> en la terminal; en macOS y Linux, el primer salto de <code>traceroute</code>, como en el capítulo 1) y escríbela en la barra del navegador, por ejemplo <code>http://192.168.1.1</code>.</span></li><li><span>Si la clave de administración está en la etiqueta del equipo y el equipo es tuyo, entra. Si el operador administra el equipo, puede que solo veas una página de estado sin clave.</span></li><li><span>Busca una sección llamada <i>Status</i>, <i>Estado</i>, <i>PON</i>, <i>Optical</i> o <i>WAN</i>. Anota la potencia recibida si aparece, el estado de la conexión a Internet y desde cuándo está conectada.</span></li><li><span>Busca la lista de equipos conectados y cuenta cuántos están por cable y cuántos por Wi-Fi.</span></li><li><span>Cierra sesión con el botón <i>Logout</i> o <i>Salir</i>.</span></li></ol><p><b>Qué observar:</b> si tu equipo es una ONT router, verás la parte óptica (potencia y estado) junto a la de Internet: compara la potencia con la ventana de −8 a −27 dBm del capítulo 10. Si tu equipo es un router conectado a una ONT aparte, o tu servicio no es de fibra, no habrá sección óptica: es la frontera entre equipos del capítulo 1. La hora de conexión de la WAN te dice cuándo se abrió la sesión por última vez; si coincide con un corte que notaste, ahí quedó registrado. Cada fabricante dibuja su página distinto: lo importante es reconocer las mismas cuatro secciones.</p></div></section>
+<section><h2>Lo que se ve desde los sistemas del operador sin molestar al cliente</h2><div class="prose"><p>La mejor llamada es la que empieza con el agente sabiendo ya casi todo. Para eso, la pantalla de atención junta lo que saben tres sistemas que el cliente nunca ve:</p><ul><li><b>El gestor de la OLT</b> sabe si la ONT está en línea, con qué potencia recibe y emite, cuántas veces se cayó en los últimos días y con qué causa (último aliento, LOS u otra), y cómo están las vecinas de la misma caja. Es lo que vigila el curso <a href="https://aaramirez.github.io/olt/11-vigilar-la-olt.html" target="_blank" rel="noopener">OLT</a>.</li><li><b>El BNG y su servidor de autenticación</b> saben si hay sesión abierta, desde cuándo, con qué dirección y con qué plan, y si la cuenta está suspendida o limitada a un portal de pago. Es tema del curso <a href="https://aaramirez.github.io/bng/temario.html" target="_blank" rel="noopener">BNG</a>.</li><li><b>El ACS</b> sabe cuándo llamó la ONT por última vez, con qué firmware, qué equipos tiene conectados al Wi-Fi y con qué señal, y puede pedirle a la ONT pruebas a distancia: un ping, una prueba de velocidad, un escaneo de los canales de Wi-Fi vecinos. Es el curso <a href="https://aaramirez.github.io/gestion-remota-de-equipos/temario.html" target="_blank" rel="noopener">Gestión remota de equipos</a>.</li></ul><p>Y hay un cuarto sistema que se mira antes que todos: <b>las fallas abiertas</b>. Si el NOC ya sabe que se cortó la fibra de la troncal de Las Acacias, el agente no tiene que diagnosticar nada: asocia la llamada a la falla general, le dice al cliente lo que se sabe y cuelga en un minuto.</p></div><figure class="fig fig-arquitectura" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:740px" role="img" aria-label="Quién ve qué durante una llamada de soporte. A la izquierda, la casa: el cliente ve las luces de la ONT, su página de estado y la app del operador. En el medio, la red del operador: la OLT sabe si la ONT está en línea, sus potencias, la causa de la última caída y el estado de las vecinas; el BNG sabe la sesión, la dirección, el plan y si hay suspensión; el ACS sabe la última llamada del equipo, su firmware, el Wi-Fi y puede hacer pruebas a distancia. A la derecha, los sistemas del negocio: la cuenta y la facturación, las fallas abiertas del NOC y la pantalla del agente, que junta todo en un resumen. Líneas punteadas desde la casa: lo que solo el cliente puede contar.">
+  <defs>
+    <marker id="o113-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+  </defs>
+  <rect x="10" y="14" width="230" height="440" rx="12" class="d-casa" style="stroke-width:0"/>
+  <text x="24" y="38" class="t t-s t-b">CASA DEL CLIENTE</text>
+  <rect x="250" y="14" width="370" height="440" rx="12" class="d-oper" style="stroke-width:0"/>
+  <text x="264" y="38" class="t t-s t-b">RED DEL OPERADOR</text>
+  <rect x="630" y="14" width="320" height="440" rx="12" class="d-sis" style="stroke-width:0"/>
+  <text x="644" y="38" class="t t-s t-b">SISTEMAS DEL NEGOCIO</text>
+
+  <rect x="30" y="60" width="190" height="90" rx="10" class="caja"/>
+  <text x="44" y="82" class="t t-b">ONT</text>
+  <text x="44" y="102" class="t t-s">las luces</text>
+  <text x="44" y="120" class="t t-s">la página de estado</text>
+  <text x="44" y="138" class="t t-s">(lo ve el cliente)</text>
+  <rect x="30" y="170" width="190" height="74" rx="10" class="caja"/>
+  <text x="44" y="192" class="t t-b">App del operador</text>
+  <text x="44" y="212" class="t t-s">estado, reinicio, Wi-Fi,</text>
+  <text x="44" y="230" class="t t-s">prueba de velocidad</text>
+  <rect x="30" y="270" width="190" height="96" rx="10" class="caja" style="stroke-dasharray:5 4"/>
+  <text x="44" y="292" class="t t-b">Lo que pasó en casa</text>
+  <text x="44" y="312" class="t t-s">un mueble movido,</text>
+  <text x="44" y="330" class="t t-s">un corte de luz, una obra</text>
+  <text x="44" y="348" class="t t-s t-m">solo lo cuenta el cliente</text>
+
+  <rect x="270" y="60" width="330" height="110" rx="10" class="c-fis"/>
+  <text x="284" y="82" class="t t-b">Gestor de la OLT</text>
+  <text x="284" y="102" class="t t-s">¿en línea? potencia Rx y Tx</text>
+  <text x="284" y="120" class="t t-s">causa de la última caída (último aliento, LOS)</text>
+  <text x="284" y="138" class="t t-s">caídas de la semana, vecinas de la caja</text>
+  <text x="284" y="158" class="t t-s t-m">curso OLT</text>
+  <rect x="270" y="184" width="330" height="92" rx="10" class="c-red"/>
+  <text x="284" y="206" class="t t-b">BNG y autenticación</text>
+  <text x="284" y="226" class="t t-s">¿sesión abierta? desde cuándo, dirección, plan</text>
+  <text x="284" y="244" class="t t-s">¿suspendida o en portal de pago?</text>
+  <text x="284" y="264" class="t t-s t-m">curso BNG</text>
+  <rect x="270" y="290" width="330" height="110" rx="10" class="c-apl"/>
+  <text x="284" y="312" class="t t-b">ACS</text>
+  <text x="284" y="332" class="t t-s">última llamada, firmware</text>
+  <text x="284" y="350" class="t t-s">equipos en el Wi-Fi y su señal</text>
+  <text x="284" y="368" class="t t-s">ping, velocidad y canales a distancia</text>
+  <text x="284" y="388" class="t t-s t-m">curso Gestión remota de equipos</text>
+
+  <rect x="650" y="60" width="280" height="64" rx="10" class="caja"/>
+  <text x="664" y="84" class="t t-b">Fallas abiertas (NOC)</text>
+  <text x="664" y="104" class="t t-s">¿hay un corte en la zona?</text>
+  <rect x="650" y="140" width="280" height="64" rx="10" class="caja"/>
+  <text x="664" y="164" class="t t-b">Cuenta y facturación</text>
+  <text x="664" y="184" class="t t-s">plan, deuda, órdenes abiertas</text>
+  <rect x="650" y="250" width="280" height="150" rx="10" class="caja" style="stroke-width:2"/>
+  <text x="664" y="276" class="t t-b">Pantalla del agente</text>
+  <text x="664" y="298" class="t t-s">un resumen en lenguaje de cliente:</text>
+  <text x="664" y="320" class="t t-s">«la ONT está en línea con buena luz;</text>
+  <text x="664" y="338" class="t t-s">la sesión está cortada por una</text>
+  <text x="664" y="356" class="t t-s">factura vencida»</text>
+  <text x="664" y="384" class="t t-s t-m">primero lo que no molesta al cliente</text>
+
+  <line x1="600" y1="115" x2="648" y2="290" class="ln" marker-end="url(#o113-m)"/>
+  <line x1="600" y1="230" x2="648" y2="310" class="ln" marker-end="url(#o113-m)"/>
+  <line x1="600" y1="345" x2="648" y2="340" class="ln" marker-end="url(#o113-m)"/>
+  <line x1="790" y1="124" x2="790" y2="138" class="ln"/>
+  <line x1="790" y1="204" x2="790" y2="248" class="ln" marker-end="url(#o113-m)"/>
+  <path d="M125 366 C125 432 700 440 788 402" class="ln ln-d" marker-end="url(#o113-m)"/>
+  <text x="430" y="446" class="t t-s t-m">la llamada</text>
+  <line x1="220" y1="105" x2="268" y2="105" class="ln s-fis" style="stroke-width:3"/>
+</svg></div><figcaption><b>Quién ve qué.</b> Tres franjas. A la izquierda, la casa: el cliente ve las luces de la ONT, su página de estado y la app. En el medio, la red del operador: la OLT (en línea, potencias, causa de la última caída, vecinas), el BNG (sesión, dirección, plan, suspensión) y el ACS (última llamada, firmware, Wi-Fi, pruebas a distancia). A la derecha, los sistemas del negocio: la cuenta y la facturación, las fallas abiertas del NOC y la pantalla del agente, que junta todo en un resumen. Las flechas muestran de dónde saca cada dato la pantalla del agente. Las líneas punteadas son lo que solo el cliente puede contar: lo que pasó en la casa (un mueble movido, un corte de luz, una visita del electricista).</figcaption></figure><div class="prose"><p>En los operadores más ordenados, una sola consulta lanza las preguntas a todos esos sistemas a la vez y devuelve un resumen con la causa probable. El capítulo 42 de «Cómo funciona un telco» llama <b>orquestador</b> a ese programa. Pero aunque la pantalla no lo haga sola, el orden es el mismo: primero la falla general, después la OLT, después el BNG, después el ACS, y recién entonces el cliente.</p><p>Con eso a la mano, prueba atender la cola de Lucía. Elige qué preguntar y en qué orden: cada pregunta cuesta minutos de llamada, y cada visita innecesaria, mucho más.</p></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Árbol de diagnóstico</h3></div><p class="hint">Atiende a cinco clientes de Las Acacias. En cada llamada, elige qué mirar o qué pedir, en el orden que quieras: las fallas abiertas, la OLT, la sesión, las luces, un reinicio, una prueba por cable o el Wi-Fi desde el ACS. Cada paso suma minutos y muestra lo que encontraste. Cuando creas saber qué pasa, elige la acción. Al final verás cuántos resolviste sin visita, cuántas visitas fueron necesarias y cuánto duró cada llamada.</p><style>
+[id="11-lab-1"] .o11a-cab{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+[id="11-lab-1"] .o11a-cab b{font:700 1rem var(--f-display);color:var(--ink)}
+[id="11-lab-1"] .o11a-cab q{font:italic 500 .95rem var(--f-body);color:var(--ink)}
+[id="11-lab-1"] .o11a-cab .o11a-min{margin-left:auto;font:700 .9rem var(--f-mono);color:var(--accent)}
+[id="11-lab-1"] .o11a-rot{font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:2px 0 -4px}
+[id="11-lab-1"] .o11a-log{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+[id="11-lab-1"] .o11a-log li{background:var(--paper);border-left:3px solid var(--accent);border-radius:6px;padding:6px 10px;font:500 .9rem/1.4 var(--f-body);color:var(--ink)}
+[id="11-lab-1"] .o11a-log li b{font-family:var(--f-display)}
+[id="11-lab-1"] .o11a-log li span{float:right;font:600 .8rem var(--f-mono);color:var(--muted);margin-left:8px}
+[id="11-lab-1"] .o11a-tab{width:100%;border-collapse:collapse;font:500 .86rem var(--f-display)}
+[id="11-lab-1"] .o11a-tab th,[id="11-lab-1"] .o11a-tab td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+[id="11-lab-1"] .o11a-tab td.n{font-family:var(--f-mono);text-align:right}
+[id="11-lab-1"] .o11a-ok{color:var(--good);font-weight:700}
+[id="11-lab-1"] .o11a-mal{color:var(--warm);font-weight:700}
+[id="11-lab-1"] .btns button:disabled{opacity:.45;cursor:default}
+</style>
+<div class="o11a-cab"><b id="o11a-cli"></b><q id="o11a-dice"></q><span class="o11a-min" id="o11a-min"></span></div>
+<p class="o11a-rot">Mirar o pedir (cada paso suma minutos)</p>
+<div class="btns" id="o11a-pasos" role="group" aria-label="Pasos de diagnóstico"></div>
+<ul class="o11a-log" id="o11a-log" aria-live="polite"></ul>
+<p class="o11a-rot">Decidir</p>
+<div class="btns" id="o11a-acc" role="group" aria-label="Acción final"></div>
+<div class="readout texto" id="o11a-out" aria-live="polite">Empieza por donde quieras. Pista: lo que se ve en los sistemas cuesta menos de un minuto.</div>
+<div class="btns"><button type="button" id="o11a-sig">Siguiente cliente</button></div>
+<div class="tbl"><table class="o11a-tab" id="o11a-res" aria-label="Resumen de las llamadas"></table></div></div></section>
+<section><h2>Cuándo mandar al técnico y qué decirle</h2><div class="prose"><p>Una visita técnica es cara: el traslado, el tiempo del técnico, la espera del cliente, que tiene que estar en casa, y una ventana de horario que muchas veces es de medio día. Una visita <b>improductiva</b>, la que llega y no encuentra nada que reparar en la red, es la más cara de todas, porque además deja al cliente sin solución y genera otra llamada.</p><p>La regla es simple de decir: <b>se manda un técnico cuando la falla está en algo físico que el cliente no puede tocar.</b> En la práctica, son estos casos:</p><ul><li><b>LOS que no se resuelve</b> después de revisar el latiguillo visible, con las vecinas bien: el daño está en la acometida, la roseta o la caja.</li><li><b>Potencia fuera de rango o degradándose</b>, aunque el cliente todavía navegue: un conector sucio o una curva que solo se arregla en sitio.</li><li><b>Caídas repetidas con LOS</b> en la historia de la OLT, aunque en este momento todo se vea bien.</li><li><b>ONT dañada</b>: no enciende con una fuente que funciona, o se cuelga una y otra vez con la luz en rango. Aquí a veces no hace falta un técnico, sino un cambio de equipo que el cliente puede retirar en una tienda; el capítulo 12 cuenta cómo se reemplaza.</li><li><b>Cableado de la casa</b>: el cliente necesita un punto de red en otro cuarto o un punto de acceso Wi-Fi adicional, si el operador lo ofrece.</li></ul><p>Y estos casos, en cambio, no justifican una visita: un último aliento por un enchufe apagado, una cuenta suspendida, una sesión que no abre por una clave mal cargada, un Wi-Fi que no llega al fondo de la casa con todo lo demás en orden, o una falla masiva ya abierta.</p></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Reinicio o visita</h3></div><p class="hint">Hay ocho llamadas con las luces de la ONT y la potencia que muestra la OLT. Para cada una, decide: pedir un reinicio, resolver por teléfono, mandar un técnico, derivar a cobranza o asociar a una falla abierta. Mueve el costo de una visita y el de una llamada repetida, y mira cuánto cuestan tus decisiones frente a las mejores posibles.</p><style>
+[id="11-lab-2"] .o11b-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+[id="11-lab-2"] .o11b-caso{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px;background:var(--card)}
+[id="11-lab-2"] .o11b-caso.bien{border-color:var(--good);box-shadow:inset 3px 0 0 var(--good)}
+[id="11-lab-2"] .o11b-caso.mal{border-color:var(--warm);box-shadow:inset 3px 0 0 var(--warm)}
+[id="11-lab-2"] .o11b-caso h4{margin:0;font:700 .92rem var(--f-display);color:var(--ink)}
+[id="11-lab-2"] .o11b-luces{display:flex;flex-wrap:wrap;gap:4px 12px;font:600 .78rem var(--f-display);color:var(--ink)}
+[id="11-lab-2"] .o11b-luces i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1.5px solid var(--line);background:var(--paper)}
+[id="11-lab-2"] .o11b-luces i.v{background:var(--good);border-color:var(--good)}
+[id="11-lab-2"] .o11b-luces i.r{background:var(--warm);border-color:var(--warm)}
+[id="11-lab-2"] .o11b-luces i.p{background:var(--good-soft);border-color:var(--good);border-style:dashed}
+[id="11-lab-2"] .o11b-dato{font:500 .86rem/1.4 var(--f-body);color:var(--ink)}
+[id="11-lab-2"] .o11b-dato code{font-size:.82rem}
+[id="11-lab-2"] .o11b-fb{font:500 .82rem/1.35 var(--f-body);color:var(--muted)}
+[id="11-lab-2"] .o11b-fb b{color:var(--ink)}
+</style>
+<div class="ctls">
+  <label class="ctl">Costo de una visita técnica <output id="o11b-vv">35</output><input type="range" id="o11b-v" min="10" max="80" step="5" value="35" aria-label="Costo de una visita técnica en unidades"></label>
+  <label class="ctl">Costo de una llamada atendida <output id="o11b-av">4</output><input type="range" id="o11b-a" min="1" max="10" step="1" value="4" aria-label="Costo de una llamada atendida en unidades"></label>
+  <label class="ctl">Costo de una llamada repetida <output id="o11b-rv">6</output><input type="range" id="o11b-r" min="1" max="20" step="1" value="6" aria-label="Costo de una llamada repetida en unidades"></label>
+</div>
+<div class="o11b-lista" id="o11b-lista"></div>
+<div class="btns"><button type="button" id="o11b-mejor">Mostrar la mejor decisión</button><button type="button" id="o11b-borrar">Borrar mis decisiones</button></div>
+<div class="readout texto" id="o11b-out" aria-live="polite"></div>
+<p class="hint">Los costos son unidades de ejemplo, no precios reales. Una decisión equivocada cuesta lo que se hizo, más una llamada repetida, más lo que había que hacer.</p></div><div class="prose"><h3>Qué decirle al técnico</h3><p>Cuando la visita es necesaria, la mitad del trabajo del técnico se puede hacer desde el teléfono: <b>decirle qué se encontró y qué ya se descartó</b>. Una orden que dice solo «cliente sin servicio» obliga al técnico a repetir el diagnóstico en la casa. Una buena orden lleva:</p><ul><li><b>El síntoma en palabras del cliente</b> y desde cuándo: «se corta todas las tardes desde hace una semana».</li><li><b>Las luces</b> que describió el cliente.</li><li><b>La potencia actual y la de referencia</b>: «recibe −26,4 dBm; la medición de instalación fue −21,1».</li><li><b>Las vecinas</b>: «las otras siete casas de su media manzana están en −21».</li><li><b>Lo que ya se probó</b>: reinicio, prueba por cable, latiguillo revisado.</li><li><b>La sospecha</b>: «probable conector o curva entre la caja y la ONT».</li><li><b>Lo práctico</b>: horario, acceso, si hay perro, si la ONT está detrás de un mueble.</li></ul></div><figure class="fig fig-esquema" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 520" style="min-width:740px" role="img" aria-label="Una orden de visita que ahorra la mitad del trabajo. A la izquierda, una orden pobre que solo dice cliente sin servicio, revisar. A la derecha, la misma orden bien hecha con siete campos: síntoma y desde cuándo; luces; potencia actual −26,4 dBm y de referencia −21,1; vecinas en −21; pruebas hechas: reinicio, cable, latiguillo revisado; sospecha: conector o curva entre la caja y la ONT; datos prácticos: horario, acceso, ONT detrás de un mueble. Junto a cada campo, quién lo llena: la OLT, el ACS, la cuenta o el agente. Abajo, lo que lleva el técnico según la sospecha.">
+  <rect x="20" y="20" width="250" height="180" rx="10" class="caja"/>
+  <text x="36" y="46" class="t t-b">Orden pobre</text>
+  <rect x="36" y="62" width="218" height="60" rx="6" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+  <text x="48" y="88" class="t t-s t-mono">«Cliente sin servicio.</text>
+  <text x="48" y="108" class="t t-s t-mono">Revisar.»</text>
+  <text x="36" y="148" class="t t-s t-m">El técnico repite el diagnóstico</text>
+  <text x="36" y="166" class="t t-s t-m">en la casa y quizás no lleva</text>
+  <text x="36" y="184" class="t t-s t-m">lo que necesita.</text>
+
+  <rect x="300" y="20" width="640" height="340" rx="10" class="caja" style="stroke-width:2"/>
+  <text x="316" y="46" class="t t-b">Orden bien hecha · casa de Ana, manzana 22</text>
+  <text x="820" y="46" class="t t-s t-b t-m">LO LLENA</text>
+  <g class="t t-s">
+    <line x1="316" y1="58" x2="924" y2="58" class="ln"/>
+    <text x="316" y="80" class="t-b">Síntoma</text><text x="430" y="80">«se corta todas las tardes», desde hace una semana</text><text x="820" y="80" class="t-m">el agente</text>
+    <line x1="316" y1="92" x2="924" y2="92" class="ln"/>
+    <text x="316" y="114" class="t-b">Luces</text><text x="430" y="114">PON fija, LOS apagada, Internet a ratos</text><text x="820" y="114" class="t-m">el agente</text>
+    <line x1="316" y1="126" x2="924" y2="126" class="ln"/>
+    <text x="316" y="148" class="t-b">Potencia</text><text x="430" y="148" class="t-mono">−26,4 dBm hoy · −21,1 al instalar</text><text x="820" y="148" class="t-m">la OLT</text>
+    <line x1="316" y1="160" x2="924" y2="160" class="ln"/>
+    <text x="316" y="182" class="t-b">Vecinas</text><text x="430" y="182">las otras 7 de su media manzana, en −21</text><text x="820" y="182" class="t-m">la OLT</text>
+    <line x1="316" y1="194" x2="924" y2="194" class="ln"/>
+    <text x="316" y="216" class="t-b">Ya probado</text><text x="430" y="216">reinicio, prueba por cable, latiguillo a la vista</text><text x="820" y="216" class="t-m">el agente y el ACS</text>
+    <line x1="316" y1="228" x2="924" y2="228" class="ln"/>
+    <text x="316" y="250" class="t-b">Sospecha</text><text x="430" y="250">conector o curva entre la caja y la ONT</text><text x="820" y="250" class="t-m">el agente</text>
+    <line x1="316" y1="262" x2="924" y2="262" class="ln"/>
+    <text x="316" y="284" class="t-b">Práctico</text><text x="430" y="284">martes 9 a 13 h; ONT detrás del mueble de la TV</text><text x="820" y="284" class="t-m">la cuenta y el cliente</text>
+    <line x1="316" y1="296" x2="924" y2="296" class="ln"/>
+    <text x="316" y="322" class="t-m">Al cerrar, la lectura del técnico vuelve a la ficha de la casa</text>
+    <text x="316" y="340" class="t-m">y se convierte en la nueva referencia.</text>
+  </g>
+
+  <text x="20" y="398" class="t t-b">Qué lleva el técnico según la sospecha</text>
+  <rect x="20" y="412" width="450" height="92" rx="10" class="c-fis"/>
+  <text x="36" y="436" class="t t-s t-b">«Conector o curva»</text>
+  <text x="36" y="458" class="t t-s">medidor PON, microscopio, limpiador,</text>
+  <text x="36" y="478" class="t t-s">latiguillos y conectores de repuesto</text>
+  <rect x="490" y="412" width="450" height="92" rx="10" class="caja"/>
+  <text x="506" y="436" class="t t-s t-b">«ONT dañada»</text>
+  <text x="506" y="458" class="t t-s">una ONT y una fuente nuevas, del modelo homologado;</text>
+  <text x="506" y="478" class="t t-s">a veces basta con que el cliente la cambie en una tienda</text>
+</svg></div><figcaption><b>Una orden que ahorra la mitad de la visita.</b> A la izquierda, una orden pobre: «cliente sin servicio, revisar». A la derecha, la misma orden bien hecha, como una ficha con siete campos: síntoma y desde cuándo, luces, potencia actual y de referencia, estado de las vecinas, pruebas hechas, sospecha y datos prácticos. Debajo de cada campo, qué sistema lo llena solo (la OLT, el ACS, la cuenta) y cuál escribe el agente. Abajo, lo que lleva el técnico según la sospecha: con «conector o curva», el medidor PON, el microscopio y latiguillos de repuesto; con «ONT dañada», una ONT y una fuente nuevas.</figcaption></figure><div class="prose"><p>Con esa ficha, el técnico sale con lo que necesita: si la sospecha es un conector, lleva el medidor PON, el microscopio y latiguillos, como en el capítulo <a href="https://aaramirez.github.io/gpon/11-medir-la-potencia.html" target="_blank" rel="noopener">Medir la potencia</a> del curso GPON; si es la ONT, lleva una de repuesto. Y cuando cierra la orden, su lectura de potencia vuelve a la ficha de la casa y se convierte en la referencia de la próxima llamada.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región medía a sus agentes por la duración de las llamadas. El resultado era previsible: llamadas cortas que terminaban en «le mandamos un técnico». Casi la mitad de las visitas de soporte encontraban la luz en rango y la sesión abierta; el técnico revisaba el Wi-Fi, explicaba dónde poner el equipo y se iba. El operador cambió dos cosas: agregó a la pantalla de atención la potencia, la causa de la última caída y el estado de la sesión, y empezó a medir a los agentes también por las visitas improductivas y las llamadas repetidas. Las llamadas se alargaron un par de minutos y las visitas bajaron mucho. La lección: el costo de una llamada no está en sus minutos, sino en lo que pasa después.</p></div></section>
+<section><h2>El proceso completo de «no tengo Internet»</h2><div class="prose"><p>Este capítulo miró la falla desde la ONT: lo que muestra, lo que se le puede pedir al cliente y cuándo hace falta alguien en la casa. El proceso completo de atención, con el árbol de decisión de todos los sistemas, el orquestador que consulta a la vez la OLT, el BNG y el ACS, y lo que pasa con el caso después de la llamada, está en el capítulo 42 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/42-no-tengo-internet.html" target="_blank" rel="noopener">«No tengo Internet»: el diagnóstico por capas</a>. Cómo se organiza un centro de atención para responder miles de esas llamadas es tema del curso <a href="https://aaramirez.github.io/call-center/temario.html" target="_blank" rel="noopener">Call center</a>.</p></div><div class="ml"><b>En la práctica</b><p>Un guion que funciona cabe en una tarjeta: <b>mirar la falla general, mirar la OLT, mirar la sesión; recién entonces preguntar por las luces, pedir un reinicio bien hecho y una prueba por cable; y solo después hablar del Wi-Fi.</b> El agente que sigue ese orden resuelve por teléfono la mayoría de las llamadas, manda menos técnicos y, cuando los manda, les dice qué buscar.</p></div><div class="prose"><p>Lucía terminó la cola antes del almuerzo. La manzana de Mateo ya estaba en una falla abierta, porque un camión había arrancado la fibra de la calle: lo asoció a la falla y le dio la hora estimada; Pedro tenía la factura vencida y pagó en la app mientras hablaban; a Sofía le explicó que su celular estaba conectado a la banda de 2,4 GHz en el cuarto del fondo y que por cable tenía los 500 Mbps completos; don Raúl encontró la regleta apagada detrás del escritorio; y a Ana, cuya ONT llevaba dos semanas bajando de potencia, le agendó una visita con una orden que decía exactamente qué buscar. Cinco llamadas, una visita.</p><p>La idea con la que cierra este capítulo es la que ordena cualquier llamada de soporte: <b>revisar de la fibra hacia el Wi-Fi, en orden, y no mandar un técnico a lo que se resuelve con una pregunta.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿En qué orden se revisa una falla y por qué?</summary><p>Energía, luz, sesión, red de la casa y Wi-Fi. Porque cada tramo depende del anterior: si falla uno, todos los de después fallan con él, y porque los primeros se responden en segundos desde los sistemas, sin molestar al cliente.</p></details><details><summary>¿Por qué no conviene empezar la llamada pidiendo un reinicio?</summary><p>Porque el reinicio borra pistas (el registro de errores y el estado de la falla) y, si la falla es intermitente, puede quedar bien durante la llamada y volver después. Primero se mira; después, si hace falta, se reinicia.</p></details><details><summary>¿Cuál es la diferencia entre desenchufar la ONT y apretar el botón Reset?</summary><p>Desenchufarla, esperar unos 30 segundos y volver a enchufarla la reinicia conservando su configuración. Apretar el botón Reset varios segundos la devuelve a valores de fábrica: borra el Wi-Fi y, en algunos equipos, la identidad con que se presenta ante la OLT o la clave de su sesión.</p></details><details><summary>Un cliente dice que su plan de 500 Mbps anda lento. La OLT muestra −21 dBm y la sesión está abierta. ¿Qué prueba separa el problema?</summary><p>Una prueba por cable, o mejor una prueba de velocidad desde la propia ONT. Si por cable llega la velocidad del plan, el problema está en el Wi-Fi o en el equipo del cliente.</p></details><details><summary>¿Qué tres sistemas del operador responden las primeras preguntas del guion sin molestar al cliente?</summary><p>El gestor de la OLT (en línea, potencia, causa de la caída), el BNG con su servidor de autenticación (sesión, suspensión) y el ACS (última llamada, Wi-Fi, pruebas a distancia). Y antes que todos, las fallas abiertas del NOC.</p></details><details><summary>¿Qué tiene que llevar una buena orden de visita?</summary><p>El síntoma y desde cuándo, las luces, la potencia actual y la de referencia, el estado de las vecinas, lo que ya se probó, la sospecha y los datos prácticos de acceso.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el <b>FCR</b> (<i>First Contact Resolution</i>, resolución en el primer contacto) y cómo se mide en un centro de atención?<small>Pista: busca «first contact resolution métrica call center».</small></li><li>¿Por qué un cable de red de categoría 5 negocia a 100 Mbps y uno de categoría 5e o 6 a 1 Gbps?<small>Pista: busca «Cat5 vs Cat5e pares 1000BASE-T».</small></li><li>¿Qué es una dirección <code>169.254.x.x</code> y por qué la recibe una computadora que no consiguió dirección del router?<small>Pista: busca «APIPA link-local <a href="https://www.rfc-editor.org/rfc/rfc3927" target="_blank" rel="noopener">RFC 3927</a>».</small></li><li>¿Por qué distintos sitios de prueba de velocidad dan resultados distintos con la misma conexión?<small>Pista: busca «speed test methodology server distance TCP».</small></li><li>¿Cómo funcionan los fraudes de «soporte técnico» por teléfono y qué recomiendan los reguladores para evitarlos?<small>Pista: busca «tech support scam vishing recomendaciones».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/42-no-tengo-internet.html" target="_blank" rel="noopener">«No tengo Internet»: el diagnóstico por capas, capítulo 42 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/gestion-remota-de-equipos/09-diagnosticos-remotos.html" target="_blank" rel="noopener">Diagnósticos remotos: el ACS en la llamada de soporte, en el curso Gestión remota de equipos <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/gpon/13-fallas-de-planta.html" target="_blank" rel="noopener">Fallas de planta: leer el patrón y mandar al técnico correcto, en el curso GPON <small>lectura</small></a><a class="vid" href="https://www.broadband-forum.org/pdfs/tr-143-1-1-0.pdf" target="_blank" rel="noopener">TR-143: pruebas de rendimiento desde el equipo del cliente (Broadband Forum, inglés) <small>norma</small></a><a class="vid" href="https://speed.cloudflare.com/" target="_blank" rel="noopener">Prueba de velocidad de Cloudflare, con latencia y variación <small>herramienta</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const PASOS=[
+    {k:'F',n:'Fallas abiertas en la zona',m:0.5},
+    {k:'O',n:'OLT: estado y potencia',m:0.5},
+    {k:'S',n:'Sesión y cuenta',m:0.5},
+    {k:'L',n:'Pedir las luces',m:2},
+    {k:'R',n:'Reinicio bien hecho',m:5},
+    {k:'C',n:'Prueba por cable',m:6},
+    {k:'W',n:'Wi-Fi desde el ACS',m:1.5}
+  ];
+  const ACC={
+    a1:'Revisar enchufe y fuente por teléfono',
+    a2:'Mandar un técnico de fibra',
+    a3:'Derivar a cobranza o al pago',
+    a4:'Explicar el Wi-Fi y ubicar mejor la ONT',
+    a5:'Asociar a la falla abierta'
+  };
+  const CLI=[
+    {n:'Mateo · manzana 18',d:'No tengo Internet desde la mañana.',ok:'a5',
+     r:{F:'Hay una falla abierta desde las 09:15: corte de fibra de distribución en la manzana 18. La cuadrilla está en camino; hora estimada: 13:00.',
+        O:'ONT fuera de línea desde las 09:15, con LOS y sin último aliento. Sus 15 vecinas de la manzana, también en LOS.',
+        S:'Sin sesión desde las 09:15. La cuenta está al día.',
+        L:'«Hay una luz roja que dice LOS; la de Internet está apagada.»',
+        R:'Después de tres minutos: sigue la luz roja. Cinco minutos perdidos: la fibra no vuelve con un reinicio.',
+        C:'Por cable tampoco navega: la computadora recibe dirección de la ONT, pero no sale a Internet.',
+        W:'El ACS no recibe llamadas de la ONT desde las 09:15.'},
+     exp:'Toda la manzana cayó a la vez con LOS: no es un problema de Mateo sino de la calle, y el NOC ya lo sabe. Lo correcto es asociar la llamada a la falla, darle la hora estimada y colgar. Mirar primero las fallas abiertas lo resolvía en un minuto.'},
+    {n:'Pedro · manzana 3',d:'No tengo Internet.',ok:'a3',
+     r:{F:'No hay fallas abiertas en la zona.',
+        O:'ONT en línea, −21,3 dBm, sin caídas en la semana.',
+        S:'Sin sesión: la cuenta está suspendida por una factura vencida hace 12 días. El BNG la limita al portal de pago.',
+        L:'«Todas verdes, menos la de Internet, que está apagada.»',
+        R:'Después de tres minutos: igual. La sesión sigue limitada al portal de pago.',
+        C:'Por cable, el navegador abre la página de pago del operador.',
+        W:'Wi-Fi normal: cuatro equipos conectados con buena señal.'},
+     exp:'La luz está perfecta y la ONT también: lo que falta es la sesión, y la cuenta dice por qué. Se deriva al pago (puede pagar en la app durante la llamada) y el servicio vuelve solo, sin tocar la ONT.'},
+    {n:'Sofía · manzana 11',d:'El Internet anda pésimo.',ok:'a4',
+     r:{F:'No hay fallas abiertas en la zona.',
+        O:'ONT en línea, −21,8 dBm, sin caídas en la semana.',
+        S:'Sesión abierta desde hace 9 días, plan de 500 Mbps.',
+        L:'«Todas verdes.»',
+        R:'Después de tres minutos: igual de lento en el cuarto del fondo.',
+        C:'Por cable, en la sala, la prueba da 478 Mbps.',
+        W:'Su celular está en la banda de 2,4 GHz con señal débil (−78 dBm), a tres paredes de la ONT. Una prueba desde la ONT da 490 Mbps.'},
+     exp:'El servicio llega entero a la ONT (lo dicen la prueba por cable y la de la ONT): lo que se pierde, se pierde en el aire de la casa. Se resuelve explicando dónde ubicar la ONT, pasando el celular a 5 GHz o, si el operador lo ofrece, con un punto de acceso más (capítulo 8).'},
+    {n:'Don Raúl · manzana 9',d:'El módem está muerto.',ok:'a1',
+     r:{F:'No hay fallas abiertas en la zona.',
+        O:'ONT fuera de línea desde las 06:10, con último aliento. Sus vecinas están en línea.',
+        S:'Sin sesión desde las 06:10. La cuenta está al día.',
+        L:'«No hay ninguna luz prendida.»',
+        R:'No se puede reiniciar: no enciende.',
+        C:'No hay nada que probar: la ONT está apagada.',
+        W:'El ACS no recibe llamadas desde las 06:10.'},
+     exp:'Último aliento en una sola casa y ninguna luz: es energía. Al revisar, don Raúl encuentra la regleta apagada detrás del escritorio. Si con otro enchufe siguiera apagada, se le cambia la fuente, no la fibra.'},
+    {n:'Ana · manzana 22',d:'Se me corta en las tardes.',ok:'a2',
+     r:{F:'No hay fallas abiertas en la zona.',
+        O:'ONT en línea, −26,4 dBm. Al instalar medía −21,1 y baja unos 0,2 dB por día. Nueve caídas con LOS esta semana, todas por la tarde. Sus vecinas de la media manzana están en −21.',
+        S:'Sesión abierta, pero con nueve reconexiones esta semana.',
+        L:'«Ahora están todas verdes.»',
+        R:'Vuelve igual que antes: un reinicio no cambia la luz que llega.',
+        C:'Ahora, por cable, 490 Mbps. A esta hora la luz todavía alcanza.',
+        W:'Wi-Fi normal.'},
+     exp:'La potencia se degrada, solo en su casa, y las caídas son de luz. Es un conector que se ensucia o una curva que empeora con el calor: necesita un técnico con medidor y microscopio, y una orden que diga exactamente eso. Reiniciar o probar el Wi-Fi solo alarga la llamada.'}
+  ];
+  let i=0; const est=CLI.map(()=>({usados:[],min:1,acc:null}));
+  function pintar(){
+    const c=CLI[i],e=est[i];
+    $('#o11a-cli').textContent='Cliente '+(i+1)+' de 5 · '+c.n;
+    $('#o11a-dice').textContent=c.d;
+    $('#o11a-min').textContent=e.min.toLocaleString('es')+' min';
+    $('#o11a-pasos').innerHTML=PASOS.map(p=>'<button type="button" data-k="'+p.k+'"'+(e.usados.includes(p.k)||e.acc?' disabled':'')+'>'+p.n+' (+'+p.m.toLocaleString('es')+')</button>').join('');
+    $('#o11a-acc').innerHTML=Object.keys(ACC).map(k=>'<button type="button" data-a="'+k+'" aria-pressed="'+(e.acc===k)+'"'+(e.acc?' disabled':'')+'>'+ACC[k]+'</button>').join('');
+    $('#o11a-log').innerHTML=e.usados.map(k=>{const p=PASOS.find(x=>x.k===k);return '<li><span>+'+p.m.toLocaleString('es')+' min</span><b>'+p.n+':</b> '+c.r[k]+'</li>';}).join('');
+    if(!e.acc)$('#o11a-out').innerHTML='Empieza por donde quieras. Pista: lo que se ve en los sistemas cuesta menos de un minuto.';
+    $('#o11a-sig').textContent=i<4?'Siguiente cliente':'Volver a empezar';
+    tabla();
+  }
+  function tabla(){
+    const hechos=est.map((e,k)=>({e,k})).filter(x=>x.e.acc);
+    if(!hechos.length){$('#o11a-res').innerHTML='';return;}
+    let h='<tr><th>Cliente</th><th>Decisión</th><th>Resultado</th><th style="text-align:right">Minutos</th></tr>';
+    let sv=0,vis=0,imp=0,tot=0;
+    hechos.forEach(({e,k})=>{
+      const ok=e.acc===CLI[k].ok, visita=e.acc==='a2';
+      if(visita){vis++; if(!ok)imp++;}
+      if(ok&&!visita)sv++;
+      tot+=e.min;
+      h+='<tr><td>'+CLI[k].n.split(' · ')[0]+'</td><td>'+ACC[e.acc]+'</td><td class="'+(ok?'o11a-ok':'o11a-mal')+'">'+(ok?'bien':(visita?'visita inútil':'sin resolver'))+'</td><td class="n">'+e.min.toLocaleString('es')+'</td></tr>';
+    });
+    h+='<tr><td colspan="4"><b>'+sv+'</b> resueltas sin visita · <b>'+vis+'</b> visitas ('+imp+' inútiles) · <b>'+tot.toLocaleString('es')+'</b> minutos en total, '+(tot/hechos.length).toLocaleString('es',{maximumFractionDigits:1})+' por llamada</td></tr>';
+    $('#o11a-res').innerHTML=h;
+  }
+  $('#o11a-pasos').addEventListener('click',ev=>{
+    const b=ev.target.closest('button[data-k]'); if(!b)return;
+    const e=est[i],p=PASOS.find(x=>x.k===b.dataset.k);
+    e.usados.push(p.k); e.min+=p.m; pintar();
+  });
+  $('#o11a-acc').addEventListener('click',ev=>{
+    const b=ev.target.closest('button[data-a]'); if(!b)return;
+    const e=est[i],c=CLI[i]; e.acc=b.dataset.a; pintar();
+    const ok=e.acc===c.ok;
+    let extra='';
+    if(e.usados.length===0)extra=' Decidiste sin mirar nada: esta vez '+(ok?'acertaste, pero fue suerte.':'no alcanzó.');
+    else if(e.usados.includes('R')&&c.ok!=='a3'&&c.ok!=='a4')extra=' El reinicio no aportaba nada aquí: cinco minutos que el cliente ya había gastado antes de llamar.';
+    $('#o11a-out').innerHTML='<span class="'+(ok?'ok':'warn')+'">'+(ok?'Bien resuelto: ':'No era eso. Lo correcto: ')+ACC[c.ok]+'.</span><span>'+c.exp+extra+'</span><span>Duración de la llamada: '+e.min.toLocaleString('es')+' minutos (incluye un minuto de saludo).</span>';
+  });
+  $('#o11a-sig').addEventListener('click',()=>{
+    if(i<4)i++; else {i=0; est.forEach(e=>{e.usados=[];e.min=1;e.acc=null;});}
+    pintar();
+  });
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const OP={'':'— elige —',rei:'Pedir un reinicio bien hecho',tel:'Resolver por teléfono',tec:'Mandar un técnico',cob:'Derivar a cobranza',fal:'Asociar a la falla abierta'};
+  const L=(p,los,net)=>({p,los,net});
+  const C=[
+    {t:'1 · «No navega desde el mantenimiento de anoche»',l:L('v','',''),d:'OLT: en línea, −21,5 dBm. BNG: no tiene sesión de esta ONT. Cuenta al día.',ok:'rei',x:'La parte óptica está perfecta y no hay sesión: la ONT quedó colgada después del mantenimiento del BNG. Un reinicio bien hecho la obliga a pedir la sesión de nuevo.'},
+    {t:'2 · «Luz roja, sin nada»',l:L('','r',''),d:'OLT: LOS desde las 08:05, sin último aliento. Las vecinas de la caja, en línea. El cliente revisó el latiguillo: se ve bien.',ok:'tec',x:'Luz que no llega, solo en esta casa, con el latiguillo visible en orden: el daño está en la acometida, la roseta o la caja. Ningún reinicio trae la luz.'},
+    {t:'3 · «El módem está apagado»',l:L('','',''),d:'OLT: caída a las 06:10 con último aliento. Ninguna luz encendida.',ok:'tel',x:'Último aliento y ninguna luz: es energía. Enchufe, regleta y fuente, por teléfono. Si la fuente está quemada, se cambia la fuente, sin técnico de fibra.'},
+    {t:'4 · «Me abre una página rara»',l:L('v','','v'),d:'OLT: en línea, −22,0 dBm. BNG: sesión limitada al portal de pago; factura vencida.',ok:'cob',x:'Todo funciona; la sesión está limitada por la deuda. Se deriva al pago y el servicio vuelve solo.'},
+    {t:'5 · «No tengo Internet» (a las 15:20)',l:L('','r',''),d:'OLT: LOS desde las 15:02 en 41 ONT del mismo puerto. El NOC abrió una falla a las 15:06.',ok:'fal',x:'Muchas casas del mismo puerto a la vez: es la troncal o el armario, y el NOC ya lo sabe. Se asocia la llamada y se informa la hora estimada.'},
+    {t:'6 · «Se corta en las tardes»',l:L('v','','v'),d:'OLT: en línea, −25,9 dBm (−21,0 al instalar), bajando. Siete caídas con LOS esta semana.',ok:'tec',x:'Potencia que se degrada solo en esta casa y caídas de luz: conector o curva. Técnico con medidor PON y microscopio, antes de que la ONT salga de la ventana.'},
+    {t:'7 · «En el cuarto no anda»',l:L('v','','v'),d:'OLT: en línea, −21,2 dBm. Sesión abierta. Prueba desde la ONT: 488 Mbps. El celular del cuarto está en 2,4 GHz con señal débil.',ok:'tel',x:'El plan llega entero a la ONT; lo que se pierde, se pierde en el aire de la casa. Se explica la ubicación y la banda, o se ofrece un punto de acceso.'},
+    {t:'8 · «Cambié el equipo en la tienda y no anda»',l:L('p','',''),d:'OLT: llega luz (−21,7 dBm) pero la ONT no está autorizada: el número de serie nuevo no coincide con el registrado.',ok:'tel',x:'Llega luz y la ONT intenta activarse: el problema es de autorización (capítulo 5). Se actualiza el número de serie en el sistema y la ONT entra sola, sin visita.'}
+  ];
+  const sel=C.map(()=> '');
+  let mostrar=false;
+  function costo(a,V,A,R){return a==='tec'?V:(a==='fal'?A*0.5:A);}
+  function pintar(){
+    const V=+$('#o11b-v').value,A=+$('#o11b-a').value,R=+$('#o11b-r').value;
+    $('#o11b-vv').textContent=V;$('#o11b-av').textContent=A;$('#o11b-rv').textContent=R;
+    let tot=0,opt=0,n=0,vis=0,inut=0,bien=0;
+    C.forEach((c,k)=>{
+      const a=sel[k]; opt+=costo(c.ok,V,A,R);
+      const card=document.getElementById('o11b-c'+k);
+      card.classList.remove('bien','mal');
+      const fb=card.querySelector('.o11b-fb');
+      if(a){
+        n++; const ok=a===c.ok; let cst=costo(a,V,A,R);
+        if(!ok)cst+=R+costo(c.ok,V,A,R);
+        tot+=cst; if(a==='tec'){vis++; if(!ok)inut++;} if(ok)bien++;
+        card.classList.add(ok?'bien':'mal');
+        fb.innerHTML=(ok?'<b>Bien.</b> ':'<b>Mejor: '+OP[c.ok].toLowerCase()+'.</b> ')+c.x+' <b>Costo: '+cst.toLocaleString('es')+'</b>';
+      } else if(mostrar){
+        fb.innerHTML='<b>Mejor: '+OP[c.ok].toLowerCase()+'.</b> '+c.x;
+      } else fb.innerHTML='';
+    });
+    const optSel=C.reduce((s,c,k)=>s+(sel[k]?costo(c.ok,V,A,R):0),0);
+    $('#o11b-out').innerHTML= n===0 ? '<span>Elige una decisión en cada caso. El total se calcula a medida que eliges.</span><span>Costo mínimo posible de los ocho casos con estos valores: '+opt.toLocaleString('es')+'.</span>'
+      : '<span class="'+(tot<=optSel?'ok':'warn')+'">Tus '+n+' decisiones cuestan '+tot.toLocaleString('es')+'; las mejores para esos casos, '+optSel.toLocaleString('es')+'.</span>'+
+        '<span>Aciertos: '+bien+' de '+n+'. Visitas: '+vis+(inut?' ('+inut+' inútiles: cada una cuesta la visita, una llamada repetida y la solución que faltaba)':'')+'.</span>'+
+        '<span>De los ocho casos, solo dos necesitan un técnico. Con una visita a '+V+' y una llamada a '+A+', mandar técnico «por las dudas» a los ocho costaría '+(8*V)+' frente a '+opt.toLocaleString('es')+'.</span>';
+  }
+  $('#o11b-lista').innerHTML=C.map((c,k)=>{
+    const li=(cl,n)=>'<span><i class="'+cl+'"></i>'+n+'</span>';
+    return '<div class="o11b-caso" id="o11b-c'+k+'"><h4>'+c.t+'</h4>'+
+      '<div class="o11b-luces" aria-label="Luces">'+li(c.l.p===''&&c.l.los===''&&c.l.net===''&&k===2?'':'v','Encendido')+li(c.l.p,'PON'+(c.l.p==='p'?' (parpadea)':''))+li(c.l.los,'LOS')+li(c.l.net,'Internet')+'</div>'+
+      '<div class="o11b-dato">'+c.d+'</div>'+
+      '<select data-k="'+k+'" aria-label="Decisión del caso '+(k+1)+'">'+Object.keys(OP).map(o=>'<option value="'+o+'">'+OP[o]+'</option>').join('')+'</select>'+
+      '<div class="o11b-fb" aria-live="polite"></div></div>';
+  }).join('');
+  $('#o11b-lista').addEventListener('change',ev=>{const s=ev.target.closest('select');if(!s)return;sel[+s.dataset.k]=s.value;pintar();});
+  ['#o11b-v','#o11b-a','#o11b-r'].forEach(s=>$(s).addEventListener('input',pintar));
+  $('#o11b-mejor').addEventListener('click',()=>{mostrar=!mostrar;$('#o11b-mejor').textContent=mostrar?'Ocultar la mejor decisión':'Mostrar la mejor decisión';pintar();});
+  $('#o11b-borrar').addEventListener('click',()=>{sel.fill('');document.querySelectorAll('#o11b-lista select').forEach(s=>s.value='');pintar();});
+  pintar();
+})();
+</script>
+</body>
+</html>

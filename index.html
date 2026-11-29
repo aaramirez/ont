@@ -38,7 +38,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section>
   <h2>Cómo usar este curso</h2>
   <div class="prose">
-    <p><b>Estado.</b> El curso está en preparación. La <a href="temario.html">tabla de contenido</a> ya tiene los 12 capítulos con sus secciones y sus laboratorios, y está en revisión.</p>
+    <p><b>Estado.</b> Curso completo: los 12 capítulos tienen sus laboratorios, diagramas y prácticas. Empieza por la <a href="temario.html">tabla de contenido</a> o por el primer capítulo.</p>
     <p><b>Para quién es.</b> Cualquier persona de un operador de telecomunicaciones, en especial atención al cliente, ventas, instalación y soporte, aunque no tenga formación técnica: cada idea entra por una analogía y la sigla llega después. Conviene haber leído «De la casa al core» de «Cómo funciona un telco». La fibra está en «GPON: la red óptica pasiva», la central en «OLT: la cabecera de la red de fibra» y la gestión remota del equipo por TR-069 en «Gestión remota de equipos».</p>
     <p><b>Cómo está hecho.</b> El mismo operador FTTH ficticio de la región de los cursos de GPON y OLT instala la ONT en casa de una clienta del barrio nuevo: elige el modelo, la activa, le carga Internet, voz y TV, ubica el Wi-Fi y, meses después, atiende su llamada porque «se prendió una luz roja». Los laboratorios corren en la página: activas una ONT paso a paso, eliges cómo se autentica, recorres sus entidades OMCI, mueves el equipo por la casa o lees sus luces y potencias para decidir qué falla. Los fabricantes del mercado aparecen solo como ejemplos públicos.</p>
   </div>
@@ -52,33 +52,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <details class="stage" id="parte-1" open><summary><h2><span class="pn">Parte 1</span> El equipo</h2><span class="cuenta" data-etapa-cuenta="1"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="que-es-una-ont"><span class="n">01</span><b>Qué es una ONT: donde termina la fibra</b><p>El equipo que convierte la luz en Internet, voz y TV, por qué a veces se llama ONU y en qué se diferencia del router.</p></div>
-    <div class="mod soon" data-id="por-dentro"><span class="n">02</span><b>La ONT por dentro: puertos, luces y piezas</b><p>El puerto de fibra, los puertos de red y de teléfono, la fuente y las luces que cuentan qué está pasando.</p></div>
-    <div class="mod soon" data-id="una-ont-para-cada-red"><span class="n">03</span><b>Una ONT para cada red: variantes, marcas e interoperabilidad</b><p>Por qué una ONT GPON no sirve en un puerto XGS-PON, y por qué dos equipos del mismo estándar y distinta marca no siempre se entienden.</p></div>
+    <a class="mod" data-id="que-es-una-ont" href="01-que-es-una-ont.html"><span class="n">01</span><b>Qué es una ONT: donde termina la fibra</b><p>El equipo que convierte la luz en Internet, voz y TV, por qué a veces se llama ONU y en qué se diferencia del router.</p></a>
+    <a class="mod" data-id="por-dentro" href="02-por-dentro.html"><span class="n">02</span><b>La ONT por dentro: puertos, luces y piezas</b><p>El puerto de fibra, los puertos de red y de teléfono, la fuente y las luces que cuentan qué está pasando.</p></a>
+    <a class="mod" data-id="una-ont-para-cada-red" href="03-una-ont-para-cada-red.html"><span class="n">03</span><b>Una ONT para cada red: variantes, marcas e interoperabilidad</b><p>Por qué una ONT GPON no sirve en un puerto XGS-PON, y por qué dos equipos del mismo estándar y distinta marca no siempre se entienden.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-2" open><summary><h2><span class="pn">Parte 2</span> Activación y autenticación</h2><span class="cuenta" data-etapa-cuenta="2"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="activacion"><span class="n">04</span><b>La activación: de la caja cerrada al equipo en línea</b><p>Los estados por los que pasa una ONT desde que se enciende hasta que queda lista, y en cuál se queda cuando algo falla.</p></div>
-    <div class="mod soon" data-id="autenticacion"><span class="n">05</span><b>La autenticación: número de serie, contraseña y LOID</b><p>Cómo demuestra la ONT que es la que se vendió para esa casa, y qué método conviene según cómo trabaja el operador.</p></div>
-    <div class="mod soon" data-id="omci"><span class="n">06</span><b>OMCI: cómo la OLT configura la ONT por dentro de la fibra</b><p>El canal de gestión que viaja por la misma fibra, sin IP, y el catálogo de piezas con el que la OLT arma los servicios dentro de la ONT.</p></div>
+    <a class="mod" data-id="activacion" href="04-activacion.html"><span class="n">04</span><b>La activación: de la caja cerrada al equipo en línea</b><p>Los estados por los que pasa una ONT desde que se enciende hasta que queda lista, y en cuál se queda cuando algo falla.</p></a>
+    <a class="mod" data-id="autenticacion" href="05-autenticacion.html"><span class="n">05</span><b>La autenticación: número de serie, contraseña y LOID</b><p>Cómo demuestra la ONT que es la que se vendió para esa casa, y qué método conviene según cómo trabaja el operador.</p></a>
+    <a class="mod" data-id="omci" href="06-omci.html"><span class="n">06</span><b>OMCI: cómo la OLT configura la ONT por dentro de la fibra</b><p>El canal de gestión que viaja por la misma fibra, sin IP, y el catálogo de piezas con el que la OLT arma los servicios dentro de la ONT.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-3" open><summary><h2><span class="pn">Parte 3</span> Los servicios en la casa</h2><span class="cuenta" data-etapa-cuenta="3"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="servicios-de-la-ont"><span class="n">07</span><b>Internet, voz y TV: los servicios que entrega la ONT</b><p>Cómo la ONT separa en canales cada servicio y qué conexión abre para cada uno.</p></div>
-    <div class="mod soon" data-id="wifi"><span class="n">08</span><b>El Wi-Fi de la ONT: bandas, canales y por qué no llegan los megas</b><p>La radio de la ONT, lo que limita su velocidad real y cómo ubicarla y configurarla para que el plan se note.</p></div>
-    <div class="mod soon" data-id="la-red-de-la-casa"><span class="n">09</span><b>La red de la casa: direcciones, NAT, puertos e IPv6</b><p>Lo que la ONT hace como router: reparte direcciones, traduce hacia afuera y decide qué puede entrar desde Internet.</p></div>
+    <a class="mod" data-id="servicios-de-la-ont" href="07-servicios-de-la-ont.html"><span class="n">07</span><b>Internet, voz y TV: los servicios que entrega la ONT</b><p>Cómo la ONT separa en canales cada servicio y qué conexión abre para cada uno.</p></a>
+    <a class="mod" data-id="wifi" href="08-wifi.html"><span class="n">08</span><b>El Wi-Fi de la ONT: bandas, canales y por qué no llegan los megas</b><p>La radio de la ONT, lo que limita su velocidad real y cómo ubicarla y configurarla para que el plan se note.</p></a>
+    <a class="mod" data-id="la-red-de-la-casa" href="09-la-red-de-la-casa.html"><span class="n">09</span><b>La red de la casa: direcciones, NAT, puertos e IPv6</b><p>Lo que la ONT hace como router: reparte direcciones, traduce hacia afuera y decide qué puede entrar desde Internet.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-4" open><summary><h2><span class="pn">Parte 4</span> Diagnóstico desde la casa</h2><span class="cuenta" data-etapa-cuenta="4"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="diagnostico-optico"><span class="n">10</span><b>La luz que llega: potencia óptica y alarmas de la ONT</b><p>Leer la potencia que recibe la ONT, saber si está en rango y entender las alarmas que manda cuando se queda sin luz o sin energía.</p></div>
-    <div class="mod soon" data-id="diagnostico-desde-la-casa"><span class="n">11</span><b>Diagnosticar desde la casa: el guion de la llamada</b><p>El orden en que se revisa una falla con el cliente al teléfono, de la fibra al Wi-Fi, y qué se resuelve sin visita.</p></div>
-    <div class="mod soon" data-id="ciclo-de-vida-de-la-ont"><span class="n">12</span><b>La vida de una ONT: instalación, reemplazo, recuperación y reúso</b><p>Qué pasa con el equipo desde que sale del almacén hasta que vuelve: instalación, cambios, robos, bajas y reacondicionamiento.</p></div>
+    <a class="mod" data-id="diagnostico-optico" href="10-diagnostico-optico.html"><span class="n">10</span><b>La luz que llega: potencia óptica y alarmas de la ONT</b><p>Leer la potencia que recibe la ONT, saber si está en rango y entender las alarmas que manda cuando se queda sin luz o sin energía.</p></a>
+    <a class="mod" data-id="diagnostico-desde-la-casa" href="11-diagnostico-desde-la-casa.html"><span class="n">11</span><b>Diagnosticar desde la casa: el guion de la llamada</b><p>El orden en que se revisa una falla con el cliente al teléfono, de la fibra al Wi-Fi, y qué se resuelve sin visita.</p></a>
+    <a class="mod" data-id="ciclo-de-vida-de-la-ont" href="12-ciclo-de-vida-de-la-ont.html"><span class="n">12</span><b>La vida de una ONT: instalación, reemplazo, recuperación y reúso</b><p>Qué pasa con el equipo desde que sale del almacén hasta que vuelve: instalación, cambios, robos, bajas y reacondicionamiento.</p></a>
   </div>
 </details>
 

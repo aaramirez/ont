@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La luz en la ONT · ONT: el equipo en casa del cliente · ONT: el equipo en casa del cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La cajita de la casa donde termina la fibra: tipos de ONT, cómo se activa y se autentica (número de serie y LOID), cómo la configura la OLT por OMCI, los servicios que entrega, el Wi-Fi y la red de la casa, y cómo se diagnostica una falla desde la casa del cliente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="diagnostico-optico">
+<header class="topbar"><a class="brand" href="index.html"><b>ONT</b>: el equipo en casa del cliente</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 12</span><h1>La luz que llega: potencia óptica y alarmas de la ONT</h1><p class="lede">Antes de preguntar por el Wi-Fi o por la factura, hay una pregunta que lo decide todo: ¿cuánta luz le llega a la ONT? Este capítulo enseña a leer las dos potencias del equipo, a saber cuándo están en rango, a reconocer la luz LOS roja y a entender el último aviso que manda la ONT cuando se queda sin energía.</p></header>
+<section><div class="prose"><p>En el capítulo 2, Carmen llamó a Fibra Ejemplo porque se le había prendido una luz roja, y Lucía, la agente de atención, resolvió la llamada preguntando por las luces. Pero Lucía tenía algo más que la voz de Carmen: en su pantalla, la ficha de la casa 214 mostraba tres datos de la ONT. Hasta la noche anterior recibía la luz a −21,4 dBm, como siempre; desde las 7:42 no recibía nada, y la última alarma decía «LOS», sin ningún aviso de corte de energía. Las demás casas de su caja seguían en línea.</p><p>Con esos tres datos Lucía ya sabía lo más importante antes de escuchar la descripción de las luces: <b>el problema era de luz, no de energía; era de esa casa sola, no del barrio; y ningún reinicio lo iba a arreglar.</b> Las luces lo confirmaron, y la pregunta por el cable encontró el latiguillo aplastado bajo la pata de un sillón.</p><p>Este capítulo enseña a leer esos datos: qué potencias mide la ONT, qué rango se considera sano, qué significa cuando la luz es poca, demasiada o inestable, y qué alarmas manda la ONT cuando se queda sin luz o sin energía. Es la base de todo el diagnóstico de la parte 4.</p></div><figure class="fig fig-esquema" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:720px" role="img" aria-label="Las dos potencias de la ONT. A la izquierda la OLT en la central, a la derecha la ONT de la casa 214, unidas por la fibra. La luz de bajada de 1490 nanómetros va de la OLT a la ONT y llega con −21,4 dBm: es la potencia recibida que mide la ONT. Las ráfagas de subida de 1310 nanómetros salen de la ONT con unos +2 dBm, la potencia enviada que también mide la ONT, y llegan a la OLT con unos −23 dBm, que mide el módulo del puerto de la OLT. Debajo de la ONT, los otros datos del diagnóstico digital del módulo: temperatura, tensión y corriente del láser. A la derecha, los tres caminos por los que viajan esos datos: la página de la ONT, OMCI hacia la OLT y TR-069 hacia el ACS.">
+  <defs>
+    <marker id="o101-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker>
+    <marker id="o101-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+    <marker id="o101-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+  </defs>
+  
+  <rect x="10" y="20" width="250" height="400" rx="12" class="d-oper" style="stroke-width:0"/>
+  <text x="24" y="42" class="t t-s t-b">RED DEL OPERADOR · CENTRAL NORTE</text>
+  <rect x="270" y="20" width="680" height="400" rx="12" class="d-casa" style="stroke-width:0"/>
+  <text x="284" y="42" class="t t-s t-b">CASA 214 · LAS ACACIAS</text>
+
+  
+  <rect x="40" y="110" width="180" height="110" rx="10" class="caja"/>
+  <text x="130" y="138" text-anchor="middle" class="t t-b">OLT</text>
+  <text x="130" y="158" text-anchor="middle" class="t t-s t-m">puerto 0/5/3 · clase C+</text>
+  <text x="130" y="186" text-anchor="middle" class="t t-s">emite +3 dBm</text>
+  <rect x="58" y="196" width="144" height="40" rx="8" class="c-fis"/>
+  <text x="130" y="213" text-anchor="middle" class="t t-s t-b">mide lo que llega:</text>
+  <text x="130" y="229" text-anchor="middle" class="t t-s t-b">≈ −23 dBm</text>
+
+  
+  <rect x="470" y="96" width="210" height="150" rx="12" class="c-fis"/>
+  <text x="575" y="122" text-anchor="middle" class="t t-b">ONT · módulo óptico</text>
+  <rect x="486" y="134" width="178" height="46" rx="8" class="caja"/>
+  <text x="575" y="153" text-anchor="middle" class="t t-s t-b">Rx (recibida, 1490 nm)</text>
+  <text x="575" y="171" text-anchor="middle" class="t t-b t-mono">−21,4 dBm</text>
+  <rect x="486" y="188" width="178" height="46" rx="8" class="caja"/>
+  <text x="575" y="207" text-anchor="middle" class="t t-s t-b">Tx (enviada, 1310 nm)</text>
+  <text x="575" y="225" text-anchor="middle" class="t t-b t-mono">+2,0 dBm</text>
+
+  
+  <line x1="220" y1="150" x2="470" y2="150" class="ln s-fis" style="stroke-width:3" marker-end="url(#o101-fis)"/>
+  <text x="300" y="140" class="t t-s k-fis t-b">bajada 1490 nm, continua</text>
+  <text x="300" y="170" class="t t-s t-m">pierde ≈ 24,4 dB en el camino</text>
+  <line x1="470" y1="212" x2="222" y2="212" class="ln s-fis ln-d" style="stroke-width:3" marker-end="url(#o101-fis)"/>
+  <text x="300" y="232" class="t t-s k-fis t-b">subida 1310 nm, en ráfagas</text>
+  <text x="300" y="250" class="t t-s t-m">pierde ≈ 25,0 dB</text>
+
+  
+  <rect x="440" y="280" width="270" height="120" rx="10" class="caja"/>
+  <text x="456" y="302" class="t t-s t-b">Diagnóstico digital (DDM) del módulo</text>
+  <text x="456" y="326" class="t t-s">temperatura</text><text x="694" y="326" text-anchor="end" class="t t-s t-mono">48 °C</text>
+  <text x="456" y="348" class="t t-s">tensión de alimentación</text><text x="694" y="348" text-anchor="end" class="t t-s t-mono">3,30 V</text>
+  <text x="456" y="370" class="t t-s">corriente del láser</text><text x="694" y="370" text-anchor="end" class="t t-s t-mono">12 mA</text>
+  <text x="456" y="392" class="t t-s t-m">valores de ejemplo</text>
+  <line x1="575" y1="246" x2="575" y2="278" class="ln"/>
+
+  
+  <text x="760" y="76" class="t t-s t-b">Por dónde viajan los datos</text>
+  <rect x="750" y="90" width="186" height="58" rx="8" class="d-casa"/>
+  <text x="762" y="112" class="t t-s t-b">Página de la ONT</text>
+  <text x="762" y="130" class="t t-s">en la red de la casa</text>
+  <rect x="750" y="160" width="186" height="58" rx="8" class="c-enl"/>
+  <text x="762" y="182" class="t t-s t-b">OMCI → OLT</text>
+  <text x="762" y="200" class="t t-s">entidad ANI-G (G.988)</text>
+  <rect x="750" y="230" width="186" height="58" rx="8" class="c-apl"/>
+  <text x="762" y="252" class="t t-s t-b">TR-069 → ACS</text>
+  <text x="762" y="270" class="t t-s">pantalla de atención</text>
+  <line x1="680" y1="130" x2="748" y2="119" class="ln" marker-end="url(#o101-apl)" style="stroke:var(--d-casa)"/>
+  <line x1="680" y1="175" x2="748" y2="189" class="ln s-enl" marker-end="url(#o101-enl)"/>
+  <line x1="680" y1="225" x2="748" y2="259" class="ln s-apl" marker-end="url(#o101-apl)"/>
+  <text x="62" y="300" class="t t-s t-m">La ONT mide las dos potencias</text>
+  <text x="62" y="318" class="t t-s t-m">de su lado; la OLT, la que le llega</text>
+  <text x="62" y="336" class="t t-s t-m">de cada ONT, ráfaga por ráfaga.</text>
+</svg></div><figcaption><b>Las dos potencias de la ONT.</b> En el centro, la ONT de la casa 214 con su módulo óptico. Por la fibra llegan, de izquierda a derecha, la luz de bajada de 1490 nm que manda la OLT (naranja), y salen, de derecha a izquierda, las ráfagas de subida de 1310 nm de la propia ONT. Tres medidores marcan quién mide qué: la ONT mide la luz que recibe (<b>Rx</b>, −21,4 dBm en la casa de Carmen) y la que emite su láser (<b>Tx</b>, unos +2 dBm); la OLT mide la luz que le llega de cada ONT, ráfaga por ráfaga (unos −23 dBm). Debajo, los datos que acompañan a las potencias en el módulo: temperatura, tensión y corriente del láser. A la derecha, por dónde viaja cada dato: la página de la ONT, OMCI hacia la OLT y TR-069 hacia el ACS.</figcaption></figure></section>
+<section><h2>Potencia recibida y potencia enviada: los dos números que importan</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en dos personas que hablan a gritos de un lado al otro de un valle. Cada una sabe dos cosas: qué tan fuerte grita ella y qué tan fuerte le llega la voz de la otra. Si la voz que llega es un susurro, puede ser que el otro grite poco o que el viento se la lleve en el camino. Para saber cuál de las dos cosas pasa, hay que comparar lo que sale de una boca con lo que llega al otro oído.</p></div><div class="prose"><p>La ONT mide la luz en su <b>módulo óptico</b> (<i>optical module</i>), la pieza que tiene el láser que emite y el <b>fotodetector</b> (<i>photodetector</i>), el sensor que convierte la luz en corriente eléctrica. Igual que los módulos enchufables de los equipos de red, ese módulo tiene <b>diagnóstico digital</b> (<i>Digital Diagnostic Monitoring</i>, DDM, monitoreo de diagnóstico digital): cada pocos segundos lee sus propios sensores y deja los valores disponibles para quien los pida. Son cinco números, y dos de ellos son los que importan para el diagnóstico.</p><p><b>La potencia recibida</b> (<i>received optical power</i>, Rx), la luz de bajada de 1490 nm que manda la OLT, después de recorrer la fibra y pasar por los splitters. Es el número que dice si la fibra está bien. En la casa más lejana de Las Acacias, la del fondo de la manzana 32, a 4,6 km de fibra, el diseño dice que llegan <b>−21,6 dBm</b>.</p><p><b>La potencia enviada</b> (<i>transmitted optical power</i>, Tx), la luz de subida de 1310 nm que emite el láser de la ONT. No depende de la fibra sino del propio equipo: es lo que el láser «grita». En una ONT sana ronda unos +2 dBm.</p><p>La unidad es el <b>dBm</b> (decibeles referidos a un milivatio): 0 dBm es un milivatio, los números negativos son luz más débil y <b>cada 3 dB menos es la mitad de la luz</b>. Por eso −24 dBm no es «un poco menos» que −21: es la mitad de luz. El curso <a href="https://aaramirez.github.io/gpon/temario.html" target="_blank" rel="noopener">GPON: la red óptica pasiva</a> explica la escala y las cuentas; aquí basta con leerla.</p><p>Los otros tres números del módulo sirven para interpretar los dos primeros:</p><ul><li><b>La temperatura</b> del módulo. Una ONT encerrada en un mueble sin ventilación, o al sol en una ventana, trabaja caliente, y el láser rinde menos con calor.</li><li><b>La tensión</b> (<i>supply voltage</i>) con que se alimenta el módulo. Si baja, la fuente de energía está fallando.</li><li><b>La corriente de polarización del láser</b> (<i>laser bias current</i>), cuánta corriente necesita el láser para emitir su luz. Con los años el láser se gasta y pide más corriente para dar la misma potencia: una corriente que sube mes a mes es un láser que se acerca al final de su vida.</li></ul><h3>Quién ve cada número</h3><p>La ONT mide su Rx y su Tx, pero esos números no se quedan en la casa. Viajan por tres caminos:</p><ul><li><b>A la OLT, por OMCI.</b> La <b>OMCI</b> (<i>ONU Management and Control Interface</i>, interfaz de gestión y control de la ONU) es el canal de gestión que viaja dentro de la misma fibra, y que el capítulo 6 recorre. En su catálogo de entidades, la norma UIT-T G.988 define una para la interfaz óptica de la ONT, el <b>ANI-G</b> (<i>Access Network Interface</i>, interfaz de la red de acceso), con atributos para la potencia recibida, la potencia emitida y los umbrales de alarma. Cuando el gestor de la OLT muestra «Rx de la ONT: −21,6 dBm», es ese dato el que leyó.</li><li><b>Al ACS, por TR-069.</b> El modelo de datos del equipo, que es tema del curso <a href="https://aaramirez.github.io/gestion-remota-de-equipos/temario.html" target="_blank" rel="noopener">Gestión remota de equipos</a>, también tiene un objeto para la interfaz óptica, y muchos operadores lo leen desde ahí para mostrarlo en la pantalla de atención.</li><li><b>A la página de la ONT.</b> Casi todas las ONT tienen una página de estado, en la dirección de la puerta de enlace de la casa, con una sección de información óptica o «PON». El capítulo 11 la usa en la llamada.</li></ul><p>Hay un cuarto número que no mide la ONT: <b>la potencia que recibe la OLT</b> de cada ONT. La mide el módulo del puerto de la OLT, ráfaga por ráfaga. En Las Acacias, la ONT emite unos +2 dBm, la subida pierde unos 25 dB en el camino y a la OLT llegan unos −23 dBm. Cómo la OLT vigila esos valores para todo el barrio es tema del capítulo <a href="https://aaramirez.github.io/olt/11-vigilar-la-olt.html" target="_blank" rel="noopener">Vigilar la OLT</a> del curso <a href="https://aaramirez.github.io/olt/temario.html" target="_blank" rel="noopener">OLT</a>.</p><p>Comparar los números de los dos lados es lo que la analogía del valle enseñaba:</p><div class="tbl"><table><thead><tr><th>Lo que se ve</th><th>Qué suele indicar</th></tr></thead><tbody><tr><td>Rx de la ONT baja y Rx de la OLT también baja</td><td>La fibra pierde en los dos sentidos: un conector sucio, una curva, un empalme malo</td></tr><tr><td>Rx de la ONT bien, Tx de la ONT bajo y Rx de la OLT bajo</td><td>El láser de la ONT está débil: el equipo, no la fibra</td></tr><tr><td>Rx de la ONT bien, Tx de la ONT bien, Rx de la OLT bajo</td><td>Algo pierde solo en la subida o la lectura de un lado está mal calibrada: se mide en campo</td></tr><tr><td>Las dos bien</td><td>La parte óptica no es el problema: hay que buscar más arriba</td></tr></tbody></table></div><p>Una advertencia: <b>la ONT no es un instrumento de precisión.</b> Su lectura puede errar por un par de decibeles. Sirve muy bien para comparar una ONT consigo misma a lo largo del tiempo y con sus vecinas; para certificar una instalación o buscar un tramo dañado, el técnico usa su medidor PON, como cuenta el capítulo <a href="https://aaramirez.github.io/gpon/11-medir-la-potencia.html" target="_blank" rel="noopener">Medir la potencia</a> del curso GPON.</p></div></section>
+<section><h2>El rango de una ONT GPON clase B+: de −8 a −27 dBm</h2><div class="prose"><p>¿Cuánta luz necesita una ONT? Lo dice la norma de la capa física de GPON, la <b>UIT-T G.984.2</b>. La norma ordena los equipos en <b>clases ópticas</b> (<i>optical classes</i>), según cuánta pérdida de luz toleran entre la OLT y la ONT. La más común en las ONT de hogar es la <b>clase B+</b>, y para ella fija estos valores:</p><div class="tbl"><table><thead><tr><th>Valor (ONT clase B+)</th><th>En la norma</th><th>Qué quiere decir</th></tr></thead><tbody><tr><td><b>Sensibilidad</b> (<i>sensitivity</i>)</td><td>−27 dBm</td><td>La luz más débil con que el receptor todavía entiende la señal con muy pocos errores</td></tr><tr><td><b>Sobrecarga</b> (<i>overload</i>)</td><td>−8 dBm</td><td>La luz más fuerte que el receptor tolera sin saturarse</td></tr><tr><td><b>Potencia emitida</b> (<i>mean launched power</i>)</td><td>de +0,5 a +5 dBm</td><td>Lo que debe emitir el láser de subida</td></tr></tbody></table></div><p>La <b>sensibilidad</b> se define con una tasa de errores muy baja: en la norma, un bit equivocado cada diez mil millones (una <b>tasa de error de bit</b>, <i>bit error rate</i>, BER, de 10⁻¹⁰). No es que a −27,1 dBm la ONT se apague: es que por debajo de ese número <b>los errores empiezan a crecer muy rápido</b>, y unos decibeles más abajo ya no hay forma de entender la señal.</p><p>La <b>ventana</b> (<i>window</i>) de trabajo de la ONT es, entonces, <b>de −8 a −27 dBm</b>. Todas las ONT de Las Acacias caen cerca del medio. La más lejana recibe −21,6 dBm, y la más cercana, a 3,2 km de fibra, unos −21,2: solo cuatro décimas de diferencia, porque casi toda la pérdida la ponen los dos splitters 1:8 del barrio, 21 dB entre los dos, y no la distancia. Hasta el borde de −27 le quedan a la casa más lejana <b>5,4 dB</b>: un poco más que lo que se come un conector muy sucio.</p></div><figure class="fig fig-comparacion" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 330" style="min-width:720px" role="img" aria-label="La regla de la potencia recibida por una ONT GPON clase B+, de −4 dBm a la izquierda a −32 dBm a la derecha. Cinco tramos: sobrecarga por encima de −8 dBm, zona normal de −8 a −24, margen corto de −24 a −27, fuera de rango de −27 a unos −30 y pérdida de señal por debajo. Sobre la regla, la casa más cercana de Las Acacias en −21,2 dBm, la casa más lejana en −21,6 dBm con 5,4 dB de margen hasta el borde de −27, y una clienta con un conector sucio en −25,8 dBm.">
+  
+  <text x="40" y="30" class="t t-b">Potencia que recibe la ONT (dBm)</text>
+  <text x="920" y="30" text-anchor="end" class="t t-s t-m">← más luz · menos luz →</text>
+  
+  <rect x="40" y="150" width="124" height="56" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+  <rect x="164" y="150" width="496" height="56" class="c-enl"/>
+  <rect x="660" y="150" width="93" height="56" class="c-fis"/>
+  <rect x="753" y="150" width="93" height="56" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+  <rect x="846" y="150" width="62" height="56" class="caja"/>
+  <text x="102" y="174" text-anchor="middle" class="t t-s t-b">sobrecarga</text>
+  <text x="102" y="192" text-anchor="middle" class="t t-s">se encandila</text>
+  <text x="412" y="174" text-anchor="middle" class="t t-b">zona normal</text>
+  <text x="412" y="194" text-anchor="middle" class="t t-s">todo anda, con reserva</text>
+  <text x="706" y="174" text-anchor="middle" class="t t-s t-b">margen</text>
+  <text x="706" y="192" text-anchor="middle" class="t t-s t-b">corto</text>
+  <text x="800" y="174" text-anchor="middle" class="t t-s t-b">fuera de</text>
+  <text x="800" y="192" text-anchor="middle" class="t t-s t-b">rango</text>
+  <text x="877" y="174" text-anchor="middle" class="t t-s t-b">LOS</text>
+  <text x="877" y="192" text-anchor="middle" class="t t-s">sin luz</text>
+  
+  <g class="t t-s t-mono">
+    <line x1="40" y1="206" x2="40" y2="216" class="ln"/><text x="40" y="232" text-anchor="middle">−4</text>
+    <line x1="164" y1="140" x2="164" y2="226" class="ln" style="stroke-width:2"/><text x="164" y="242" text-anchor="middle" class="t-b">−8</text>
+    <line x1="319" y1="206" x2="319" y2="216" class="ln"/><text x="319" y="232" text-anchor="middle">−13</text>
+    <line x1="474" y1="206" x2="474" y2="216" class="ln"/><text x="474" y="232" text-anchor="middle">−18</text>
+    <line x1="660" y1="206" x2="660" y2="216" class="ln"/><text x="660" y="232" text-anchor="middle">−24</text>
+    <line x1="753" y1="140" x2="753" y2="226" class="ln" style="stroke-width:2"/><text x="753" y="242" text-anchor="middle" class="t-b">−27</text>
+    <line x1="846" y1="206" x2="846" y2="216" class="ln"/><text x="846" y="232" text-anchor="middle">≈ −30</text>
+    <line x1="908" y1="206" x2="908" y2="216" class="ln"/><text x="908" y="232" text-anchor="middle">−32</text>
+  </g>
+  
+  <line x1="567" y1="70" x2="567" y2="150" class="ln s-enl" style="stroke-width:2"/>
+  <circle cx="567" cy="150" r="5" style="fill:var(--c-enl)"/>
+  <text x="560" y="66" text-anchor="end" class="t t-s">casa más cercana −21,2</text>
+  <line x1="580" y1="96" x2="580" y2="150" class="ln s-enl" style="stroke-width:2"/>
+  <circle cx="580" cy="150" r="5" style="fill:var(--c-enl)"/>
+  <text x="588" y="92" class="t t-s t-b">casa más lejana −21,6</text>
+  <line x1="694" y1="118" x2="694" y2="150" class="ln s-fis" style="stroke-width:2"/>
+  <circle cx="694" cy="150" r="5" style="fill:var(--c-fis)"/>
+  <text x="700" y="114" class="t t-s">conector sucio −25,8</text>
+  
+  <path d="M580 262v10h173v-10" class="ln" style="stroke-width:1.6"/>
+  <text x="666" y="292" text-anchor="middle" class="t t-s t-b">5,4 dB de margen hasta el borde</text>
+  <text x="40" y="292" class="t t-s t-m">−8 y −27 dBm: UIT-T G.984.2, clase B+.</text>
+  <text x="40" y="312" class="t t-s t-m">El aviso en −24 y el piso de ≈ −30 son valores de ejemplo de un operador.</text>
+</svg></div><figcaption><b>La regla de la potencia recibida.</b> Una barra horizontal de −4 dBm, a la izquierda, a −32 dBm, a la derecha. Cinco tramos: la sobrecarga, más allá de −8 (rojo); la zona normal, de −8 a −24 (verde); el margen corto, de −24 a −27 (ámbar), donde todavía hay servicio pero poca reserva; fuera de rango, de −27 a unos −30, donde los errores crecen y el servicio se corta a ratos (rojo); y la pérdida de señal, más abajo (gris). Sobre la barra, las casas de Las Acacias: la más cercana a −21,2 y la más lejana a −21,6, con una llave que mide los 5,4 dB que le quedan hasta el borde. También aparece la clienta de la manzana 27 del curso GPON, a −25,8 por un conector sucio. Los límites de −8 y −27 son de la norma; el aviso en −24 y el piso de unos −30 son valores de ejemplo de un operador.</figcaption></figure><div class="prose"><p>Hay una zona de la barra que no está en la norma, pero sí en la práctica de casi todos los operadores: <b>el margen corto</b>, entre −24 y −27 dBm. Una ONT ahí funciona, pero cualquier cosa que agregue pérdida, un conector que se ensucia, una curva que se aprieta o un empalme que envejece, la saca de la ventana. Por eso Fibra Ejemplo exige que una instalación nueva quede en −24 dBm o más, y por eso muchos gestores de OLT pintan de amarillo las ONT entre −24 y −27. Dónde poner esos umbrales es una decisión del NOC que el curso OLT discute a fondo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Busca la ventana de la ONT en la norma</h3></div><p>La UIT publica sus recomendaciones gratis. Vas a encontrar en la norma los valores de este capítulo. Solo lectura: necesitas un lector de PDF.</p><ol class="steps"><li><span>Abre la página de la <a href="https://www.itu.int/rec/T-REC-G.984.2" target="_blank" rel="noopener">Recomendación UIT-T G.984.2</a> y descarga la versión en vigor (el enlace dice <i>In force</i>; el PDF está en inglés).</span></li><li><span>Busca la palabra <i>B+</i>: la clase aparece en una enmienda o en un anexo, según la edición. Encuentra la tabla de la ONU (así llama la norma a la ONT) y anota la sensibilidad mínima, la sobrecarga mínima y el rango de potencia emitida.</span></li><li><span>En la misma tabla, busca la tasa de error de referencia (<i>BER</i>) con que se define la sensibilidad.</span></li><li><span>Compara con la tabla de la OLT de la misma clase: ¿cuál de los dos receptores es más sensible?</span></li></ol><p><b>Qué observar:</b> deberías encontrar −27 dBm de sensibilidad, −8 dBm de sobrecarga y una potencia de emisión entre +0,5 y +5 dBm para la ONU de clase B+, con una BER de referencia de 10⁻¹⁰. El receptor de la OLT de la misma clase es un poco más sensible (−28 dBm), porque recibe ráfagas de muchas casas y la norma le exige más. Si la página cambió de forma, busca «ITU-T G.984.2 class B+ ONU sensitivity».</p></div></section>
+<section><h2>Muy poca luz, demasiada luz y luz que sube y baja</h2><div class="prose"><p>Un número fuera de la ventana no dice por sí solo qué pasa. Hay tres formas de estar mal, y cada una tiene sus causas y sus síntomas.</p><h3>Muy poca luz</h3><p>Es el caso de todos los días. La luz llega, pero débil, y la ONT empieza a equivocarse al leer los bits. GPON tiene una defensa: la <b>corrección de errores hacia adelante</b> (<i>Forward Error Correction</i>, FEC), que agrega a cada bloque de datos unos bits de control con los que el receptor puede reparar algunos errores sin pedir que se repita nada. Mientras la FEC alcanza, el cliente no nota nada; la ONT y la OLT sí lo notan, porque cuentan los bloques que tuvieron que corregir y los que ya no pudieron.</p><p>Por eso la potencia baja tiene una progresión típica, que conviene reconocer en la voz del cliente:</p><ol class="steps"><li><span><b>Margen corto</b> (−24 a −27): todo anda; solo un contador de errores corregidos que sube. El cliente no llama.</span></li><li><span><b>En el borde</b> (cerca de −27): la FEC no alcanza a ratos. Hay paquetes perdidos, videollamadas que se congelan, juegos que se traban. El cliente dice «anda lento» o «se pega».</span></li><li><span><b>Fuera de rango</b> (por debajo de −27): la ONT pierde la sincronía con la OLT, se cae, vuelve a entrar, se cae otra vez. El cliente dice «se corta a cada rato».</span></li><li><span><b>Sin luz</b>: la ONT declara LOS y queda fuera de servicio. El cliente dice «no tengo Internet» y ve la luz roja.</span></li></ol><p>Las causas son las de la planta: un conector sucio, una curva cerrada, un empalme malo, agua en una caja. El curso GPON las recorre en <a href="https://aaramirez.github.io/gpon/13-fallas-de-planta.html" target="_blank" rel="noopener">Fallas de planta</a>. Desde la casa interesan dos pistas. Si la pérdida empezó el día que el cliente movió un mueble, la sospechosa es una curva o un latiguillo pisado dentro de la casa. Y si el latiguillo está enrollado con vueltas apretadas o doblado contra una esquina, basta con mirarlo.</p><h3>Demasiada luz</h3><p>Parece raro, pero también falla. Con más de −8 dBm el receptor de la ONT se <b>satura</b> (<i>saturates</i>): es como mirar una linterna directo a los ojos, que encandila tanto que no se ve nada. Los bits se deforman y aparecen errores, igual que con poca luz.</p><p>En un barrio como Las Acacias no puede pasar: con dos splitters en el camino, la luz nunca llega tan fuerte. Pasa en tres situaciones concretas:</p><ul><li><b>Una ONT en la misma central o muy cerca, sin splitters</b>, como la de una oficina del operador o una prueba con un latiguillo directo a la OLT.</li><li><b>Un enlace con un solo splitter chico</b>, como un 1:2 o 1:4, en un edificio pegado a la central, sobre todo con una OLT de <b>clase C+</b>, que emite más fuerte.</li></ul><p>La solución es un <b>atenuador</b> (<i>attenuator</i>), una pieza pasiva que se intercala en la fibra y resta una cantidad fija de luz, por ejemplo 5 o 10 dB. Nunca se resuelve «aflojando el conector»: eso agrega pérdida, sí, pero también suciedad y reflexiones.</p><h3>Luz que sube y baja</h3><p>El caso más difícil de diagnosticar es la potencia que <b>no se queda quieta</b>. A las diez de la mañana la ONT recibe −22 dBm; a las tres de la tarde, −27,5; a las diez de la noche, otra vez −22. El cliente dice que «se corta en la tarde», el técnico va a las diez de la mañana, mide −22 y no encuentra nada.</p><p>Las causas típicas son tres:</p><ul><li><b>Un conector flojo o un latiguillo que se mueve</b>: con la puerta que se abre, la mascota que pasa o el viento que mueve el cable aéreo.</li><li><b>Una curva que cambia con la temperatura</b>: el plástico del cable se dilata y se contrae, y una curva que de noche es inocente se cierra con el calor de la tarde. Las curvas, además, pierden más en los colores largos: una curva afecta más a la bajada de 1490 nm que a la subida de 1310. Si la Rx de la ONT cae mucho y la Rx de la OLT casi nada, la curva es buena sospechosa.</li><li><b>Agua en una caja o en un empalme</b>, que entra con la lluvia y se va con el sol.</li></ul><p>La herramienta para estos casos no es una medición sino <b>la historia</b>: el gestor de la OLT guarda la potencia de cada ONT cada cierto tiempo, y una gráfica de una semana muestra el patrón que una medición suelta nunca va a ver.</p></div><figure class="fig fig-comparacion" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 520" style="min-width:720px" role="img" aria-label="Cuatro historias de potencia recibida durante una semana, con la franja normal en verde y el borde de −27 dBm marcado. Primera, una ONT sana: línea plana en −21,6 dBm; el cliente no llama. Segunda, una degradación lenta: la línea baja medio decibel por día y entra en el margen corto; es un conector que se ensucia y conviene una revisión programada. Tercera, luz que sube y baja: cada tarde cae por debajo de −27 y cada noche se recupera; es una curva que cambia con el calor y el cliente dice que se corta en la tarde. Cuarta, un corte: la línea va plana y de golpe desaparece; es la fibra cortada y el cliente ve la luz LOS roja.">
+  
+  <g>
+    <text x="20" y="36" class="t t-b">ONT sana</text>
+    <text x="20" y="54" class="t t-s t-m">«Todo bien»: no llama</text>
+    <rect x="230" y="20" width="460" height="74" class="c-enl" style="stroke-width:0;opacity:.55"/>
+    <line x1="230" y1="94" x2="690" y2="94" class="ln s-warm ln-d"/>
+    <path d="M230 54 L690 54" class="ln s-fis" style="stroke-width:2.6"/>
+    <text x="700" y="58" class="t t-s t-mono">−21,6</text>
+    <text x="760" y="40" class="t t-s t-b">Nada que hacer</text>
+    <text x="760" y="58" class="t t-s t-m">la referencia para comparar</text>
+  </g>
+  <g>
+    <text x="20" y="156" class="t t-b">Degradación lenta</text>
+    <text x="20" y="174" class="t t-s t-m">«A veces anda lento»</text>
+    <rect x="230" y="140" width="460" height="74" class="c-enl" style="stroke-width:0;opacity:.55"/>
+    <line x1="230" y1="214" x2="690" y2="214" class="ln s-warm ln-d"/>
+    <path d="M230 170 L296 173 L362 177 L428 180 L494 184 L560 187 L626 194 L690 200" class="ln s-fis" style="stroke-width:2.6"/>
+    <text x="700" y="204" class="t t-s t-mono">−25,2</text>
+    <text x="760" y="160" class="t t-s t-b">Conector que se ensucia</text>
+    <text x="760" y="178" class="t t-s t-m">revisión programada,</text>
+    <text x="760" y="196" class="t t-s t-m">antes de que llame</text>
+  </g>
+  <g>
+    <text x="20" y="276" class="t t-b">Sube y baja</text>
+    <text x="20" y="294" class="t t-s t-m">«Se corta en la tarde»</text>
+    <rect x="230" y="260" width="460" height="74" class="c-enl" style="stroke-width:0;opacity:.55"/>
+    <line x1="230" y1="334" x2="690" y2="334" class="ln s-warm ln-d"/>
+    <path d="M230 292 C250 292 255 340 263 340 C271 340 276 292 296 292 C316 292 321 340 329 340 C337 340 342 292 362 292 C382 292 387 340 395 340 C403 340 408 292 428 292 C448 292 453 340 461 340 C469 340 474 292 494 292 C514 292 519 340 527 340 C535 340 540 292 560 292 C580 292 585 340 593 340 C601 340 606 292 626 292 C646 292 651 340 659 340 C667 340 672 292 690 292" class="ln s-fis" style="stroke-width:2.6"/>
+    <text x="700" y="296" class="t t-s t-mono">−22</text><text x="700" y="344" class="t t-s t-mono">−28</text>
+    <text x="760" y="280" class="t t-s t-b">Curva que cambia con el calor</text>
+    <text x="760" y="298" class="t t-s t-m">la historia lo muestra; una</text>
+    <text x="760" y="316" class="t t-s t-m">medición a las 10 h, no</text>
+  </g>
+  <g>
+    <text x="20" y="396" class="t t-b">Corte</text>
+    <text x="20" y="414" class="t t-s t-m">«Luz roja, sin Internet»</text>
+    <rect x="230" y="380" width="460" height="74" class="c-enl" style="stroke-width:0;opacity:.55"/>
+    <line x1="230" y1="454" x2="690" y2="454" class="ln s-warm ln-d"/>
+    <path d="M230 414 L520 414" class="ln s-fis" style="stroke-width:2.6"/>
+    <path d="M520 414 L520 466" class="ln s-warm ln-d" style="stroke-width:2"/>
+    <text x="530" y="438" class="t t-s t-b k-warm">LOS</text>
+    <text x="700" y="418" class="t t-s t-mono">sin dato</text>
+    <text x="760" y="400" class="t t-s t-b">Fibra cortada o pisada</text>
+    <text x="760" y="418" class="t t-s t-m">visita de fibra, después de</text>
+    <text x="760" y="436" class="t t-s t-m">mirar a las vecinas</text>
+  </g>
+  <g class="t t-s t-m">
+    <text x="230" y="488">lun</text><text x="296" y="488">mar</text><text x="362" y="488">mié</text><text x="428" y="488">jue</text><text x="494" y="488">vie</text><text x="560" y="488">sáb</text><text x="626" y="488">dom</text>
+  </g>
+  <text x="230" y="510" class="t t-s t-m">Franja verde: zona normal y margen corto. Línea roja punteada: el borde de −27 dBm.</text>
+</svg></div><figcaption><b>Cuatro historias de potencia.</b> Cuatro gráficas de una semana, una debajo de la otra, con la potencia recibida de una ONT en el eje vertical y la franja de −8 a −27 dBm en verde. Arriba, una ONT sana: una línea casi plana en −21,6. Segunda, una degradación lenta: la línea baja medio decibel por día y entra en el margen corto; es un conector que se ensucia. Tercera, la luz que sube y baja con el día: cada tarde la línea cae por debajo de −27 y cada noche se recupera; es una curva que cambia con el calor. Abajo, un corte: la línea va plana y de golpe desaparece; es la fibra cortada. A la derecha de cada una, lo que diría el cliente y qué técnico conviene mandar.</figcaption></figure><div class="prose"><p>Prueba las tres formas de estar mal en el laboratorio. Empieza por las casas de Las Acacias y luego mueve la potencia hacia los extremos.</p></div><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Semáforo de potencia</h3></div><p class="hint">Mueve la potencia que recibe la ONT y mira en qué zona cae, cuántos errores tiene que corregir y qué notaría el cliente. Prueba los botones de Las Acacias, del conector sucio y de la oficina junto a la central. Después sube la variación diaria y mira cómo una ONT que «en promedio está bien» se cae todas las tardes.</p><style>
+[id="10-lab-1"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="10-lab-1"] svg .o10a-tx{fill:var(--muted);font-size:12px}
+[id="10-lab-1"] svg .o10a-tb{fill:var(--ink);font-size:13px;font-weight:700}
+[id="10-lab-1"] svg .o10a-tv{fill:var(--ink);font:700 13px var(--f-mono)}
+[id="10-lab-1"] svg .o10a-ok{fill:var(--good-soft);stroke:var(--good)}
+[id="10-lab-1"] svg .o10a-am{fill:var(--c-fis-s);stroke:var(--c-fis)}
+[id="10-lab-1"] svg .o10a-ma{fill:var(--warm-soft);stroke:var(--warm)}
+[id="10-lab-1"] svg .o10a-gr{fill:var(--paper);stroke:var(--line)}
+[id="10-lab-1"] svg .o10a-agu{stroke:var(--ink);stroke-width:3}
+[id="10-lab-1"] svg .o10a-agf{fill:var(--ink)}
+[id="10-lab-1"] svg .o10a-eje{stroke:var(--line);stroke-width:1}
+[id="10-lab-1"] svg .o10a-borde{stroke:var(--warm);stroke-width:1.5;stroke-dasharray:5 4}
+[id="10-lab-1"] svg .o10a-curva{stroke:var(--c-fis);stroke-width:2.4;fill:none}
+[id="10-lab-1"] svg .o10a-caida{fill:var(--warm);opacity:.25}
+[id="10-lab-1"] .o10a-luces{display:flex;flex-wrap:wrap;gap:14px;font:600 .85rem var(--f-display);color:var(--ink)}
+[id="10-lab-1"] .o10a-luces span{display:flex;align-items:center;gap:6px}
+[id="10-lab-1"] .o10a-luces i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);display:inline-block}
+[id="10-lab-1"] .o10a-luces i.v{background:var(--good);border-color:var(--good)}
+[id="10-lab-1"] .o10a-luces i.r{background:var(--warm);border-color:var(--warm)}
+[id="10-lab-1"] .o10a-luces i.p{background:var(--good);border-color:var(--good);animation:o10a-parp 1s steps(2,start) infinite}
+@keyframes o10a-parp{to{visibility:hidden}}
+@media (prefers-reduced-motion: reduce){[id="10-lab-1"] .o10a-luces i.p{animation:none;opacity:.5}}
+</style>
+<div class="btns" role="group" aria-label="Casos de ejemplo">
+  <button type="button" data-p="-21.2" data-v="0">Casa más cercana (−21,2)</button>
+  <button type="button" data-p="-21.6" data-v="0">Casa más lejana (−21,6)</button>
+  <button type="button" data-p="-25.8" data-v="0">Conector sucio (−25,8)</button>
+  <button type="button" data-p="-6" data-v="0">Oficina junto a la central (−6)</button>
+  <button type="button" data-p="-24.5" data-v="3.5">Curva que cambia con el calor</button>
+</div>
+<div class="ctls">
+  <label class="ctl">Potencia recibida promedio <output id="o10a-pv">−21,6 dBm</output><input type="range" id="o10a-p" min="-34" max="-4" step="0.1" value="-21.6" aria-label="Potencia recibida promedio en dBm"></label>
+  <label class="ctl">Variación durante el día (±) <output id="o10a-vv">0 dB</output><input type="range" id="o10a-v" min="0" max="5" step="0.5" value="0" aria-label="Variación diaria de la potencia en dB"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o10a-regla" viewBox="0 0 640 120" role="img" aria-label="Regla de potencia con la aguja en el valor elegido"></svg></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o10a-dia" viewBox="0 0 640 150" role="img" aria-label="Potencia recibida a lo largo de un día"></svg></div>
+<div class="o10a-luces" aria-hidden="true"><span><i id="o10a-lpwr" class="v"></i>Encendido</span><span><i id="o10a-lpon"></i>PON</span><span><i id="o10a-llos"></i>LOS</span><span><i id="o10a-linet"></i>Internet</span></div>
+<div class="readout texto" id="o10a-out" aria-live="polite"></div>
+<p class="hint">Los bordes de −8 y −27 dBm son de la norma UIT-T G.984.2 para una ONT clase B+. El aviso en −24, el piso de pérdida de señal en −30 y la curva de errores son de ejemplo: cada receptor tiene la suya.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Cuánta pérdida aguanta la casa más lejana</h3></div><p>Vas a calcular cuánta luz le queda a la ONT de la casa más lejana de Las Acacias si se le suman pérdidas extra, como un conector sucio o una curva. Es solo una cuenta: no toca nada de tu computadora.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>foreach ($extra in 0,1,2,3,4,5,6) { "{0} dB extra -&gt; {1} dBm" -f $extra, (-21.6 - $extra) }</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>foreach ($extra in 0,1,2,3,4,5,6) { "{0} dB extra -&gt; {1:N2} % de la luz" -f $extra, (100 * [math]::Pow(10, -$extra/10)) }</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>for extra in 0 1 2 3 4 5 6; do awk -v e=$extra 'BEGIN{printf "%d dB extra -&gt; %.1f dBm\n", e, -21.6-e}'; done</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>for extra in 0 1 2 3 4 5 6; do awk -v e=$extra 'BEGIN{printf "%d dB extra -&gt; %.2f %% de la luz\n", e, 100*10^(-e/10)}'; done</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la primera lista, marca en qué línea la potencia pasa de −24 dBm (el margen corto) y en cuál pasa de −27 dBm (fuera de la ventana).</span></li><li><span>En la segunda lista, mira qué porcentaje de la luz original queda en cada caso.</span></li><li><span>Cambia −21.6 por −21.2, la casa más cercana, y repite la primera lista.</span></li></ol><p><b>Qué observar:</b> la casa más lejana entra en el margen corto con 3 dB extra y sale de la ventana con unos 6 dB; la más cercana, casi igual, porque las dos están a la misma distancia práctica de los splitters. Esos 3 dB que bastan para pasar a amarillo son la mitad de la luz (la segunda lista dice 50 %), y es lo que puede comerse un solo conector sucio. Por eso el margen de un barrio no se mide en kilómetros sino en conectores.</p></div></section>
+<section><h2>La luz LOS roja: sin señal en la fibra</h2><div class="prose"><p>Casi todas las ONT tienen una luz rotulada <b>LOS</b> (<i>Loss of Signal</i>, pérdida de señal) que en un equipo sano está <b>apagada</b>. Si se enciende en rojo, la ONT está diciendo una cosa precisa: <b>no le llega la luz de la OLT</b>, o le llega tan débil que no la distingue del ruido. Las luces de la ONT y sus combinaciones son tema del capítulo 2; aquí interesa qué hay detrás de esa luz roja.</p><p>Cuando el receptor deja de detectar la bajada, la ONT no se queda esperando. La norma de convergencia de GPON, la <b>UIT-T G.984.3</b>, le dice qué hacer:</p><ol class="steps"><li><span><b>Detecta la pérdida.</b> El receptor deja de ver la señal (LOS) o la ve pero no encuentra el comienzo de las tramas (<i>Loss of Frame</i>, LOF, pérdida de trama).</span></li><li><span><b>Se calla.</b> Sin bajada, la ONT no sabe cuándo es su turno para hablar, y hablar fuera de turno taparía a sus vecinas. Por eso apaga su láser. Pasa a un estado de espera que la norma llama <b>O6</b> o <i>POPUP</i>.</span></li><li><span><b>Espera un rato.</b> Si la luz vuelve pronto, por ejemplo porque alguien movió el latiguillo y lo volvió a acomodar, la OLT la recupera rápido, sin repetir toda la activación.</span></li><li><span><b>Vuelve a empezar.</b> Si la luz no vuelve antes de que venza un temporizador, la ONT regresa al estado inicial, <b>O1</b>, y cuando la luz aparezca tendrá que pasar otra vez por la activación completa del capítulo 4.</span></li></ol><p>Del otro lado, la OLT nota que en los turnos que le asignó a esa ONT no llega ninguna ráfaga. Después de unos pocos turnos vacíos, levanta su propia alarma de LOS para esa ONT y avisa al gestor. Fíjate en lo que <b>no</b> pasa: la ONT nunca le dice a la OLT «perdí la luz», porque justamente perdió la luz y se calló. La OLT lo deduce del silencio.</p></div><figure class="fig fig-flujo" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 620" style="min-width:740px" role="img" aria-label="Flujo de lo que pasa cuando se corta la fibra. Participantes: el cliente, la ONT, la OLT y el gestor de la OLT. Uno: la bajada deja de llegar a la ONT. Dos: la ONT detecta LOS, apaga su láser y pasa al estado O6. Tres: se enciende la luz LOS roja y el cliente la ve. Cuatro: la OLT da el turno a la ONT y no llega nada. Cinco: después de varios turnos vacíos la OLT levanta la alarma LOS de esa ONT. Seis: la manda al gestor. Siete: vence el temporizador y la ONT vuelve al estado O1. Regreso: ocho, la luz vuelve a llegar cuando se acomoda la fibra; nueve, la ONT repite la activación; diez, la OLT despeja la alarma y avisa al gestor.">
+  <defs>
+    <marker id="o104-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker>
+    <marker id="o104-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+    <marker id="o104-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+  </defs>
+  <rect x="30" y="14" width="120" height="48" rx="10" class="d-casa"/><text x="90" y="36" text-anchor="middle" class="t t-b">Cliente</text><text x="90" y="53" text-anchor="middle" class="t t-s">mira las luces</text>
+  <rect x="210" y="14" width="120" height="48" rx="10" class="c-fis"/><text x="270" y="36" text-anchor="middle" class="t t-b">ONT</text><text x="270" y="53" text-anchor="middle" class="t t-s">casa 214</text>
+  <rect x="430" y="14" width="120" height="48" rx="10" class="caja"/><text x="490" y="36" text-anchor="middle" class="t t-b">OLT</text><text x="490" y="53" text-anchor="middle" class="t t-s t-m">puerto 0/5/3</text>
+  <rect x="620" y="14" width="120" height="48" rx="10" class="c-apl"/><text x="680" y="36" text-anchor="middle" class="t t-b">Gestor</text><text x="680" y="53" text-anchor="middle" class="t t-s">de la OLT</text>
+  <line x1="90" y1="62" x2="90" y2="590" class="vida"/>
+  <line x1="270" y1="62" x2="270" y2="590" class="vida"/>
+  <line x1="490" y1="62" x2="490" y2="590" class="vida"/>
+  <line x1="680" y1="62" x2="680" y2="590" class="vida"/>
+
+  
+  <line x1="488" y1="100" x2="380" y2="100" class="ln s-fis" style="stroke-width:3" marker-end="url(#o104-fis)"/>
+  <text x="372" y="96" text-anchor="end" class="t t-s k-warm t-b">✕</text>
+  <text x="300" y="120" class="t t-s">① la bajada ya no llega (fibra pisada)</text>
+  
+  <rect x="200" y="138" width="200" height="40" rx="6" class="c-fis"/>
+  <text x="300" y="155" text-anchor="middle" class="t t-s t-b">② detecta LOS, apaga el láser</text>
+  <text x="300" y="171" text-anchor="middle" class="t t-s">y pasa a O6 (espera)</text>
+  
+  <line x1="268" y1="200" x2="92" y2="200" class="ln s-fis" style="stroke-width:2" marker-end="url(#o104-fis)"/>
+  <text x="104" y="194" class="t t-s">③ luz LOS roja</text>
+  
+  <line x1="490" y1="240" x2="272" y2="240" class="ln s-enl" style="stroke-width:2" marker-end="url(#o104-enl)"/>
+  <text x="300" y="234" class="t t-s">④ «tu turno»… y no llega nada</text>
+  <line x1="490" y1="266" x2="272" y2="266" class="ln s-enl ln-d" style="stroke-width:2" marker-end="url(#o104-enl)"/>
+  <text x="300" y="286" class="t t-s t-m">(el turno se repite varias veces vacío)</text>
+  
+  <rect x="420" y="300" width="160" height="40" rx="6" class="caja"/>
+  <text x="500" y="317" text-anchor="middle" class="t t-s t-b">⑤ alarma LOS</text>
+  <text x="500" y="333" text-anchor="middle" class="t t-s">de esa ONT, 07:42</text>
+  
+  <line x1="580" y1="330" x2="678" y2="330" class="ln s-apl" style="stroke-width:2" marker-end="url(#o104-apl)"/>
+  <text x="592" y="352" class="t t-s">⑥ aviso</text>
+  
+  <rect x="200" y="370" width="200" height="40" rx="6" class="caja"/>
+  <text x="300" y="387" text-anchor="middle" class="t t-s t-b">⑦ vence el temporizador:</text>
+  <text x="300" y="403" text-anchor="middle" class="t t-s">vuelve a O1 (inicio)</text>
+  
+  <line x1="20" y1="428" x2="760" y2="428" class="ln ln-d"/>
+  <text x="24" y="446" class="t t-s t-m">cuando se acomoda la fibra</text>
+  <line x1="488" y1="470" x2="272" y2="470" class="ln s-fis" style="stroke-width:3" marker-end="url(#o104-fis)"/>
+  <text x="300" y="464" class="t t-s">⑧ la luz vuelve a llegar</text>
+  <line x1="272" y1="510" x2="488" y2="510" class="ln s-enl" style="stroke-width:2" marker-end="url(#o104-enl)"/>
+  <text x="300" y="504" class="t t-s">⑨ activación: número de serie, ranging</text>
+  <line x1="490" y1="550" x2="678" y2="550" class="ln s-apl" style="stroke-width:2" marker-end="url(#o104-apl)"/>
+  <text x="500" y="544" class="t t-s">⑩ alarma despejada</text>
+
+  
+  <g class="t t-s">
+    <path d="M790 90v240" class="ln s-fis" style="stroke-width:3"/>
+    <text x="802" y="110" class="t-b k-fis">CORTE</text>
+    <text x="802" y="130" class="t-m">La ONT sabe:</text>
+    <text x="802" y="146" class="t-m">«no tengo luz».</text>
+    <text x="802" y="176" class="t-m">La OLT sabe:</text>
+    <text x="802" y="192" class="t-m">«calló sin avisar».</text>
+    <text x="802" y="222" class="t-m">Nadie le dice a la</text>
+    <text x="802" y="238" class="t-m">OLT «perdí la luz»:</text>
+    <text x="802" y="254" class="t-m">lo deduce del silencio.</text>
+    <path d="M790 360v60" class="ln" style="stroke-width:3"/>
+    <text x="802" y="384" class="t-b">ESPERA</text>
+    <text x="802" y="402" class="t-m">de segundos a minutos</text>
+    <path d="M790 456v104" class="ln s-enl" style="stroke-width:3"/>
+    <text x="802" y="480" class="t-b k-enl">REGRESO</text>
+    <text x="802" y="498" class="t-m">activación completa</text>
+    <text x="802" y="514" class="t-m">(capítulo 4)</text>
+  </g>
+  <text x="380" y="610" text-anchor="middle" class="t t-s t-m">Naranja: capa física (la luz). Verde: capa de enlace (turnos y mensajes de la PON). Rosa: avisos de gestión.</text>
+</svg></div><figcaption><b>Qué pasa cuando se corta la fibra.</b> Cuatro participantes: el cliente, la ONT de la casa, la OLT y el gestor de la OLT; el tiempo corre hacia abajo. ① La bajada deja de llegar a la ONT (el latiguillo quedó aplastado bajo un sillón). ② La ONT detecta LOS, apaga su láser y pasa al estado O6. ③ Se enciende la luz LOS roja: el cliente la ve. ④ La OLT da el turno de la ONT y no llega nada; ⑤ después de varios turnos vacíos levanta la alarma de LOS de esa ONT y ⑥ la manda al gestor. ⑦ Vence el temporizador y la ONT vuelve al estado O1. En la fase de regreso, cuando se acomoda la fibra: ⑧ la luz llega otra vez, ⑨ la ONT repite la activación y ⑩ la OLT despeja la alarma. Las flechas naranjas son de la capa física; las verdes, de la de enlace. A la derecha, cuánto sabe cada uno de la causa: la ONT sabe que no tiene luz, la OLT sabe que la ONT calló sin avisar.</figcaption></figure><div class="prose"><h3>LOS roja frente a PON parpadeando</h3><p>La luz LOS roja se confunde con otra situación que también deja al cliente sin servicio: la luz <b>PON parpadeando</b> con la LOS apagada. Son mundos distintos:</p><ul><li><b>LOS roja</b>: no llega luz. El problema está <b>en la fibra</b>, entre la ONT y la OLT: el latiguillo, la roseta, la acometida, la caja o algo más arriba. La ONT no puede hacer nada.</li><li><b>PON parpadeando, LOS apagada</b>: llega luz, la ONT la entiende y está intentando activarse, pero la OLT no la autoriza o no termina de configurarla. El problema <b>no está en la fibra</b>: suele ser un número de serie o una LOID que no coincide, un tema del capítulo 5.</li></ul><p>Qué hace exactamente cada luz depende del fabricante (si parpadea o queda fija, de qué color es), porque la norma de GPON no define las luces. El manual de cada modelo lo dice, y conviene que el guion de atención lo traiga ya traducido.</p><p>Lo que nunca se le pide al cliente es desconectar el latiguillo para «limpiarlo» o mirar la punta: la luz de la fibra es invisible y no conviene mirarla, y un conector limpiado con la ropa queda peor que antes.</p></div></section>
+<section><h2>El último aviso: la ONT avisa que se queda sin energía</h2><div class="prose"><p>Ahora el otro caso. La ONT de don Raúl, en la manzana 9, desaparece de la OLT a las 6:10. Si la OLT solo supiera que calló, no distinguiría una fibra cortada de un enchufe desconectado. Pero sabe, porque la ONT alcanzó a decirlo.</p><p>Cuando la fuente de energía deja de entregar corriente, la ONT no se apaga en el acto: tiene un <b>condensador</b> (<i>capacitor</i>), un pequeño depósito de energía en su circuito que la mantiene viva unos milisegundos. La ONT vigila la tensión de su alimentación y, apenas la ve caer, usa esos milisegundos para una sola cosa: mandar a la OLT un último mensaje por el <b>PLOAM</b> (<i>Physical Layer Operations, Administration and Maintenance</i>, operación, administración y mantenimiento de la capa física), el canal de mensajes cortos de la PON. El mensaje se llama, literalmente, <b>dying gasp</b> (último aliento), y la norma G.984.3 lo define como uno de los mensajes de subida.</p></div><figure class="fig fig-flujo" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 540" style="min-width:740px" role="img" aria-label="Flujo del último aliento de la ONT. Participantes: la fuente de energía, la ONT, la OLT y el gestor; a la izquierda una escala en milisegundos. Uno: en 0 ms la fuente deja de entregar corriente. Dos: la ONT detecta que su tensión cae y vive del condensador. Tres: en su siguiente turno de subida manda el mensaje PLOAM dying gasp. Cuatro: se apaga. Cinco: la OLT registra el último aliento; seis, cuando los turnos siguientes llegan vacíos marca a la ONT como caída por energía; siete, avisa al gestor con esa causa. Abajo, la comparación con el corte de fibra, donde la ONT calla sin avisar.">
+  <defs>
+    <marker id="o105-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker>
+    <marker id="o105-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+    <marker id="o105-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+  </defs>
+  <rect x="90" y="14" width="130" height="48" rx="10" class="d-casa"/><text x="155" y="36" text-anchor="middle" class="t t-b">Fuente</text><text x="155" y="53" text-anchor="middle" class="t t-s">enchufe de la casa</text>
+  <rect x="280" y="14" width="120" height="48" rx="10" class="c-fis"/><text x="340" y="36" text-anchor="middle" class="t t-b">ONT</text><text x="340" y="53" text-anchor="middle" class="t t-s">manzana 9</text>
+  <rect x="490" y="14" width="120" height="48" rx="10" class="caja"/><text x="550" y="36" text-anchor="middle" class="t t-b">OLT</text><text x="550" y="53" text-anchor="middle" class="t t-s t-m">central Norte</text>
+  <rect x="670" y="14" width="120" height="48" rx="10" class="c-apl"/><text x="730" y="36" text-anchor="middle" class="t t-b">Gestor</text><text x="730" y="53" text-anchor="middle" class="t t-s">de la OLT</text>
+  <line x1="155" y1="62" x2="155" y2="420" class="vida"/>
+  <line x1="340" y1="62" x2="340" y2="420" class="vida"/>
+  <line x1="550" y1="62" x2="550" y2="420" class="vida"/>
+  <line x1="730" y1="62" x2="730" y2="420" class="vida"/>
+  
+  <g class="t t-s t-m t-mono">
+    <text x="16" y="104">0 ms</text><text x="16" y="164">≈ 1 ms</text><text x="16" y="224">pocos ms</text><text x="16" y="284">apagada</text><text x="16" y="344">después</text>
+  </g>
+  
+  <line x1="155" y1="100" x2="338" y2="100" class="ln ln-d" style="stroke-width:2;stroke:var(--d-casa)"/>
+  <text x="166" y="92" class="t t-s">① se corta la corriente</text>
+  
+  <rect x="250" y="138" width="180" height="40" rx="6" class="c-fis"/>
+  <text x="340" y="155" text-anchor="middle" class="t t-s t-b">② la tensión cae:</text>
+  <text x="340" y="171" text-anchor="middle" class="t t-s">vive del condensador</text>
+  
+  <line x1="342" y1="214" x2="548" y2="214" class="ln s-enl" style="stroke-width:2.6" marker-end="url(#o105-enl)"/>
+  <text x="352" y="206" class="t t-s">③ PLOAM <tspan class="t-b t-mono">Dying_Gasp</tspan></text>
+  
+  <rect x="270" y="262" width="140" height="34" rx="6" class="caja"/>
+  <text x="340" y="284" text-anchor="middle" class="t t-s t-b">④ se apaga</text>
+  
+  <rect x="470" y="246" width="160" height="40" rx="6" class="caja"/>
+  <text x="550" y="263" text-anchor="middle" class="t t-s t-b">⑤ anota el último</text>
+  <text x="550" y="279" text-anchor="middle" class="t t-s">aliento, 06:10</text>
+  <rect x="470" y="310" width="160" height="40" rx="6" class="caja"/>
+  <text x="550" y="327" text-anchor="middle" class="t t-s t-b">⑥ turnos vacíos:</text>
+  <text x="550" y="343" text-anchor="middle" class="t t-s">caída por energía</text>
+  
+  <line x1="630" y1="340" x2="728" y2="340" class="ln s-apl" style="stroke-width:2" marker-end="url(#o105-apl)"/>
+  <text x="636" y="370" class="t t-s">⑦ aviso con causa</text>
+  
+  <g class="t t-s">
+    <path d="M820 90v100" class="ln" style="stroke-width:3;stroke:var(--d-casa)"/>
+    <text x="832" y="112" class="t-b">CORTE</text>
+    <text x="832" y="130" class="t-m">la ONT lo nota</text>
+    <text x="832" y="146" class="t-m">antes de apagarse</text>
+    <path d="M820 200v160" class="ln s-enl" style="stroke-width:3"/>
+    <text x="832" y="222" class="t-b k-enl">AVISO</text>
+    <text x="832" y="240" class="t-m">un solo mensaje,</text>
+    <text x="832" y="256" class="t-m">en su turno</text>
+  </g>
+  
+  <rect x="20" y="438" width="920" height="88" rx="10" class="caja"/>
+  <text x="36" y="462" class="t t-b">Comparado con un corte de fibra</text>
+  <text x="36" y="486" class="t t-s">Último aliento: la OLT sabe la causa (energía) → se pregunta por el enchufe, la regleta y la fuente.</text>
+  <text x="36" y="508" class="t t-s">LOS sin último aliento: la ONT siguió encendida pero perdió la luz → se revisa la fibra, de la casa hacia la calle.</text>
+</svg></div><figcaption><b>El último aliento.</b> Cuatro participantes: la fuente de energía de la casa, la ONT, la OLT y el gestor; el tiempo corre hacia abajo y la escala de la izquierda está en milisegundos. ① La fuente deja de entregar corriente (corte de luz o enchufe desconectado). ② La ONT detecta que su tensión cae y empieza a vivir del condensador. ③ En su siguiente turno de subida manda el mensaje PLOAM <i>dying gasp</i>. ④ Se apaga. ⑤ La OLT registra el último aliento y, cuando los turnos siguientes llegan vacíos, ⑥ marca a la ONT como caída por energía, no por fibra, y ⑦ avisa al gestor con esa causa. Abajo, una franja gris compara este caso con el corte de fibra del diagrama anterior: allí la ONT calla sin avisar; aquí alcanza a decir por qué.</figcaption></figure><div class="prose"><p>Con ese mensaje, el diagnóstico cambia por completo:</p><div class="tbl"><table><thead><tr><th>Lo que vio la OLT</th><th>Lo que probablemente pasó</th><th>Qué hacer</th></tr></thead><tbody><tr><td><i>Dying gasp</i> de una sola casa</td><td>Se cortó la energía en la casa, se desenchufó la ONT, se apagó la regleta o falló la fuente</td><td>Preguntar por el enchufe y la fuente; no mandar a nadie a la fibra</td></tr><tr><td><i>Dying gasp</i> de muchas casas en el mismo minuto</td><td>Corte de electricidad en la zona</td><td>Esperar a la empresa eléctrica; avisar a los clientes; no abrir un caso por casa</td></tr><tr><td>LOS sin <i>dying gasp</i></td><td>La ONT siguió encendida pero perdió la luz</td><td>Revisar la fibra, de la casa hacia la calle</td></tr></tbody></table></div><p>Hay dos detalles que conviene conocer. El primero: el último aliento <b>no siempre llega</b>. Si la ONT es vieja, si su condensador se gastó o si la energía no cae de golpe sino de a poco, el mensaje puede no salir, y la caída aparece como un LOS. Una ONT que «pierde la luz» exactamente a la misma hora que un corte eléctrico en el barrio probablemente se quedó sin energía, aunque no lo haya dicho.</p><p>El segundo: algunas ONT tienen <b>batería de respaldo</b> (<i>battery backup</i>), sobre todo donde la regulación pide que el teléfono fijo funcione durante un corte de luz para poder llamar a emergencias. Una ONT con batería no manda el último aliento cuando se corta la luz de la casa: sigue funcionando, y puede avisar por OMCI que está trabajando con batería o que la batería está baja. El último aliento llega horas después, cuando la batería se agota.</p></div><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Luz o fibra?</h3></div><p class="hint">Es un puerto de la OLT de Las Acacias, con sus 64 casas agrupadas por caja. En cada caso, algunas ONT acaban de caer con un último aliento (rayo gris) o con LOS (rojo). Mira cuántas son, dónde están y a qué hora cayeron, y elige qué pasó: una casa sin energía, una casa sin luz, una caja, todo el puerto o un corte eléctrico en la zona. El laboratorio te dice si acertaste y a quién habría que mandar.</p><style>
+[id="10-lab-2"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="10-lab-2"] svg .o10b-tx{fill:var(--muted);font-size:12px}
+[id="10-lab-2"] svg .o10b-tb{fill:var(--ink);font-size:12px;font-weight:700}
+[id="10-lab-2"] svg .o10b-grp{fill:var(--paper);stroke:var(--line);stroke-width:1}
+[id="10-lab-2"] svg .o10b-on{fill:var(--good-soft);stroke:var(--good);stroke-width:1.4}
+[id="10-lab-2"] svg .o10b-dg{fill:var(--grid);stroke:var(--muted);stroke-width:1.4}
+[id="10-lab-2"] svg .o10b-los{fill:var(--warm-soft);stroke:var(--warm);stroke-width:2}
+[id="10-lab-2"] svg .o10b-ray{fill:var(--ink)}
+[id="10-lab-2"] svg .o10b-x{stroke:var(--warm);stroke-width:2}
+[id="10-lab-2"] svg .o10b-fib{stroke:var(--c-fis);stroke-width:2.5;fill:none}
+[id="10-lab-2"] svg .o10b-olt{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+[id="10-lab-2"] svg .o10b-spl{fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.4}
+[id="10-lab-2"] .o10b-cab{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;font:600 .9rem var(--f-display)}
+[id="10-lab-2"] .o10b-cab b{font-size:1rem}
+[id="10-lab-2"] .o10b-ley{display:flex;flex-wrap:wrap;gap:12px;font:500 .82rem var(--f-display);color:var(--muted)}
+[id="10-lab-2"] .o10b-ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid}
+</style>
+<div class="o10b-cab"><b id="o10b-tit">Caso 1 de 6</b><span id="o10b-hora"></span><span id="o10b-pts" style="margin-left:auto"></span></div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o10b-map" viewBox="0 0 640 296" role="img" aria-label="Puerto 0/5/3 de la OLT con sus 64 casas agrupadas en ocho medias manzanas"></svg></div>
+<div class="o10b-ley" aria-hidden="true"><span><i style="background:var(--good-soft);border-color:var(--good)"></i>en línea</span><span><i style="background:var(--grid);border-color:var(--muted)"></i>cayó con último aliento</span><span><i style="background:var(--warm-soft);border-color:var(--warm)"></i>cayó con LOS</span></div>
+<p class="hint" id="o10b-pista"></p>
+<div class="btns" role="group" aria-label="¿Qué pasó?" id="o10b-ops">
+  <button type="button" data-r="casa-e">Una casa sin energía</button>
+  <button type="button" data-r="casa-f">Una casa sin luz (acometida o latiguillo)</button>
+  <button type="button" data-r="caja">Una caja: su splitter o su fibra</button>
+  <button type="button" data-r="puerto">Todo el puerto: troncal, armario u OLT</button>
+  <button type="button" data-r="zona">Corte de electricidad en la zona</button>
+</div>
+<div class="readout texto" id="o10b-out" aria-live="polite">Mira el mapa y elige qué pasó.</div>
+<div class="btns"><button type="button" id="o10b-sig">Siguiente caso</button></div></div></section>
+<section><h2>De la ONT hacia la calle: cuándo el problema es de planta</h2><div class="prose"><p>La ONT ve solo lo que llega a su puerta. Sabe cuánta luz recibe, pero no dónde se perdió la que falta. Para ubicar el tramo hay que salir de la casa, y esa es la frontera de este curso: <b>la fibra, los splitters y las cajas son del curso GPON</b>, que tiene el capítulo <a href="https://aaramirez.github.io/gpon/11-medir-la-potencia.html" target="_blank" rel="noopener">Medir la potencia</a> con el medidor PON y la búsqueda del tramo, y el de <a href="https://aaramirez.github.io/gpon/13-fallas-de-planta.html" target="_blank" rel="noopener">Fallas de planta</a> con los patrones y el despacho.</p><p>Desde la ONT se puede hacer, sin embargo, la pregunta que decide a quién se llama: <b>¿le pasa solo a esta casa?</b> La respuesta está en las vecinas.</p><ul><li><b>Solo esta ONT está mal y sus vecinas de la misma caja están bien</b>: el problema está entre la caja y la ONT. Es decir, la acometida, la roseta, el latiguillo o la propia ONT. Es la visita de un técnico de instalación, y puede empezar con una pregunta al cliente sobre muebles, mascotas y obras en la casa.</li><li><b>Todas las ONT de una caja bajaron a la vez</b>: el problema está en la caja o en la fibra que la alimenta. Es la cuadrilla de planta.</li><li><b>Todas las de un puerto</b>: la troncal, el splitter del armario o la OLT. Es el NOC.</li></ul><p>Una ONT con la potencia en rango, en cambio, <b>descarta la fibra</b>: si la luz llega bien, reiniciar, limpiar o cambiar la acometida no va a arreglar nada, y el diagnóstico tiene que seguir hacia la sesión, la red de la casa y el Wi-Fi, como enseña el capítulo 11.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región notó que buena parte de las visitas de «sin servicio» terminaban con el técnico escribiendo «ONT desenchufada» o «corte de luz en la casa». Al revisar, vio que su pantalla de atención mostraba «ONT fuera de línea» para cualquier caída, sin la causa que la OLT ya conocía. Agregó a la pantalla la última causa de caída y la potencia antes de caer, con una frase en lenguaje de cliente: «el equipo avisó que se quedó sin energía a las 6:10». Los agentes empezaron a preguntar por el enchufe antes de agendar, y las visitas inútiles por energía casi desaparecieron. La lección: la OLT ya sabía la causa; solo faltaba mostrársela a quien atiende.</p></div><div class="ml"><b>En la práctica</b><p>Tres preguntas resumen el capítulo y caben en la primera pantalla de cualquier agente: <b>¿la ONT está en línea?</b>, <b>¿con cuánta luz?</b>, y <b>si cayó, ¿avisó que se quedaba sin energía?</b> Con la potencia en rango, la fibra está descartada. Con un último aliento, la fibra probablemente también. Con un LOS sin último aliento, el problema es de luz, y el siguiente paso es mirar a las vecinas antes de mandar a nadie.</p></div><div class="prose"><p>Volviendo a Carmen: Jorge, el técnico, cambió el latiguillo aplastado, la luz LOS se apagó, la PON parpadeó un minuto y quedó fija. En la pantalla de Lucía, la potencia volvió a −21,4 dBm, el mismo número de antes del sillón: la prueba de que el daño estaba en ese cable y en ningún otro lado. Si hubiera vuelto a −24, habría quedado otro problema escondido, y la historia de potencia lo habría delatado en pocos días.</p><p>La idea con la que cierra este capítulo es la que ordena todo el diagnóstico desde la casa: <b>si la potencia está en rango, el problema no es la fibra; si no lo está, ningún reinicio lo arregla.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dos potencias mide la ONT y cuál de ellas dice si la fibra está bien?</summary><p>La potencia recibida (Rx), la luz de bajada de 1490 nm que llega de la OLT, y la potencia enviada (Tx), la que emite su propio láser en 1310 nm. La que dice si la fibra está bien es la recibida; la enviada habla del láser de la ONT.</p></details><details><summary>¿Cuál es la ventana de una ONT GPON de clase B+ y qué pasa fuera de ella?</summary><p>De −8 a −27 dBm. Por debajo de −27 los errores crecen rápido, el servicio se corta a ratos y al final la ONT pierde la señal; por encima de −8 el receptor se satura y también aparecen errores.</p></details><details><summary>Una ONT recibe −25,5 dBm y el cliente no se queja. ¿Hay algo que hacer?</summary><p>Conviene revisar su historia: está en el margen corto, con solo 1,5 dB hasta el borde. Si antes estaba en −21, algo se degrada (un conector o una curva) y vale la pena programar una revisión antes de que el cliente llame.</p></details><details><summary>¿Por qué la ONT apaga su láser cuando pierde la bajada?</summary><p>Porque sin la bajada no sabe cuándo es su turno de hablar, y hablar fuera de turno taparía a las ONT vecinas que comparten la fibra.</p></details><details><summary>La ONT de una casa cayó con un último aliento a las 6:10. ¿Conviene mandar un técnico de fibra?</summary><p>No: el último aliento indica que la ONT se quedó sin energía. Primero se pregunta por el enchufe, la regleta y la fuente; si cayeron muchas casas a la vez, es un corte eléctrico en la zona.</p></details><details><summary>Una ONT tiene la luz PON parpadeando y la LOS apagada. ¿Dónde está el problema?</summary><p>No en la fibra: llega luz y la ONT la entiende, pero no termina de activarse. Suele ser la autorización en la OLT, por ejemplo un número de serie o una LOID que no coinciden.</p></details><details><summary>¿Por qué una curva en el cable afecta más a la bajada que a la subida?</summary><p>Porque las curvas pierden más luz en las longitudes de onda largas: la bajada viaja en 1490 nm y la subida en 1310 nm.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un decibel y por qué se usa una escala logarítmica para la luz, el sonido y las señales de radio?<small>Pista: busca «decibel escala logarítmica historia Bell».</small></li><li>¿Cómo funciona por dentro un fotodiodo de avalancha (APD) y por qué es más sensible que uno PIN?<small>Pista: busca «APD vs PIN photodiode sensitivity».</small></li><li>¿Qué código de corrección de errores usa la FEC de GPON y cuántos errores por bloque puede reparar?<small>Pista: busca «GPON FEC Reed-Solomon RS(255,239)».</small></li><li>¿Qué norma define el diagnóstico digital (DDM) de los módulos ópticos enchufables y qué precisión exige en la potencia recibida?<small>Pista: busca «SFF-8472 digital diagnostic monitoring accuracy».</small></li><li>¿Qué es la pérdida por macrocurvatura y qué fibras «insensibles a la curvatura» (G.657) existen para las acometidas?<small>Pista: busca «ITU-T G.657 bend insensitive fiber».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.itu.int/rec/T-REC-G.984.2" target="_blank" rel="noopener">Recomendación UIT-T G.984.2: la capa física de GPON, con las clases ópticas (inglés) <small>norma</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.984.3" target="_blank" rel="noopener">Recomendación UIT-T G.984.3: convergencia de transmisión de GPON, con los estados de la ONU y el mensaje de último aliento (inglés) <small>norma</small></a><a class="vid" href="https://aaramirez.github.io/gpon/11-medir-la-potencia.html" target="_blank" rel="noopener">Medir la potencia: medidor, inspección y limpieza, en el curso GPON <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/olt/11-vigilar-la-olt.html" target="_blank" rel="noopener">Vigilar la OLT: alarmas, potencias y estadísticas del puerto, en el curso OLT <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/telco/45-cuando-se-corta-la-fibra.html" target="_blank" rel="noopener">Cuando se corta la fibra, capítulo 45 de Cómo funciona un telco <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const root=document.getElementById('10-lab-1');
+  const f=(x,d)=>x.toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const dbm=p=>(p<0?'−':'+')+f(Math.abs(p),1);
+  const X=p=>20+(-4-p)/30*600; // -4..-34
+  function zona(p){
+    if(p>-8)return{k:'ma',n:'Sobrecarga',c:'El receptor se encandila: demasiada luz deforma los bits. Hace falta un atenuador.'};
+    if(p>=-24)return{k:'ok',n:'Zona normal',c:'Todo anda y queda reserva para que un conector se ensucie sin que el cliente lo note.'};
+    if(p>=-27)return{k:'am',n:'Margen corto',c:'Todo anda, pero con poca reserva: cualquier pérdida extra la saca de la ventana. Conviene revisar su historia.'};
+    if(p>=-30)return{k:'ma',n:'Fuera de rango',c:'Los errores superan lo que la FEC puede corregir: paquetes perdidos, caídas y reconexiones.'};
+    return{k:'gr',n:'Pérdida de señal (LOS)',c:'El receptor ya no distingue la señal: la ONT apaga su láser, enciende la luz LOS y queda fuera de servicio.'};
+  }
+  // log10 de la tasa de errores antes de la FEC (curva de ejemplo)
+  function lber(p){
+    let l= p>=-27 ? -10-(p+27)*1.6 : -10+(-27-p)*2.3;
+    if(p>-8) l=Math.max(l,-10+(p+8)*2.2);
+    return Math.max(-15,Math.min(-1.5,l));
+  }
+  function estado(p){ // 0 ok,1 errores corregidos,2 cortes,3 los
+    if(p<-30)return 3; if(p<-27.4||p>-7)return 2; if(p<-24)return 1; return 0;
+  }
+  function regla(p){
+    const z=[[-4,-8,'ma'],[-8,-24,'ok'],[-24,-27,'am'],[-27,-30,'ma'],[-30,-34,'gr']];
+    let h='';
+    z.forEach(a=>{h+='<rect x="'+X(a[0])+'" y="34" width="'+(X(a[1])-X(a[0]))+'" height="34" class="o10a-'+a[2]+'"/>';});
+    [-4,-8,-14,-20,-24,-27,-30,-34].forEach(v=>{h+='<line x1="'+X(v)+'" y1="68" x2="'+X(v)+'" y2="76" class="o10a-eje"/><text x="'+X(v)+'" y="90" text-anchor="middle" class="o10a-tx">'+dbm(v).replace(',0','')+'</text>';});
+    const xa=X(Math.max(-34,Math.min(-4,p)));
+    h+='<line x1="'+xa+'" y1="26" x2="'+xa+'" y2="76" class="o10a-agu"/><path d="M'+(xa-7)+' 14 h14 l-7 10z" class="o10a-agf"/>';
+    h+='<text x="20" y="112" class="o10a-tx">más luz ←</text><text x="620" y="112" text-anchor="end" class="o10a-tx">→ menos luz</text>';
+    $('#o10a-regla').innerHTML=h;
+  }
+  function dia(p,v){
+    const Y=q=>20+(-14-q)/(20)*100; // -14..-34
+    let h='<text x="20" y="14" class="o10a-tx">potencia durante un día (dBm)</text>';
+    [-17,-22,-27,-32].forEach(q=>{h+='<line x1="60" y1="'+Y(q)+'" x2="620" y2="'+Y(q)+'" class="o10a-eje" style="stroke-dasharray:2 4"/><text x="54" y="'+(Y(q)+4)+'" text-anchor="end" class="o10a-tx">'+dbm(q).replace(',0','')+'</text>';});
+    h+='<line x1="60" y1="'+Y(-27)+'" x2="620" y2="'+Y(-27)+'" class="o10a-borde"/>';
+    let d='',caidas=0,run=false,x0=0,bloques='';
+    for(let i=0;i<=96;i++){
+      const t=i/96, q=p - v*Math.sin((t-0.375)*2*Math.PI), x=60+t*560;
+      const yq=Math.max(18,Math.min(122,Y(q)));
+      d+=(i?'L':'M')+x.toFixed(1)+' '+yq.toFixed(1)+' ';
+      const malo=estado(q)>=2;
+      if(malo&&!run){run=true;x0=x;caidas++;}
+      if(!malo&&run){run=false;bloques+='<rect x="'+x0+'" y="20" width="'+(x-x0)+'" height="100" class="o10a-caida"/>';}
+    }
+    if(run)bloques+='<rect x="'+x0+'" y="20" width="'+(620-x0)+'" height="100" class="o10a-caida"/>';
+    h+=bloques+'<path d="'+d+'" class="o10a-curva"/>';
+    ['0 h','6 h','12 h','18 h','24 h'].forEach((s,k)=>{h+='<text x="'+(60+k*140)+'" y="140" text-anchor="middle" class="o10a-tx">'+s+'</text>';});
+    $('#o10a-dia').innerHTML=h;
+    // minutos malos
+    let malos=0; for(let m=0;m<1440;m++){const q=p - v*Math.sin((m/1440-0.375)*2*Math.PI); if(estado(q)>=2)malos++;}
+    return {malos,caidas};
+  }
+  function luces(p){
+    const e=estado(p);
+    $('#o10a-lpon').className= e===3?'':(e===2?'p':'v');
+    $('#o10a-llos').className= e===3?'r':'';
+    $('#o10a-linet').className= e>=2?'':'v';
+  }
+  function calc(){
+    const p=+$('#o10a-p').value, v=+$('#o10a-v').value;
+    $('#o10a-pv').textContent=dbm(p)+' dBm'; $('#o10a-vv').textContent=f(v,1).replace(',0','')+' dB';
+    regla(p); const r=dia(p,v); luces(p);
+    const z=zona(p), lb=lber(p), mw=Math.pow(10,p/10)*1000;
+    const margen=p+27;
+    let cli;
+    const e=estado(p);
+    if(e===0)cli='«Todo bien.» No llama.'; else if(e===1)cli='No nota nada; la ONT cuenta errores corregidos por la FEC.';
+    else if(e===2)cli='«Se pega y se corta a cada rato.»'; else cli='«Se prendió una luz roja y no tengo Internet.»';
+    let h='<span class="'+(z.k==='ok'?'ok':z.k==='am'?'big':'warn')+'">'+z.n+': '+dbm(p)+' dBm, unos '+f(mw,mw<1?2:1)+' microvatios</span>'+
+      '<span>'+z.c+'</span>'+
+      '<span>Errores antes de corregir (curva de ejemplo): 1 bit equivocado cada '+(lb<-12?'más de un billón':'10<sup>'+f(-lb,0)+'</sup>')+'. '+(p>-8?'Exceso de luz.':margen>=0?'Margen hasta el borde de −27: '+f(margen,1)+' dB.':'Está '+f(-margen,1)+' dB por debajo del borde.')+'</span>'+
+      '<span>El cliente: '+cli+'</span>';
+    if(v>0){
+      h+= r.malos>0 ? '<span class="warn">Con ±'+f(v,1).replace(',0','')+' dB de variación, la ONT pasa unos '+r.malos+' minutos al día fuera de servicio o con cortes (franjas rojas). Una medición a las 10 de la mañana diría que está bien: solo la historia muestra el patrón.</span>'
+        : '<span>Aun con ±'+f(v,1).replace(',0','')+' dB de variación, la potencia no sale de la ventana en todo el día.</span>';
+    }
+    $('#o10a-out').innerHTML=h;
+    root.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',(+b.dataset.p===p&&+b.dataset.v===v)?'true':'false'));
+  }
+  root.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{$('#o10a-p').value=b.dataset.p;$('#o10a-v').value=b.dataset.v;calc();}));
+  ['#o10a-p','#o10a-v'].forEach(s=>$(s).addEventListener('input',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const root=document.getElementById('10-lab-2');
+  const G=['M13 A','M13 B','M14 A','M14 B','M15 A','M15 B','M16 A','M16 B'];
+  const R={'casa-e':'Una casa sin energía','casa-f':'Una casa sin luz','caja':'Una caja','puerto':'Todo el puerto','zona':'Corte de electricidad en la zona'};
+  // estado por ONT: g*8+i ; 'on','dg','los'
+  function crear(f){const a=[];for(let k=0;k<64;k++)a.push(f(k));return a;}
+  const CASOS=[
+    {hora:'06:10',pista:'Una sola ONT gris, en la media manzana M14 A.',
+     e:crear(k=>k===17?'dg':'on'),r:'casa-e',
+     exp:'Un último aliento de una sola casa: la ONT avisó que se quedaba sin energía y sus vecinas siguen en línea. Es el enchufe, la regleta, la fuente o un corte de luz solo en esa casa.',
+     quien:'Nadie a la calle. El agente pregunta por el enchufe y la fuente; si la fuente está quemada, se manda una de repuesto, no un técnico de fibra.'},
+    {hora:'07:42',pista:'Una sola ONT roja, en la media manzana M14 A.',
+     e:crear(k=>k===21?'los':'on'),r:'casa-f',
+     exp:'LOS sin último aliento en una sola casa, con todas las vecinas de su caja en línea: la ONT siguió encendida y perdió la luz. El daño está entre la caja y la ONT: acometida, roseta o latiguillo.',
+     quien:'Primero una pregunta al cliente (¿movió un mueble?, ¿hay obras?). Si no se resuelve, técnico de instalación con medidor PON y microscopio.'},
+    {hora:'14:25',pista:'Ocho ONT rojas, todas de la misma media manzana, en el mismo minuto.',
+     e:crear(k=>(k>=40&&k<48)?'los':'on'),r:'caja',
+     exp:'Las ocho casas de la media manzana M15 B, que cuelgan del mismo splitter 1:8 de la caja, perdieron la luz a la vez; el resto del puerto está bien. El problema está en ese splitter o en la fibra de distribución que lo alimenta.',
+     quien:'Cuadrilla de planta a la caja de la manzana 15. No se abre un caso por cliente: se asocian los ocho a una sola falla.'},
+    {hora:'03:05',pista:'Las 64 ONT rojas en el mismo segundo.',
+     e:crear(()=> 'los'),r:'puerto',
+     exp:'Todo el puerto perdió la luz a la vez y sin último aliento: lo común a las 64 casas es la troncal, el splitter del armario o el módulo del puerto en la OLT.',
+     quien:'El NOC primero: revisa el puerto en la OLT y, si está bien, manda la cuadrilla a la troncal y al armario. Atención asocia todas las llamadas a la falla masiva.'},
+    {hora:'19:48',pista:'Muchas ONT grises en varias medias manzanas, en el mismo minuto.',
+     e:crear(k=>{const g=Math.floor(k/8);return (g>=2&&g<=5&&(k*7)%10<8)?'dg':'on';}),r:'zona',
+     exp:'Último aliento en muchas casas de cuatro medias manzanas distintas, en el mismo minuto, y ningún LOS: no es la fibra, que es distinta para cada caja, sino algo que comparten por fuera de la red: la electricidad del barrio.',
+     quien:'Nadie de Fibra Ejemplo: es un corte de la empresa eléctrica. Atención informa a quien llame; cuando vuelva la luz, las ONT volverán solas.'},
+    {hora:'19:48',pista:'Mismo minuto que el caso anterior: casi todas grises, pero tres siguen en línea y una cayó con LOS veinte minutos después.',
+     e:crear(k=>{const g=Math.floor(k/8);if(k===26||k===35||k===44)return 'on';if(k===30)return 'los';return (g>=2&&g<=5)?'dg':'on';}),r:'zona',
+     exp:'Sigue siendo un corte eléctrico en la zona. Las tres ONT verdes tienen batería de respaldo y no se apagaron. La roja es la trampa: cayó con LOS porque su condensador ya no alcanza para mandar el último aliento; cayó a la misma hora que sus vecinas, así que casi seguro también es energía.',
+     quien:'Nadie a la fibra. Si cuando vuelve la luz esa ONT sigue en LOS, entonces sí se revisa su fibra; y conviene anotar que su último aliento no funciona.'}
+  ];
+  let i=0,acier=0,resp=[];
+  function dibujar(c){
+    let h='<rect x="14" y="120" width="70" height="56" rx="8" class="o10b-olt"/><text x="49" y="144" text-anchor="middle" class="o10b-tb">OLT</text><text x="49" y="162" text-anchor="middle" class="o10b-tx">0/5/3</text>';
+    h+='<path d="M84 148 H124" class="o10b-fib"/><rect x="124" y="134" width="40" height="28" rx="5" class="o10b-spl"/><text x="144" y="152" text-anchor="middle" class="o10b-tx">1:8</text>';
+    h+='<text x="144" y="188" text-anchor="middle" class="o10b-tx">armario</text>';
+    const todas=c.e.every(s=>s==='los');
+    if(todas)h+='<path d="M98 140 l12 16 M110 140 l-12 16" class="o10b-x"/>';
+    h+='<path d="M164 148 H184 M184 21 V161 M184 21 H580 M184 161 H580" class="o10b-fib" style="stroke-width:1.4"/>';
+    for(let g=0;g<8;g++){
+      const col=g%4,row=Math.floor(g/4),x=200+col*110,y=20+row*140;
+      h+='<path d="M'+(x+50)+' '+(y+1)+' V'+(y+8)+'" class="o10b-fib" style="stroke-width:1.4"/>';
+      h+='<rect x="'+x+'" y="'+(y+8)+'" width="100" height="116" rx="8" class="o10b-grp"/>';
+      h+='<text x="'+(x+50)+'" y="'+(y+26)+'" text-anchor="middle" class="o10b-tb">'+G[g]+'</text>';
+      const grupo=c.e.slice(g*8,g*8+8);
+      if(grupo.every(s=>s==='los')&&!todas)h+='<path d="M'+(x+44)+' '+(y-2)+' l12 12 M'+(x+56)+' '+(y-2)+' l-12 12" class="o10b-x"/>';
+      for(let k=0;k<8;k++){
+        const s=grupo[k],cx=x+9+(k%4)*22,cy=y+42+Math.floor(k/4)*36;
+        h+='<rect x="'+cx+'" y="'+cy+'" width="18" height="26" rx="4" class="o10b-'+s+'"/>';
+        if(s==='dg')h+='<path d="M'+(cx+10)+' '+(cy+4)+' l-5 10 h4 l-2 8 l7 -11 h-4 l3 -7z" class="o10b-ray"/>';
+      }
+    }
+    $('#o10b-map').innerHTML=h;
+    const n={on:0,dg:0,los:0};c.e.forEach(s=>n[s]++);
+    $('#o10b-map').setAttribute('aria-label','Puerto 0/5/3: '+n.on+' ONT en línea, '+n.dg+' caídas con último aliento y '+n.los+' caídas con LOS');
+  }
+  function mostrar(){
+    const c=CASOS[i];
+    $('#o10b-tit').textContent='Caso '+(i+1)+' de '+CASOS.length;
+    $('#o10b-hora').textContent='Caídas registradas a las '+c.hora;
+    $('#o10b-pista').textContent=c.pista;
+    $('#o10b-pts').textContent='Aciertos: '+acier+' de '+resp.filter(x=>x!==undefined).length;
+    dibujar(c);
+    root.querySelectorAll('[data-r]').forEach(b=>{b.setAttribute('aria-pressed','false');b.disabled=false;});
+    $('#o10b-out').innerHTML=resp[i]!==undefined?$('#o10b-out').innerHTML:'Mira el mapa y elige qué pasó.';
+    $('#o10b-sig').textContent=i<CASOS.length-1?'Siguiente caso':'Volver a empezar';
+  }
+  root.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{
+    const c=CASOS[i],ok=b.dataset.r===c.r;
+    if(resp[i]===undefined){resp[i]=ok;if(ok)acier++;}
+    root.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    $('#o10b-pts').textContent='Aciertos: '+acier+' de '+resp.filter(x=>x!==undefined).length;
+    $('#o10b-out').innerHTML='<span class="'+(ok?'ok':'warn')+'">'+(ok?'Correcto: ':'No: era «'+R[c.r]+'». ')+R[c.r]+'.</span><span>'+c.exp+'</span><span><b>A quién mandar:</b> '+c.quien+'</span>';
+  }));
+  $('#o10b-sig').addEventListener('click',()=>{
+    if(i<CASOS.length-1){i++;}else{i=0;acier=0;resp=[];}
+    $('#o10b-out').textContent='Mira el mapa y elige qué pasó.';
+    mostrar();
+  });
+  mostrar();
+})();
+</script>
+</body>
+</html>

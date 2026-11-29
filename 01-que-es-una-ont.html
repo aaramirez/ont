@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qué es una ONT · ONT: el equipo en casa del cliente · ONT: el equipo en casa del cliente</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La cajita de la casa donde termina la fibra: tipos de ONT, cómo se activa y se autentica (número de serie y LOID), cómo la configura la OLT por OMCI, los servicios que entrega, el Wi-Fi y la red de la casa, y cómo se diagnostica una falla desde la casa del cliente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="que-es-una-ont">
+<header class="topbar"><a class="brand" href="index.html"><b>ONT</b>: el equipo en casa del cliente</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 12</span><h1>Qué es una ONT: donde termina la fibra</h1><p class="lede">Es la única pieza de la red del operador que el cliente ve y toca. Este capítulo la ubica en el mapa, explica qué traduce, por qué a veces se llama ONU, cuándo es solo un puente y cuándo es también el router de la casa, y qué trabajos hacen otros equipos aunque el cliente se los atribuya a ella.</p></header>
+<section><div class="prose"><p>Es sábado por la mañana en Las Acacias, un barrio nuevo a unos 3 km de la central Norte. Fibra Ejemplo, el operador de fibra ficticio que recorre este curso, acaba de tender su red por las 512 casas del barrio, y Carmen, la dueña de la casa 214, es una de sus primeras clientas. Contrató el plan de 500 Mbps con teléfono fijo. A las diez llega Jorge, el técnico, con una caja blanca del tamaño de un libro, una fuente de energía y un rollo de cable delgado.</p><p>Mientras Jorge fija la caja en la pared, Carmen pregunta lo que pregunta casi todo el mundo: «¿Ese es el módem?». No lo es, aunque mucha gente lo llame así. Es una <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica), y en los próximos minutos va a presentarse ante la central, recibir su configuración, abrir la conexión a Internet y avisarle al operador que ya está en línea. Cuando Jorge se vaya, esa caja será la única pieza de la red de Fibra Ejemplo que Carmen puede ver, tocar y, en un mal día, desenchufar.</p><p>Este curso trata de esa caja. Este primer capítulo dibuja el mapa: dónde está la ONT en la red, qué hace, cómo se llama, qué formas tiene y, sobre todo, qué no hace, aunque el cliente crea que sí.</p></div><figure class="fig fig-arquitectura" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 360" style="min-width:700px" role="img" aria-label="Dónde estamos: de izquierda a derecha, la casa del cliente con sus dispositivos y la ONT resaltada; la fibra que sale de la ONT pasa por el splitter de la calle y llega a la OLT de la central; de la OLT el tráfico sigue al BNG y de ahí a Internet. Arriba, en la red del operador, el ACS habla con la ONT. Debajo de cada pieza, el curso que la trata a fondo: GPON para la fibra y el splitter, OLT para la central, BNG para la sesión y Gestión remota de equipos para el ACS. Este curso trata la ONT.">
+  <defs>
+    <marker id="o11-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+    <marker id="o11-fl-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <symbol id="o11-ont" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="9" rx="1.6"/><path d="M7 13.5h.01M10 13.5h.01M13 13.5h.01"/><path d="M8 9 6 4M16 9l2-5"/></g></symbol>
+    <symbol id="o11-pc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.2"/><path d="M2 19h20"/></g></symbol>
+    <symbol id="o11-cel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></g></symbol>
+    <symbol id="o11-tel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></g></symbol>
+    <symbol id="o11-tv" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8M12 17v4"/></g></symbol>
+    <symbol id="o11-nube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></g></symbol>
+  </defs>
+
+  
+  <rect x="10" y="40" width="250" height="300" rx="12" class="d-casa" style="fill-opacity:.4"/>
+  <text x="26" y="62" class="t t-xs t-b k-casa">CASA DEL CLIENTE</text>
+  <rect x="272" y="40" width="540" height="300" rx="12" class="d-oper" style="fill-opacity:.3"/>
+  <text x="288" y="62" class="t t-xs t-b k-oper">RED DEL OPERADOR</text>
+  <rect x="824" y="40" width="126" height="300" rx="12" class="d-inet" style="fill-opacity:.4"/>
+  <text x="840" y="62" class="t t-xs t-b k-inet">INTERNET</text>
+
+  <text x="480" y="24" text-anchor="middle" class="t t-b">Este curso: la ONT, el equipo de la casa donde termina la fibra</text>
+
+  
+  <g class="ico">
+    <use href="#o11-pc" x="28" y="92" width="30" height="30"/>
+    <use href="#o11-cel" x="28" y="150" width="30" height="30"/>
+    <use href="#o11-tel" x="28" y="208" width="30" height="30"/>
+    <use href="#o11-tv" x="28" y="266" width="30" height="30"/>
+  </g>
+  <text x="62" y="112" class="t t-s">computadora</text>
+  <text x="62" y="170" class="t t-s">celular (Wi-Fi)</text>
+  <text x="62" y="228" class="t t-s">teléfono fijo</text>
+  <text x="62" y="286" class="t t-s">TV</text>
+  <path d="M148 108 L164 178M154 166 L164 186M146 224 L164 192M90 282 L164 198" class="ln"/>
+
+  
+  <rect x="160" y="150" width="90" height="76" rx="10" class="c-fis" style="stroke-width:3"/>
+  <use href="#o11-ont" x="187" y="156" width="36" height="36" class="ico"/>
+  <text x="205" y="208" text-anchor="middle" class="t t-b">ONT</text>
+  <text x="205" y="244" text-anchor="middle" class="t t-s t-b k-fis">este curso</text>
+
+  
+  <line x1="250" y1="188" x2="378" y2="188" class="ln s-fis" style="stroke-width:3"/>
+  <line x1="422" y1="188" x2="520" y2="188" class="ln s-fis" style="stroke-width:3"/>
+  <text x="314" y="180" text-anchor="middle" class="t t-s k-fis">fibra</text>
+  <path d="M422 188 L470 150M422 188 L470 226" class="ln s-fis apagado" style="stroke-width:2"/>
+  <text x="470" y="144" class="t t-s t-m">otras casas</text>
+
+  
+  <path d="M380 170 L420 188 L380 206z" class="c-fis"/>
+  <text x="400" y="228" text-anchor="middle" class="t t-s">splitter</text>
+
+  
+  <rect x="520" y="160" width="90" height="56" rx="10" class="caja"/>
+  <text x="565" y="193" text-anchor="middle" class="t t-b">OLT</text>
+  <line x1="610" y1="188" x2="660" y2="188" class="ln" style="stroke-width:2"/>
+  
+  <rect x="660" y="160" width="90" height="56" rx="10" class="caja"/>
+  <text x="705" y="193" text-anchor="middle" class="t t-b">BNG</text>
+  <line x1="750" y1="188" x2="846" y2="188" class="ln" style="stroke-width:2" marker-end="url(#o11-fl)"/>
+  <use href="#o11-nube" x="852" y="160" width="56" height="56" class="ico"/>
+
+  
+  <rect x="600" y="80" width="150" height="46" rx="10" class="c-apl"/>
+  <text x="675" y="108" text-anchor="middle" class="t t-b">ACS</text>
+  <path d="M600 103 C 420 103 250 110 228 148" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#o11-fl-apl)"/>
+  <text x="420" y="96" text-anchor="middle" class="t t-s k-apl">gestión remota (TR-069)</text>
+
+  
+  <g class="t t-s t-m">
+    <text x="400" y="274" text-anchor="middle">fibra y splitter:</text>
+    <text x="400" y="290" text-anchor="middle" class="t-b">curso «GPON»</text>
+    <text x="565" y="274" text-anchor="middle">central:</text>
+    <text x="565" y="290" text-anchor="middle" class="t-b">curso «OLT»</text>
+    <text x="705" y="274" text-anchor="middle">sesión:</text>
+    <text x="705" y="290" text-anchor="middle" class="t-b">curso «BNG»</text>
+    <text x="675" y="146" text-anchor="middle">«Gestión remota de equipos»</text>
+  </g>
+  <text x="480" y="326" text-anchor="middle" class="t t-s t-m">De la puerta para afuera, la ONT habla luz; para adentro, cable, Wi-Fi y teléfono.</text>
+</svg></div><figcaption><b>Dónde estamos.</b> Tres franjas: la casa del cliente a la izquierda, la red del operador en el medio e Internet a la derecha. La ONT, resaltada, es la frontera: de un lado, los dispositivos de la casa; del otro, la fibra que pasa por el splitter de la calle, llega a la OLT de la central y sigue hasta el BNG, la puerta a Internet. La línea rosada punteada es la gestión remota: el ACS habla con la ONT por la red. Debajo de cada pieza, el curso de esta biblioteca que la trata a fondo. Este curso se queda en la ONT.</figcaption></figure></section>
+<section><h2>El mapa en un minuto: la ONT al final de la PON</h2><div class="prose"><p>La fibra que llega a la casa de Carmen no es solo suya. Sale de la central Norte por un único hilo de vidrio que se divide dos veces, en un armario a la entrada del barrio y en una caja de cada manzana, hasta llegar a 64 casas. Ese reparto lo hace un <b>splitter</b> (divisor óptico), una pieza pasiva, sin electricidad, que copia la luz en todas sus salidas. A esa red de fibras y splitters, sin un solo equipo enchufado entre la central y la casa, se le llama <b>PON</b> (<i>Passive Optical Network</i>, red óptica pasiva).</p><p>En la central, la PON empieza en la <b>OLT</b> (<i>Optical Line Terminal</i>, terminal de línea óptica), el equipo que habla con todas las ONT de la zona, les reparte los turnos para hablar y les lleva el tráfico hacia el resto de la red. Al otro extremo, en cada casa, la PON termina en una ONT. Más adentro de la red, un equipo llamado <b>BNG</b> (<i>Broadband Network Gateway</i>, pasarela de red de banda ancha) reconoce a cada cliente, le da su dirección y le aplica la velocidad que pagó.</p><p>El capítulo 19 de «Cómo funciona un telco», <a href="https://aaramirez.github.io/telco/19-de-la-casa-al-core.html" target="_blank" rel="noopener">De la casa al core</a>, recorre ese camino completo en una página. Para este curso basta con la foto: <b>la ONT es el último equipo de la red del operador y el primero de la casa.</b> Lo que pasa en la fibra y los splitters es tema del curso <a href="https://aaramirez.github.io/gpon/temario.html" target="_blank" rel="noopener">GPON: la red óptica pasiva</a>; lo que pasa en la central, de <a href="https://aaramirez.github.io/olt/temario.html" target="_blank" rel="noopener">OLT: la cabecera de la red de fibra</a>, y la sesión de Internet, de <a href="https://aaramirez.github.io/bng/temario.html" target="_blank" rel="noopener">BNG: la puerta de banda ancha</a>.</p><p>En la mayoría de las redes de fibra hasta la casa, <b>FTTH</b> (<i>Fiber To The Home</i>, fibra hasta el hogar), la variante de PON es <b>GPON</b> (<i>Gigabit-capable PON</i>, PON con capacidad de gigabits), que la <b>UIT</b> (Unión Internacional de Telecomunicaciones, <i>International Telecommunication Union</i>, ITU) define en su familia de normas G.984. Un puerto GPON de la OLT lleva 2,488 Gbps (gigabits por segundo) de bajada y 1,244 Gbps de subida, compartidos entre todas las casas de ese puerto. En este curso, salvo que se diga otra cosa, la ONT es GPON; el capítulo 3 muestra qué cambia con las variantes más rápidas.</p></div></section>
+<section><h2>La analogía del traductor en la puerta</h2><div class="analogia"><b>Imagínalo así</b><p>Imagina un edificio donde la calle habla un idioma y la casa otro. En la puerta vive un traductor. Hacia afuera, habla el idioma de la calle: escucha los anuncios que llegan para todo el barrio, se queda solo con los que traen el nombre de su casa y, cuando tiene algo que mandar, espera su turno en una fila ordenada por la central. Hacia adentro, habla el idioma de la familia: le pasa a cada uno lo suyo, por el medio que cada uno entienda. Nadie en la casa necesita aprender el idioma de la calle, y nadie en la calle necesita saber cuántas personas viven adentro.</p></div><div class="prose"><p>La ONT es ese traductor. <b>Hacia la calle habla luz.</b> Por la misma fibra viajan dos colores de luz invisibles para el ojo, uno en cada sentido. En GPON, la <b>bajada</b> (<i>downstream</i>), de la central a las casas, viaja en luz de 1490 <b>nm</b> (nanómetros, la medida de la longitud de onda que distingue un color de luz de otro). Esa luz llega igual a todas las casas del splitter, y cada ONT se queda solo con lo que lleva su identificador; lo demás lo descarta. La <b>subida</b> (<i>upstream</i>), de la casa a la central, viaja en luz de 1310 nm, y aquí está la parte delicada: todas las ONT comparten la misma fibra hacia la central, así que solo pueden hablar <b>por turnos</b>, en los momentos exactos que la OLT le asigna a cada una. Si una ONT hablara fuera de su turno, taparía a sus vecinas.</p><p><b>Hacia la casa habla cable, radio y teléfono.</b> Por sus puertos de red entrega <b>Ethernet</b>, la norma de las redes cableadas (IEEE 802.3), la misma que usa cualquier computadora con cable. Por su antena entrega <b>Wi-Fi</b>, el nombre comercial de las redes inalámbricas que siguen la norma IEEE 802.11. Y si tiene puerto de teléfono, entrega la señal de siempre, la que entiende un teléfono fijo común.</p></div><figure class="fig fig-esquema" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:700px" role="img" aria-label="La ONT como traductor en la puerta. A la izquierda, el lado de la calle: llega luz de 1490 nanómetros con la bajada para todas las casas y sale luz de 1310 nanómetros con la subida, solo en el turno de esta ONT; en la capa de enlace, tramas GPON con canales GEM. En el centro, la ONT traduce en los dos sentidos. A la derecha, el lado de la casa: cable de red Ethernet, ondas de radio Wi-Fi y la señal del teléfono fijo, cada una con su norma.">
+  <defs>
+    <marker id="o12-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker>
+    <marker id="o12-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+  </defs>
+  <text x="170" y="30" text-anchor="middle" class="t t-xs t-b k-oper">HACIA LA CALLE · HABLA LUZ</text>
+  <text x="790" y="30" text-anchor="middle" class="t t-xs t-b k-casa">HACIA LA CASA · CABLE, RADIO, TELÉFONO</text>
+
+  
+  <text x="20" y="70" class="t t-xs t-b k-fis">CAPA FÍSICA</text>
+  <rect x="20" y="80" width="300" height="110" rx="10" class="c-fis"/>
+  <line x1="40" y1="112" x2="300" y2="112" class="ln s-fis" style="stroke-width:3" marker-end="url(#o12-fis)"/>
+  <text x="40" y="104" class="t t-s">bajada: luz de 1490 nm, la misma para todas</text>
+  <line x1="300" y1="160" x2="40" y2="160" class="ln s-fis" style="stroke-width:3" marker-end="url(#o12-fis)"/>
+  <text x="62" y="150" class="t t-s">subida: luz de 1310 nm, solo en su turno</text>
+  <text x="40" y="182" class="t t-s t-m">una sola fibra, dos colores de luz</text>
+
+  
+  <text x="20" y="226" class="t t-xs t-b k-enl">CAPA DE ENLACE</text>
+  <rect x="20" y="236" width="300" height="110" rx="10" class="c-enl"/>
+  <text x="40" y="264" class="t t-s">tramas GPON: cada servicio en su canal</text>
+  <text x="40" y="284" class="t t-s">(puerto GEM) y la subida por turnos</text>
+  <text x="40" y="304" class="t t-s">que reparte la OLT</text>
+  <text x="40" y="330" class="t t-s t-m">solo la ONT y la OLT entienden este idioma</text>
+
+  
+  <rect x="380" y="80" width="200" height="266" rx="14" class="caja" style="stroke-width:2.4"/>
+  <text x="480" y="112" text-anchor="middle" class="t t-b">ONT</text>
+  <text x="480" y="132" text-anchor="middle" class="t t-s t-m">el traductor de la puerta</text>
+  <path d="M410 170h138" class="ln s-fis" style="stroke-width:2" marker-end="url(#o12-fis)"/><path d="M550 200H412" class="ln s-fis" style="stroke-width:2" marker-end="url(#o12-fis)"/>
+  <text x="480" y="162" text-anchor="middle" class="t t-s">luz → señal eléctrica</text>
+  <text x="480" y="222" text-anchor="middle" class="t t-s">señal eléctrica → luz</text>
+  <path d="M410 270h138" class="ln s-enl" style="stroke-width:2" marker-end="url(#o12-enl)"/><path d="M550 300H412" class="ln s-enl" style="stroke-width:2" marker-end="url(#o12-enl)"/>
+  <text x="480" y="262" text-anchor="middle" class="t t-s">tramas GPON → Ethernet</text>
+  <text x="480" y="322" text-anchor="middle" class="t t-s">Ethernet → tramas GPON</text>
+  <line x1="320" y1="135" x2="380" y2="135" class="ln s-fis" style="stroke-width:3"/>
+  <line x1="320" y1="291" x2="380" y2="291" class="ln s-enl" style="stroke-width:2"/>
+
+  
+  <rect x="640" y="80" width="300" height="76" rx="10" class="d-casa"/>
+  <text x="656" y="106" class="t t-b">Cable de red (puertos LAN)</text>
+  <text x="656" y="126" class="t t-s">Ethernet, norma IEEE 802.3</text>
+  <text x="656" y="144" class="t t-s t-m">computadora, decodificador, consola</text>
+  <rect x="640" y="168" width="300" height="76" rx="10" class="d-casa"/>
+  <text x="656" y="194" class="t t-b">Ondas de radio (Wi-Fi)</text>
+  <text x="656" y="214" class="t t-s">IEEE 802.11 en 2,4, 5 o 6 GHz</text>
+  <text x="656" y="232" class="t t-s t-m">celulares, laptops, televisores</text>
+  <rect x="640" y="256" width="300" height="76" rx="10" class="d-casa"/>
+  <text x="656" y="282" class="t t-b">Teléfono fijo (puerto TEL)</text>
+  <text x="656" y="302" class="t t-s">la señal de siempre, en un RJ11</text>
+  <text x="656" y="320" class="t t-s t-m">la ONT la convierte en voz por IP</text>
+  <path d="M580 118h58M580 206h58M580 294h58" class="ln" style="stroke-width:2"/>
+  <text x="480" y="384" text-anchor="middle" class="t t-s t-m">Los colores de luz son los de GPON; XGS-PON usa 1577 nm para bajar y 1270 nm para subir (capítulo 3).</text>
+</svg></div><figcaption><b>La ONT como traductor.</b> A la izquierda, el lado de la calle, separado en dos capas: en la <b>física</b> (<i>physical layer</i>), la luz de 1490 nm que baja para todas las casas y la de 1310 nm que sube solo en el turno de esta ONT; en la de <b>enlace</b> (<i>data link layer</i>), las tramas de GPON, donde cada servicio viaja en su propio canal. En el centro, la ONT convierte en los dos sentidos: luz en señal eléctrica y tramas de GPON en tramas de Ethernet. A la derecha, el lado de la casa: cable, radio y teléfono, cada uno con su norma. Los colores de las capas son los de toda la biblioteca: naranja para la física, verde para la de enlace.</figcaption></figure><div class="prose"><p>La traducción tiene una consecuencia práctica que conviene retener desde ya: <b>el idioma de la calle solo lo hablan la ONT y la OLT.</b> Si la luz no llega o la OLT no reconoce a la ONT, nada de lo que pasa adentro de la casa importa: los celulares pueden estar conectados al Wi-Fi con todas las rayitas, pero el Wi-Fi no tiene adónde mandar nada. Al revés, si la luz llega bien y la ONT está en regla con la OLT, el problema hay que buscarlo de la puerta para adentro, o más allá de la OLT. Esa frontera ordena todo el diagnóstico de la parte 4 del curso.</p><p>¿Y por qué no es un módem? Un <b>módem</b> (de modulador-demodulador) convierte datos en una señal eléctrica que viaja por un cable de cobre, como el del teléfono o el de la televisión por cable, y viceversa. La ONT hace un trabajo parecido, pero con luz y con las reglas de una red compartida por turnos. El nombre «módem» quedó de la época del cobre y el cliente lo seguirá usando; el operador, en cambio, conviene que hable de ONT, porque las fallas, los repuestos y los sistemas son otros.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>¿Tu primer salto es una ONT router?</h3></div><p>Vas a ver los primeros equipos por los que pasa tu tráfico hacia Internet. Solo se observa: no cambia nada. Sirve con cualquier conexión, pero se lee mejor si tu casa tiene fibra.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>ipconfig</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>tracert -d -h 3 example.com</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>traceroute -n -m 3 example.com</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En Windows, en la salida de <code>ipconfig</code>, anota la <b>puerta de enlace predeterminada</b> (<i>default gateway</i>), el equipo al que tu computadora le manda todo lo que sale de la casa. En macOS y Linux, el primer salto del <code>traceroute</code> suele ser ese mismo equipo.</span></li><li><span>Mira los saltos del <code>tracert</code> o el <code>traceroute</code>. Cada línea es un equipo que reenvió tu paquete; las direcciones <code>192.168.x.x</code> y <code>10.x.x.x</code> son privadas, de la casa o de la red interna del operador.</span></li><li><span>Compara la dirección del primer salto con la puerta de enlace.</span></li></ol><p><b>Qué observar:</b> si el primer salto es tu puerta de enlace con una dirección como <code>192.168.1.1</code> y el segundo ya es una dirección del operador, lo más probable es que tu ONT sea también tu router: es la caja que abre la sesión y comparte la conexión. Si hay dos saltos privados seguidos (por ejemplo <code>192.168.0.1</code> y después <code>192.168.1.1</code>), tienes dos routers en fila: un router propio detrás de la ONT, un caso que el capítulo 9 llama doble NAT. Algunos equipos no responden a esta prueba y aparecen como <code>*</code>; es normal. Fíjate en que la ONT nunca aparece «del lado de la fibra»: para tu computadora, la luz es invisible.</p></div></section>
+<section><h2>ONT y ONU: dos nombres para casi lo mismo</h2><div class="prose"><p>En los manuales, en las pantallas de la OLT y en las conversaciones del área técnica vas a encontrar dos siglas para la caja de Carmen: ONT y <b>ONU</b> (<i>Optical Network Unit</i>, unidad de red óptica). La diferencia viene de las normas de la UIT. <b>ONU es el nombre general</b>: cualquier equipo que termina una rama de la PON, habla el protocolo de la PON y entrega servicios hacia el lado del usuario. <b>ONT es el caso particular de un solo cliente</b>: una ONU que se instala dentro de la casa y atiende a una sola familia. En esas normas, la «T» de ONT viene de <i>termination</i> (terminación), no de <i>terminal</i>; en el día a día casi todos dicen «terminal».</p><p>En la práctica se usan como sinónimos: hay OLT que dicen «ONU» en todas sus pantallas aunque del otro lado haya una casa, y documentos que dicen «ONT» de cualquier equipo de fibra. No vale la pena corregir a nadie.</p><p>Junto a esas dos siglas aparece una jerga de tipos que conviene reconocer. No son normas formales, sino nombres de la industria que usan los fabricantes y los foros técnicos:</p><div class="tbl"><table><thead><tr><th>Nombre</th><th>En inglés</th><th>Qué es</th><th>Dónde se usa</th></tr></thead><tbody><tr><td><b>SFU</b></td><td><i>Single Family Unit</i>, unidad unifamiliar</td><td>ONT puente: traduce la luz y entrega uno o pocos puertos de red</td><td>Casas con router aparte, empresas pequeñas</td></tr><tr><td><b>HGU</b></td><td><i>Home Gateway Unit</i>, unidad de pasarela del hogar</td><td>ONT con router, Wi-Fi y a veces teléfono en la misma caja</td><td>La mayoría de los hogares</td></tr><tr><td><b>MDU</b></td><td><i>Multi-Dwelling Unit</i>, unidad para varias viviendas</td><td>ONU con muchos puertos, compartida por un edificio</td><td>Cuartos técnicos de edificios</td></tr><tr><td><b>SBU</b></td><td><i>Single Business Unit</i>, unidad para un negocio</td><td>ONT para una empresa, con más puertos o funciones de empresa</td><td>Locales y oficinas</td></tr><tr><td><b>CPE</b></td><td><i>Customer Premises Equipment</i>, equipo en las instalaciones del cliente</td><td>Todo lo que el operador deja en la casa: ONT, puntos de Wi-Fi, decodificador</td><td>Sistemas de inventario y de gestión</td></tr></tbody></table></div><p>Una aclaración más, porque sale en cada capacitación: <b>la ONT no es lo mismo que la roseta.</b> La <b>roseta óptica</b> es la cajita de la pared donde termina el cable de fibra que entra desde la calle, la <b>acometida</b> (<i>drop cable</i>). De la roseta a la ONT va un cable corto de fibra, el <b>latiguillo</b> (<i>patch cord</i>). La roseta es pasiva, como el splitter; la ONT es la primera pieza con electricidad del lado de la casa.</p></div></section>
+<section><h2>Solo puente o también router: la ONT simple y la que hace todo</h2><div class="prose"><p>La ONT de Carmen tiene antenas, cuatro puertos de red y un puerto de teléfono. Es una ONT con <b>router</b> (enrutador): además de traducir la luz, hace todo lo que hace el router de una casa. Pero no todas las ONT son así, y la diferencia cambia quién responde por qué.</p><p><b>La ONT puente</b> (<i>bridge</i>) solo traduce. Recibe las tramas de la PON, las convierte en tramas Ethernet y las entrega por un puerto, sin mirar qué llevan adentro. Detrás tiene que haber otro equipo, un router, que haga el resto: abrir la sesión de Internet con el BNG, repartir direcciones a los dispositivos de la casa, compartir la conexión entre todos y dar el Wi-Fi. Ese router puede ser del cliente o del operador.</p><p><b>La ONT router</b> hace las dos cosas en una caja. Su parte óptica traduce la luz y, detrás, su parte de router hace el trabajo de la casa:</p><ul><li><b>Abre la sesión</b> con el BNG: con usuario y clave por <b>PPPoE</b> (<i>PPP over Ethernet</i>, PPP sobre Ethernet) o pidiendo dirección por <b>IPoE</b> (<i>IP over Ethernet</i>, IP sobre Ethernet). El capítulo 7 lo muestra desde el lado de la ONT.</li><li><b>Reparte direcciones</b> a cada dispositivo de la casa con <b>DHCP</b> (<i>Dynamic Host Configuration Protocol</i>, protocolo de configuración dinámica de equipos).</li><li><b>Comparte una dirección</b> entre todos con <b>NAT</b> (<i>Network Address Translation</i>, traducción de direcciones de red), y decide qué puede entrar desde Internet con su <b>cortafuegos</b> (<i>firewall</i>). Es el tema del capítulo 9.</li><li><b>Da el Wi-Fi</b> con su radio (capítulo 8) y, si tiene puerto de teléfono, <b>convierte la voz</b> en paquetes que viajan por la red (capítulo 7).</li></ul></div><figure class="fig fig-comparacion" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:700px" role="img" aria-label="Comparación entre la ONT puente y la ONT router. Arriba, la ONT puente (SFU) solo tiene la parte óptica y un puerto de red; detrás necesita un router aparte, que abre la sesión de Internet, reparte direcciones, traduce con NAT y da el Wi-Fi. Abajo, la ONT router (HGU) tiene todo en una caja: la parte óptica, el router con la sesión, NAT, DHCP y cortafuegos, el Wi-Fi, los puertos de red y el teléfono. A la derecha, qué cambia: cuántas cajas hay, quién abre la sesión y quién gestiona el Wi-Fi.">
+  <defs>
+    <marker id="o13-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker>
+  </defs>
+  
+  <text x="20" y="30" class="t t-b">ONT puente (SFU, unidad unifamiliar): solo traduce</text>
+  <line x1="20" y1="110" x2="70" y2="110" class="ln s-fis" style="stroke-width:3"/>
+  <text x="22" y="100" class="t t-s k-fis">fibra</text>
+  <rect x="70" y="50" width="200" height="120" rx="12" class="caja" style="stroke-width:2"/>
+  <text x="170" y="72" text-anchor="middle" class="t t-xs t-b t-m">CAJA DEL OPERADOR</text>
+  <rect x="86" y="84" width="168" height="34" rx="6" class="c-fis"/><text x="170" y="106" text-anchor="middle" class="t t-s">parte óptica (PON)</text>
+  <rect x="86" y="124" width="168" height="34" rx="6" class="c-enl"/><text x="170" y="146" text-anchor="middle" class="t t-s">1 puerto de red</text>
+  <line x1="270" y1="141" x2="318" y2="141" class="ln" style="stroke-width:2" marker-end="url(#o13-fl)"/>
+  <rect x="320" y="50" width="240" height="120" rx="12" class="caja ln-d" style="stroke-width:2"/>
+  <text x="440" y="72" text-anchor="middle" class="t t-xs t-b t-m">ROUTER APARTE (CLIENTE U OPERADOR)</text>
+  <rect x="336" y="84" width="208" height="34" rx="6" class="c-red"/><text x="440" y="106" text-anchor="middle" class="t t-s">sesión, NAT, DHCP, cortafuegos</text>
+  <rect x="336" y="124" width="208" height="34" rx="6" class="d-casa"/><text x="440" y="146" text-anchor="middle" class="t t-s">Wi-Fi y puertos de la casa</text>
+
+  
+  <text x="20" y="232" class="t t-b">ONT router (HGU, pasarela del hogar): todo en una caja</text>
+  <line x1="20" y1="330" x2="70" y2="330" class="ln s-fis" style="stroke-width:3"/>
+  <text x="22" y="320" class="t t-s k-fis">fibra</text>
+  <rect x="70" y="252" width="490" height="190" rx="12" class="caja" style="stroke-width:2"/>
+  <text x="315" y="274" text-anchor="middle" class="t t-xs t-b t-m">CAJA DEL OPERADOR</text>
+  <rect x="86" y="290" width="150" height="80" rx="6" class="c-fis"/><text x="161" y="326" text-anchor="middle" class="t t-s">parte óptica</text><text x="161" y="344" text-anchor="middle" class="t t-s">(PON)</text>
+  <line x1="236" y1="330" x2="252" y2="330" class="ln" style="stroke-width:2"/>
+  <rect x="252" y="290" width="140" height="80" rx="6" class="c-red"/><text x="322" y="312" text-anchor="middle" class="t t-s t-b">router</text><text x="322" y="330" text-anchor="middle" class="t t-s">sesión, NAT,</text><text x="322" y="348" text-anchor="middle" class="t t-s">DHCP, cortafuegos</text>
+  <line x1="392" y1="330" x2="408" y2="330" class="ln" style="stroke-width:2"/>
+  <rect x="408" y="290" width="136" height="24" rx="5" class="d-casa"/><text x="476" y="307" text-anchor="middle" class="t t-s">Wi-Fi</text>
+  <rect x="408" y="318" width="136" height="24" rx="5" class="d-casa"/><text x="476" y="335" text-anchor="middle" class="t t-s">4 puertos de red</text>
+  <rect x="408" y="346" width="136" height="24" rx="5" class="c-apl"/><text x="476" y="363" text-anchor="middle" class="t t-s">teléfono (SIP)</text>
+  <text x="315" y="400" text-anchor="middle" class="t t-s t-m">un solo equipo que instalar, gestionar y cambiar</text>
+  <text x="315" y="420" text-anchor="middle" class="t t-s t-m">(lo más común en las casas)</text>
+
+  
+  <rect x="600" y="50" width="340" height="392" rx="12" class="d-sis" style="fill-opacity:.35"/>
+  <text x="616" y="76" class="t t-xs t-b k-sis">QUÉ CAMBIA</text>
+  <g class="t t-s">
+    <text x="616" y="106" class="t-b">Cajas en la casa</text>
+    <text x="616" y="124">puente: dos · router: una</text>
+    <text x="616" y="162" class="t-b">Quién abre la sesión de Internet</text>
+    <text x="616" y="180">puente: el router de atrás</text>
+    <text x="616" y="198">router: la propia ONT</text>
+    <text x="616" y="236" class="t-b">Quién gestiona el Wi-Fi a distancia</text>
+    <text x="616" y="254">puente: nadie, si el router es del cliente</text>
+    <text x="616" y="272">router: el operador, por su ACS</text>
+    <text x="616" y="310" class="t-b">Quién lo prefiere</text>
+    <text x="616" y="328">puente: empresas y clientes con</text>
+    <text x="616" y="346">router propio</text>
+    <text x="616" y="364">router: casi todos los hogares</text>
+    <text x="616" y="402" class="t-b">Cuando falla el Wi-Fi, ¿a quién llaman?</text>
+    <text x="616" y="420">en los dos casos, al operador</text>
+  </g>
+</svg></div><figcaption><b>Puente o router.</b> Arriba, la ONT puente: la caja del operador solo tiene la parte óptica y un puerto; el router, con la sesión, el NAT, las direcciones y el Wi-Fi, es otra caja, con borde punteado porque puede ser del cliente. Abajo, la ONT router: todo en una sola caja, con la parte óptica en naranja, el router en azul, el Wi-Fi y los puertos en verde azulado y el teléfono en rosa. A la derecha, lo que cambia entre las dos: cuántas cajas hay, quién abre la sesión, quién puede gestionar el Wi-Fi a distancia y quién prefiere cada una. La última fila es la que más pesa: en los dos casos, cuando el Wi-Fi falla, el cliente llama al operador.</figcaption></figure><div class="prose"><p>¿Por qué la mayoría de los operadores entrega ONT router? Por tres razones que cualquier área entiende. <b>Una caja es más barata que dos</b>: menos equipos que comprar, almacenar, instalar y recuperar. <b>Una caja es más fácil de atender</b>: si el operador gestiona también el router, puede ver y cambiar el Wi-Fi a distancia, sin pedirle al cliente que entre a la configuración de su propio equipo; eso es tema del curso <a href="https://aaramirez.github.io/gestion-remota-de-equipos/temario.html" target="_blank" rel="noopener">Gestión remota de equipos</a>. Y <b>el cliente no distingue</b>: para él, el Wi-Fi es «el Internet», y si anda mal, llama al operador aunque el router sea suyo.</p><p>La ONT puente la prefieren las <b>empresas</b>, que tienen su propio router con sus reglas de seguridad, y los clientes que ya compraron un router potente o un sistema de malla. Además, muchas ONT router se pueden pasar <b>a modo puente</b> desde el sistema del operador: la misma caja deja de hacer de router y entrega la conexión tal cual a un router de atrás.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región entregaba ONT router, pero aceptaba que el cliente conectara su propio router detrás. Con los años, muchas llamadas por «Internet lento» venían de casas con dos routers en fila y dos redes Wi-Fi en el mismo canal, peleándose entre sí, y el agente no tenía cómo ver el segundo router. La solución fue un procedimiento simple: si el cliente quiere su router, la ONT se pasa a modo puente desde el sistema y su Wi-Fi se apaga; si no, el router propio se desconecta. La lección: decidir quién hace de router en cada casa es una decisión del operador, no un detalle de la instalación.</p></div></section>
+<section><h2>Otras formas: ONT con TV por cable, ONT para edificios y la ONT en un módulo SFP</h2><div class="prose"><p>La cajita blanca con antenas es la forma más común, pero no la única. Tres variantes aparecen con frecuencia en los catálogos de los fabricantes y en las redes de la región.</p><p><b>La ONT con salida de TV por cable.</b> Algunos operadores, sobre todo los que vienen de la televisión por cable coaxial, mandan los canales de TV como una tercera luz por la misma fibra, en 1550 nm, mezclada con las dos de datos. A esa técnica se le llama <b>superposición de RF</b> (<i>RF overlay</i>), donde <b>RF</b> (<i>radio frequency</i>, radiofrecuencia) es el tipo de señal que viaja por un cable coaxial. La ONT tiene un receptor extra para esa luz y una salida coaxial con el conector de rosca de siempre, el que va directo al televisor, sin decodificador. Es una forma de seguir dando TV a los televisores viejos de la casa mientras la red se pasa a fibra. Solo funciona si la central inyecta esa luz en la red de la zona.</p><p><b>La ONT para edificios.</b> En un edificio de muchos departamentos, llevar una fibra a cada uno puede ser caro o imposible. Una salida es instalar una <b>MDU</b> en el cuarto técnico: una ONU con 8, 16 o 24 puertos, de la que baja un cable de cobre a cada departamento, por el cableado de red o telefónico que ya tiene el edificio. Cada departamento recibe su servicio por separado, pero la parte óptica es una sola y la comparte todo el edificio. Si esa caja falla, falla el edificio entero.</p><p><b>La ONT en un módulo SFP.</b> Un <b>SFP</b> (<i>Small Form-factor Pluggable</i>, transceptor enchufable de formato pequeño) es un módulo del tamaño de un dedo que se enchufa en un puerto de un router o de un switch para conectarlo a una fibra o a un cable. Algunos fabricantes meten una ONT completa dentro de un SFP, al que en el mercado le dicen <b><i>stick</b></i>. La fibra entra directo al equipo de la empresa y desaparece una caja. A cambio, no hay Wi-Fi, ni puertos de teléfono, ni nada más que la parte óptica.</p></div><figure class="fig fig-esquema" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:700px" role="img" aria-label="Tres formas menos comunes de ONT. Primera: la ONT con salida de TV por cable, que además de los colores de datos recibe luz de 1550 nanómetros con los canales de televisión y los entrega por un cable coaxial al televisor. Segunda: la ONT para edificios (MDU), instalada en el cuarto técnico, con muchos puertos que bajan por cable a cada departamento. Tercera: la ONT en un módulo SFP del tamaño de un dedo, que se enchufa directamente en un puerto de un router o un switch de empresa.">
+  <defs>
+    <symbol id="o14-tv" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8M12 17v4"/></g></symbol>
+    <symbol id="o14-casa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></g></symbol>
+  </defs>
+
+  
+  <rect x="10" y="10" width="300" height="380" rx="12" class="caja"/>
+  <text x="26" y="36" class="t t-b">1 · ONT con salida de TV por cable</text>
+  <text x="26" y="54" class="t t-s t-m">(RF overlay, «superposición de RF»)</text>
+  <text x="30" y="84" class="t t-s k-fis">1490 / 1310 nm: datos</text>
+  <text x="30" y="100" class="t t-s k-fis">1550 nm: canales de TV</text>
+  <line x1="30" y1="134" x2="130" y2="134" class="ln s-fis" style="stroke-width:3"/>
+  <rect x="130" y="110" width="90" height="50" rx="8" class="c-fis"/>
+  <text x="175" y="140" text-anchor="middle" class="t t-b">ONT</text>
+  <path d="M220 140 C 250 140 250 196 250 210" class="ln" style="stroke-width:3"/>
+  <text x="256" y="176" class="t t-s">coaxial</text>
+  <use href="#o14-tv" x="230" y="212" width="40" height="40" class="ico"/>
+  <path d="M175 160 v40" class="ln" style="stroke-width:2"/>
+  <text x="175" y="216" text-anchor="middle" class="t t-s">Internet y voz</text>
+  <text x="26" y="296" class="t t-s t-b">Para quién</text>
+  <text x="26" y="314" class="t t-s">operadores que vienen del cable y</text>
+  <text x="26" y="332" class="t t-s">quieren seguir dando TV a televisores</text>
+  <text x="26" y="350" class="t t-s">sin decodificador IP</text>
+
+  
+  <rect x="330" y="10" width="300" height="380" rx="12" class="caja"/>
+  <text x="346" y="36" class="t t-b">2 · ONT para edificios (MDU)</text>
+  <text x="346" y="54" class="t t-s t-m">(unidad para varias viviendas)</text>
+  <line x1="350" y1="226" x2="400" y2="226" class="ln s-fis" style="stroke-width:3"/>
+  <text x="350" y="246" class="t t-s k-fis">fibra</text>
+  <rect x="400" y="196" width="90" height="60" rx="8" class="c-fis"/>
+  <text x="445" y="222" text-anchor="middle" class="t t-b">MDU</text>
+  <text x="445" y="240" text-anchor="middle" class="t t-s">8 a 24 puertos</text>
+  <g class="ico">
+    <use href="#o14-casa" x="560" y="74" width="30" height="30"/>
+    <use href="#o14-casa" x="560" y="124" width="30" height="30"/>
+    <use href="#o14-casa" x="560" y="174" width="30" height="30"/>
+    <use href="#o14-casa" x="560" y="224" width="30" height="30"/>
+  </g>
+  <path d="M490 210 L556 89M490 216 L556 139M490 222 L556 189M490 230 L556 239" class="ln"/>
+  <text x="510" y="276" class="t t-s">cobre a cada depto.</text>
+  <text x="346" y="296" class="t t-s t-b">Para quién</text>
+  <text x="346" y="314" class="t t-s">edificios donde no conviene llevar</text>
+  <text x="346" y="332" class="t t-s">fibra a cada departamento; la caja</text>
+  <text x="346" y="350" class="t t-s">vive en el cuarto técnico</text>
+
+  
+  <rect x="650" y="10" width="300" height="380" rx="12" class="caja"/>
+  <text x="666" y="36" class="t t-b">3 · ONT en un módulo SFP</text>
+  <text x="666" y="54" class="t t-s t-m">(el «stick» del tamaño de un dedo)</text>
+  <line x1="670" y1="150" x2="730" y2="150" class="ln s-fis" style="stroke-width:3"/>
+  <text x="670" y="140" class="t t-s k-fis">fibra</text>
+  <rect x="730" y="138" width="80" height="24" rx="4" class="c-fis"/>
+  <text x="770" y="155" text-anchor="middle" class="t t-s t-b">ONT SFP</text>
+  <rect x="800" y="110" width="130" height="80" rx="8" class="caja" style="stroke-width:2"/>
+  <text x="865" y="140" text-anchor="middle" class="t t-s t-b">router o switch</text>
+  <text x="865" y="158" text-anchor="middle" class="t t-s">de la empresa</text>
+  <text x="865" y="176" text-anchor="middle" class="t t-s t-m">(su puerto SFP)</text>
+  <text x="666" y="296" class="t t-s t-b">Para quién</text>
+  <text x="666" y="314" class="t t-s">empresas y clientes avanzados que</text>
+  <text x="666" y="332" class="t t-s">quieren una caja menos: la fibra entra</text>
+  <text x="666" y="350" class="t t-s">directo a su propio equipo</text>
+</svg></div><figcaption><b>Tres formas menos comunes.</b> Tres paneles, cada uno con la fibra entrando por la izquierda. En el primero, la ONT con salida de TV recibe además la luz de 1550 nm con los canales y los entrega por un cable coaxial al televisor, mientras Internet y voz salen por los puertos de siempre. En el segundo, una MDU en el cuarto técnico de un edificio reparte el servicio por cobre a cada departamento. En el tercero, la ONT es un módulo SFP que se enchufa en el router de una empresa. Debajo de cada panel, para qué cliente conviene. En los tres, la parte óptica es la misma: lo que cambia es lo que hay detrás.</figcaption></figure><div class="prose"><p>Con estas formas a la vista, la pregunta del vendedor y del área de compras es siempre la misma: <b>¿qué ONT le toca a esta casa?</b> Pruébalo con la casa de Carmen y con otras.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Elige la ONT</h3></div><p class="hint">Marca lo que necesita la casa y mira qué tipo de ONT conviene, qué módulos se encienden adentro, qué otros equipos hacen falta y qué puede gestionar el operador a distancia. Empieza con la casa de Carmen (Wi-Fi y teléfono). Después agrega «Casa grande o de varios pisos», luego «El cliente quiere usar su propio router», y al final prueba con un edificio y con una empresa con puerto SFP.</p><style>
+[id="01-lab-1"] .o1a-nec{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 14px;margin:0;padding:0;border:0}
+[id="01-lab-1"] .o1a-nec label{display:flex;gap:8px;align-items:flex-start;font:500 .9rem/1.35 var(--f-display);color:var(--ink);cursor:pointer}
+[id="01-lab-1"] .o1a-nec input{accent-color:var(--accent);margin-top:3px}
+[id="01-lab-1"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="01-lab-1"] svg .o1a-caja{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+[id="01-lab-1"] svg .o1a-mod{fill:var(--card);stroke:var(--line);stroke-width:1.4}
+[id="01-lab-1"] svg .o1a-mod.on{stroke-width:2.2}
+[id="01-lab-1"] svg .o1a-mod.fis.on{fill:var(--c-fis-s);stroke:var(--c-fis)}
+[id="01-lab-1"] svg .o1a-mod.red.on{fill:var(--c-red-s);stroke:var(--c-red)}
+[id="01-lab-1"] svg .o1a-mod.casa.on{fill:var(--d-casa-s);stroke:var(--d-casa)}
+[id="01-lab-1"] svg .o1a-mod.apl.on{fill:var(--c-apl-s);stroke:var(--c-apl)}
+[id="01-lab-1"] svg .o1a-off{opacity:.25}
+[id="01-lab-1"] svg .o1a-t{fill:var(--ink);font-size:13px}
+[id="01-lab-1"] svg .o1a-tb{fill:var(--ink);font-size:15px;font-weight:700}
+[id="01-lab-1"] svg .o1a-tm{fill:var(--muted);font-size:12px}
+[id="01-lab-1"] svg .o1a-fib{stroke:var(--c-fis);stroke-width:3.5;fill:none}
+[id="01-lab-1"] svg .o1a-cab{stroke:var(--muted);stroke-width:2;fill:none}
+[id="01-lab-1"] svg .o1a-rad{stroke:var(--d-casa);stroke-width:2;fill:none;stroke-dasharray:4 4}
+[id="01-lab-1"] svg .o1a-ext{fill:var(--card);stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4}
+</style>
+<fieldset class="o1a-nec" aria-label="Qué necesita la casa">
+  <label><input type="checkbox" id="o1a-wifi" checked> Wi-Fi para celulares y laptops</label>
+  <label><input type="checkbox" id="o1a-tel"> Teléfono fijo</label>
+  <label><input type="checkbox" id="o1a-tvip"> TV con decodificador (TV por IP)</label>
+  <label><input type="checkbox" id="o1a-rf"> TV por cable coaxial, sin decodificador</label>
+  <label><input type="checkbox" id="o1a-pisos"> Casa grande o de varios pisos</label>
+  <label><input type="checkbox" id="o1a-propio"> El cliente quiere usar su propio router</label>
+  <label><input type="checkbox" id="o1a-mdu"> Es un edificio: una caja para muchos departamentos</label>
+  <label><input type="checkbox" id="o1a-sfp"> Empresa con un router que tiene puerto SFP</label>
+</fieldset>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="o1a-svg" viewBox="0 0 640 280" role="img" aria-label="Dibujo de la ONT elegida con sus módulos encendidos y los equipos de la casa conectados"></svg></div>
+<div class="readout texto" id="o1a-out" aria-live="polite"></div></div></section>
+<section><h2>Lo que hace la ONT y lo que no</h2><div class="prose"><p>Buena parte de lo que pasa en los dos minutos después de que Jorge conecta la fibra <b>no lo decide la ONT</b>: lo deciden tres equipos que Carmen nunca va a ver. Separar esos trabajos es la idea más útil de este capítulo, porque cuando algo falla, el cliente culpa a la caja que tiene enfrente.</p><p><b>La luz y la autorización vienen de la OLT.</b> La ONT no tiene luz propia hacia la casa ni decide cuándo hablar: escucha la luz que manda la OLT, espera que la OLT le pregunte quién es, responde con su <b>número de serie</b> (<i>serial number</i>), el código único que le grabó el fabricante, y espera que la OLT la autorice. Si la OLT no la tiene en su lista, la ONT queda encendida y muda. Ese proceso, la <b>activación</b>, tiene estados fijos que el capítulo 4 recorre uno por uno, y el capítulo 5 explica las formas de demostrar quién es, como el número de serie o la <b>LOID</b> (<i>Logical ONU Identifier</i>, identificador lógico de la ONU).</p><p><b>La configuración de la parte óptica también viene de la OLT.</b> Una vez autorizada, la OLT le dice a la ONT qué canales crear para cada servicio y con qué etiquetas separarlos, por un canal de gestión que viaja dentro de la misma fibra: <b>OMCI</b> (<i>ONU Management and Control Interface</i>, interfaz de gestión y control de la ONU), definido en la norma G.988 de la UIT. La ONT no inventa su configuración: la recibe. El capítulo 6 muestra cómo.</p><p><b>La sesión de Internet la decide el BNG.</b> La ONT router pide entrar a Internet, pero quien dice sí o no, qué dirección le toca y a qué velocidad navega es el BNG, consultando a sus servidores. Si Carmen no pagó la factura, la ONT puede estar perfecta y la sesión igual no se abre, o se abre hacia una página de pago. Eso es tema del curso <a href="https://aaramirez.github.io/bng/temario.html" target="_blank" rel="noopener">BNG</a>.</p><p><b>La configuración del router y el Wi-Fi la carga el ACS.</b> El nombre y la clave del Wi-Fi, la versión del <b>firmware</b> (el software interno del equipo) y muchos ajustes de la parte de router llegan desde el <b>ACS</b> (<i>Auto Configuration Server</i>, servidor de autoconfiguración), con el que la ONT conversa por la norma <b>TR-069</b> del <b>Broadband Forum</b>, el consorcio de la industria de banda ancha. Eso es tema del curso <a href="https://aaramirez.github.io/gestion-remota-de-equipos/temario.html" target="_blank" rel="noopener">Gestión remota de equipos</a>.</p></div><figure class="fig fig-flujo" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 560" style="min-width:700px" role="img" aria-label="Flujo del primer encendido de una ONT con cuatro participantes: ONT, OLT, BNG y ACS. Activación: la OLT pregunta si hay equipos nuevos, la ONT responde con su número de serie y la OLT le da un identificador, mide la distancia y la autoriza. Configuración: la OLT crea por OMCI los puertos, canales y VLAN de la ONT. Sesión: la ONT pide entrar a Internet al BNG y el BNG le da su dirección IP y aplica el plan. Gestión: la ONT llama al ACS con un Inform y el ACS le carga el Wi-Fi y revisa el firmware. A la derecha, el curso que trata a fondo cada fase.">
+  <defs>
+    <marker id="o15-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker>
+    <marker id="o15-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker>
+    <marker id="o15-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+  </defs>
+  
+  <rect x="50" y="14" width="120" height="48" rx="10" class="c-fis"/><text x="110" y="36" text-anchor="middle" class="t t-b">ONT</text><text x="110" y="53" text-anchor="middle" class="t t-s">en la casa</text>
+  <rect x="260" y="14" width="120" height="48" rx="10" class="caja"/><text x="320" y="36" text-anchor="middle" class="t t-b">OLT</text><text x="320" y="53" text-anchor="middle" class="t t-s t-m">en la central</text>
+  <rect x="450" y="14" width="120" height="48" rx="10" class="caja"/><text x="510" y="36" text-anchor="middle" class="t t-b">BNG</text><text x="510" y="53" text-anchor="middle" class="t t-s t-m">puerta a Internet</text>
+  <rect x="640" y="14" width="120" height="48" rx="10" class="c-apl"/><text x="700" y="36" text-anchor="middle" class="t t-b">ACS</text><text x="700" y="53" text-anchor="middle" class="t t-s">gestión remota</text>
+  <line x1="110" y1="62" x2="110" y2="530" class="vida"/>
+  <line x1="320" y1="62" x2="320" y2="530" class="vida"/>
+  <line x1="510" y1="62" x2="510" y2="530" class="vida"/>
+  <line x1="700" y1="62" x2="700" y2="530" class="vida"/>
+
+  
+  <line x1="320" y1="100" x2="112" y2="100" class="ln s-enl" style="stroke-width:2" marker-end="url(#o15-enl)"/>
+  <text x="124" y="92" class="t t-s">① «¿hay alguien nuevo?»</text>
+  <line x1="110" y1="140" x2="318" y2="140" class="ln s-enl" style="stroke-width:2.4" marker-end="url(#o15-enl)"/>
+  <text x="124" y="132" class="t t-s">② número de serie</text>
+  <line x1="320" y1="180" x2="112" y2="180" class="ln s-enl" style="stroke-width:2" marker-end="url(#o15-enl)"/>
+  <text x="124" y="172" class="t t-s">③ identificador, distancia, «autorizada»</text>
+
+  
+  <line x1="320" y1="240" x2="112" y2="240" class="ln s-enl" style="stroke-width:2.4" marker-end="url(#o15-enl)"/>
+  <text x="124" y="232" class="t t-s">④ OMCI: crea puertos, canales y VLAN</text>
+
+  
+  <line x1="110" y1="310" x2="508" y2="310" class="ln s-red" style="stroke-width:2.4" marker-end="url(#o15-red)"/>
+  <text x="124" y="302" class="t t-s">⑤ «quiero entrar» (PPPoE o DHCP)</text>
+  <line x1="510" y1="350" x2="112" y2="350" class="ln s-red" style="stroke-width:2" marker-end="url(#o15-red)"/>
+  <text x="200" y="342" class="t t-s">⑥ tu dirección IP y tu plan de 500 Mbps</text>
+
+  
+  <line x1="110" y1="420" x2="698" y2="420" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#o15-apl)"/>
+  <text x="124" y="412" class="t t-s">⑦ Inform: «soy la ONT de la casa 214»</text>
+  <line x1="700" y1="460" x2="112" y2="460" class="ln s-apl" style="stroke-width:2" marker-end="url(#o15-apl)"/>
+  <text x="300" y="452" class="t t-s">⑧ nombre y clave del Wi-Fi, firmware al día</text>
+  <text x="400" y="510" text-anchor="middle" class="t t-s t-m">Los pasos ① a ④ viajan dentro de la fibra, sin dirección IP; ⑤ a ⑧ ya usan IP.</text>
+
+  
+  <g class="t t-xs t-b">
+    <path d="M790 84v108" class="ln s-enl" style="stroke-width:3"/><text x="802" y="124" class="k-enl">ACTIVACIÓN</text><text x="802" y="140" class="t-m">capítulos 4 y 5;</text><text x="802" y="154" class="t-m">ranging en «GPON»</text>
+    <path d="M790 222v32" class="ln s-enl" style="stroke-width:3"/><text x="802" y="236" class="k-enl">CONFIGURACIÓN</text><text x="802" y="250" class="t-m">capítulo 6 · «OLT»</text>
+    <path d="M790 292v72" class="ln s-red" style="stroke-width:3"/><text x="802" y="324" class="k-red">SESIÓN</text><text x="802" y="338" class="t-m">capítulo 7 · «BNG»</text>
+    <path d="M790 402v72" class="ln s-apl" style="stroke-width:3"/><text x="802" y="434" class="k-apl">GESTIÓN</text><text x="802" y="448" class="t-m">«Gestión remota</text><text x="802" y="462" class="t-m">de equipos»</text>
+  </g>
+</svg></div><figcaption><b>El primer encendido, de la fibra al Wi-Fi.</b> Cuatro participantes: la ONT en la casa, la OLT en la central, el BNG y el ACS; el tiempo corre hacia abajo. En la <b>activación</b> (① a ③), la OLT pregunta por equipos nuevos, la ONT responde con su número de serie y la OLT le da un identificador, mide su distancia y la autoriza. En la <b>configuración</b> (④), la OLT le crea por OMCI sus puertos, canales y VLAN. En la <b>sesión</b> (⑤ y ⑥), la ONT pide entrar a Internet y el BNG le da su dirección y le aplica el plan de 500 Mbps. En la <b>gestión</b> (⑦ y ⑧), la ONT llama al ACS y recibe el nombre y la clave del Wi-Fi. Las flechas verdes viajan dentro de la fibra, en la capa de enlace y sin dirección IP; las azules son de la capa de red y las rosadas, de la de aplicación. A la derecha, el capítulo o el curso que trata cada fase. En la práctica hay más mensajes en cada fase, pero el orden es este.</figcaption></figure><div class="prose"><p>Puesto en una tabla, el reparto queda así:</p><div class="tbl"><table><thead><tr><th>Lo que el cliente ve</th><th>Quién lo decide</th><th>Dónde se mira cuando falla</th></tr></thead><tbody><tr><td>La luz LOS en rojo o la PON apagada</td><td>La fibra y la OLT</td><td>Potencia en la OLT; planta en el curso «GPON»</td></tr><tr><td>La ONT encendida, pero «no registra»</td><td>La OLT, con su lista de autorizadas</td><td>Número de serie o LOID (capítulo 5)</td></tr><tr><td>Navega, pero sin teléfono o sin TV</td><td>La configuración que mandó la OLT y el ACS</td><td>Servicios de la ONT (capítulo 7)</td></tr><tr><td>Luz verde, pero sin Internet</td><td>El BNG y la cuenta del cliente</td><td>Sesión y estado de pago (curso «BNG»)</td></tr><tr><td>El Wi-Fi lento o el nombre equivocado</td><td>La ONT, el aire de la casa y el ACS</td><td>Capítulo 8 y «Gestión remota de equipos»</td></tr></tbody></table></div></div><div class="ml"><b>En la práctica</b><p>Cuando un cliente dice «el módem no anda», la primera pregunta útil no es «¿ya lo reinició?», sino «¿qué luces ve?». Con eso se sabe de qué lado de la frontera está el problema: si la luz no llega a la ONT, ningún reinicio lo arregla y hace falta mirar la fibra; si la luz llega y la ONT está registrada, el problema está en la sesión, en el Wi-Fi o en la configuración, y casi siempre se resuelve sin visita. El capítulo 2 enseña a leer esas luces y la parte 4 arma el guion completo de la llamada.</p></div><div class="prose"><p>A las diez y veinte, Jorge le muestra a Carmen el celular conectado al Wi-Fi, prueba el teléfono fijo con una llamada y se va. En la central, la OLT ya tiene a la ONT de la casa 214 en su lista; en el BNG, la sesión de Carmen está abierta con su plan de 500 Mbps, y en el ACS, su ONT acaba de hacer su primera llamada. Cuatro equipos trabajaron para que una caja blanca encendiera sus luces verdes.</p><p>La idea con la que cierra este capítulo es la que ordena todo el curso: <b>la ONT es la frontera entre la red del operador y la casa del cliente: de la puerta para afuera habla luz, para adentro habla Ethernet y Wi-Fi.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dos colores de luz usa una ONT GPON y en qué sentido viaja cada uno?</summary><p>1490 nm para la bajada, de la central a la casa, y 1310 nm para la subida, de la casa a la central. Los dos viajan por la misma fibra.</p></details><details><summary>¿Por qué la ONT solo puede hablar hacia la central en ciertos momentos?</summary><p>Porque todas las ONT del mismo splitter comparten la fibra hacia la OLT. Si hablaran a la vez, se taparían; por eso la OLT le asigna a cada una sus turnos.</p></details><details><summary>¿Cuál es la diferencia entre ONU y ONT?</summary><p>ONU es el nombre general del equipo que termina una rama de la PON; ONT es el caso de un solo cliente, la ONU que se instala dentro de una casa. En la práctica se usan como sinónimos.</p></details><details><summary>¿Qué hace una ONT router que no hace una ONT puente?</summary><p>Abre la sesión de Internet con el BNG, reparte direcciones con DHCP, comparte la conexión con NAT, filtra con su cortafuegos y da el Wi-Fi. La ONT puente solo traduce la luz y entrega la conexión a un router de atrás.</p></details><details><summary>La ONT de un cliente tiene la luz PON fija y la LOS apagada, pero el cliente no navega. ¿Qué equipo conviene mirar primero?</summary><p>El BNG y la cuenta del cliente: la parte óptica está bien, así que el problema está en la sesión (por ejemplo, la clave de PPPoE o una suspensión por falta de pago).</p></details><details><summary>¿Para qué cliente conviene una ONT en un módulo SFP y qué le falta?</summary><p>Para una empresa o un cliente avanzado con un router que tenga puerto SFP. No tiene Wi-Fi, ni puertos de teléfono, ni router: solo la parte óptica.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un nanómetro y por qué la fibra usa colores de luz cercanos a 1310 y 1550 nm y no luz visible?<small>Pista: busca «ventanas de transmisión de la fibra óptica».</small></li><li>¿Cómo hace la ONT para quedarse solo con lo suyo, si la luz de bajada llega igual a todas las casas, y qué impide que un vecino lea lo que no es suyo?<small>Pista: busca «GPON downstream encryption AES».</small></li><li>¿Qué es un puerto GEM y en qué se diferencia de una VLAN?<small>Pista: busca «GPON GEM port VLAN mapping».</small></li><li>¿Cómo funcionaba la televisión por cable coaxial (HFC) y por qué algunos operadores la llevan por la fibra en 1550 nm?<small>Pista: busca «HFC CATV RF overlay 1550 nm».</small></li><li>¿Qué son las direcciones IP privadas y quién decidió que <code>192.168.x.x</code> y <code>10.x.x.x</code> no se usan en Internet?<small>Pista: busca «<a href="https://www.rfc-editor.org/rfc/rfc1918" target="_blank" rel="noopener">RFC 1918</a>».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/telco/19-de-la-casa-al-core.html" target="_blank" rel="noopener">De la casa al core, capítulo 19 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/telco/18-la-pon-por-dentro.html" target="_blank" rel="noopener">La PON por dentro, capítulo 18 de Cómo funciona un telco <small>lectura</small></a><a class="vid" href="https://www.itu.int/rec/T-REC-G.984.1" target="_blank" rel="noopener">Recomendación UIT-T G.984.1: características generales de GPON (inglés) <small>norma</small></a><a class="vid" href="https://www.broadband-forum.org/pdfs/tr-156-4-0-0.pdf" target="_blank" rel="noopener">TR-156: uso de GPON en el marco de acceso del Broadband Forum (inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const ids=['wifi','tel','tvip','rf','pisos','propio','mdu','sfp'];
+  function leer(){const o={};ids.forEach(k=>o[k]=$('#o1a-'+k).checked);return o;}
+  function elegir(n){
+    const avisos=[];let tipo,nombre,mods,extras=[],gestion;
+    if(n.mdu){
+      tipo='mdu';nombre='ONT para edificios (MDU)';
+      mods={opt:1,router:0,wifi:0,tel:n.tel,rf:0,puertos:'16 a 24 puertos'};
+      gestion='la parte óptica y los puertos de cada departamento; el Wi-Fi lo da un equipo en cada departamento';
+      if(n.wifi)extras.push('router Wi-Fi en cada depto.');
+      if(n.rf)avisos.push('La TV por coaxial en un edificio se reparte con un equipo aparte de la red de cable del edificio; la MDU no la entrega.');
+      if(n.propio||n.sfp)avisos.push('En un edificio la caja es compartida: el router propio o el puerto SFP se conectan a uno de sus puertos, no a la fibra.');
+    }else if(n.sfp){
+      tipo='sfp';nombre='ONT en módulo SFP';
+      mods={opt:1,router:0,wifi:0,tel:0,rf:0,puertos:'se enchufa en el router'};
+      gestion='solo la parte óptica; el router, el Wi-Fi y la seguridad son del cliente';
+      extras.push('router de la empresa');
+      if(n.tel)avisos.push('Un módulo SFP no tiene puerto de teléfono: la voz necesita un adaptador aparte (ATA) o una central telefónica IP.');
+      if(n.rf)avisos.push('Un módulo SFP no tiene salida coaxial: la TV por cable necesita otro equipo.');
+      if(n.tvip)extras.push('decodificador');
+    }else if(n.propio){
+      tipo='sfu';nombre='ONT puente (SFU)'+(n.tel?' con puerto de teléfono':'')+(n.rf?' y salida de TV':'');
+      mods={opt:1,router:0,wifi:0,tel:n.tel,rf:n.rf,puertos:'1 o 2 puertos'};
+      gestion='la parte óptica'+(n.tel?' y la línea de voz':'')+'; el Wi-Fi y las direcciones de la casa los maneja el router del cliente';
+      extras.push('router del cliente');
+      if(n.wifi)avisos.push('El Wi-Fi lo da el router del cliente. Si anda mal, el operador no lo ve ni lo puede cambiar a distancia, aunque la llamada le llegue igual.');
+      if(n.pisos)avisos.push('Para cubrir varios pisos, la malla tendría que ser del cliente, compatible con su router.');
+      if(n.tvip)extras.push('decodificador');
+    }else{
+      tipo='hgu';nombre='ONT router (HGU)'+(n.rf?' con salida de TV por cable':'');
+      mods={opt:1,router:1,wifi:n.wifi,tel:n.tel,rf:n.rf,puertos:'4 puertos de red'};
+      gestion='todo: la parte óptica por la OLT y el router, el Wi-Fi'+(n.tel?', la voz':'')+' y el firmware por el ACS';
+      if(n.pisos&&n.wifi)extras.push('2 puntos de malla');
+      if(n.tvip)extras.push('decodificador');
+      if(!n.wifi)avisos.push('Sin Wi-Fi igual conviene la ONT router: alguien tiene que abrir la sesión y repartir direcciones. El Wi-Fi queda apagado.');
+      if(n.pisos&&!n.wifi)avisos.push('La casa grande solo importa para el Wi-Fi; por cable no hay problema de alcance.');
+    }
+    if(n.rf&&(tipo==='hgu'||tipo==='sfu'))avisos.push('La salida coaxial solo sirve si la red de la zona lleva la luz de 1550 nm con los canales de TV; muchas redes no la tienen.');
+    return {tipo,nombre,mods,extras,gestion,avisos};
+  }
+  function dibujar(r){
+    const m=r.mods;let h='';
+    h+='<path d="M10 150 H110" class="o1a-fib"/><text x="14" y="140" class="o1a-tm">fibra</text>';
+    h+='<rect x="110" y="44" width="300" height="220" rx="16" class="o1a-caja"/>';
+    h+='<text x="260" y="66" text-anchor="middle" class="o1a-tb">'+({hgu:'ONT router (HGU)',sfu:'ONT puente (SFU)',mdu:'ONT para edificios (MDU)',sfp:'ONT en módulo SFP'})[r.tipo]+'</text>';
+    const mod=(x,y,w,t,cls,on,sub)=>'<g class="'+(on?'':'o1a-off')+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="44" rx="8" class="o1a-mod '+cls+(on?' on':'')+'"/><text x="'+(x+w/2)+'" y="'+(y+(sub?19:27))+'" text-anchor="middle" class="o1a-t">'+t+'</text>'+(sub?'<text x="'+(x+w/2)+'" y="'+(y+35)+'" text-anchor="middle" class="o1a-tm">'+sub+'</text>':'')+'</g>';
+    h+=mod(126,84,128,'Parte óptica','fis',1,'luz ↔ datos');
+    h+=mod(266,84,128,'Router','red',m.router,'sesión, NAT');
+    h+=mod(126,140,128,'Wi-Fi','casa',m.wifi,'2,4 y 5 GHz');
+    h+=mod(266,140,128,'Teléfono','apl',m.tel,'puerto TEL');
+    h+=mod(126,196,128,'Salida de TV','fis',m.rf,'coaxial');
+    h+=mod(266,196,128,'Puertos','casa',1,m.puertos);
+    // extras
+    let y=44;
+    r.extras.forEach(e=>{
+      h+='<rect x="470" y="'+y+'" width="160" height="40" rx="8" class="o1a-ext"/><text x="550" y="'+(y+25)+'" text-anchor="middle" class="o1a-t">'+e+'</text>';
+      const cls=e.indexOf('malla')>=0?'o1a-rad':'o1a-cab';
+      h+='<path d="M410 '+(e.indexOf('malla')>=0?162:218)+' C 440 '+(y+20)+' 450 '+(y+20)+' 470 '+(y+20)+'" class="'+cls+'"/>';
+      y+=56;
+    });
+    if(m.wifi)h+='<path d="M234 30 a40 40 0 0 1 52 0M244 36 a24 24 0 0 1 32 0" class="o1a-rad"/>';
+    $('#o1a-svg').innerHTML=h;
+  }
+  function calc(){
+    const n=leer(),r=elegir(n);
+    dibujar(r);
+    const pide=[];if(n.wifi)pide.push('Wi-Fi');if(n.tel)pide.push('teléfono');if(n.tvip)pide.push('TV por IP');if(n.rf)pide.push('TV por coaxial');if(n.pisos)pide.push('varios pisos');if(n.propio)pide.push('router propio');if(n.mdu)pide.push('edificio');if(n.sfp)pide.push('puerto SFP');
+    $('#o1a-out').innerHTML='<span class="big">Conviene: '+r.nombre+'</span>'+
+      '<span>La casa pide: '+(pide.length?pide.join(', '):'nada marcado')+'.'+(r.extras.length?' Además de la ONT: '+r.extras.join(', ')+'.':'')+'</span>'+
+      '<span>El operador gestiona a distancia: '+r.gestion+'.</span>'+
+      r.avisos.map(a=>'<span class="warn">'+a+'</span>').join('');
+  }
+  ids.forEach(k=>$('#o1a-'+k).addEventListener('change',calc));
+  calc();
+})();
+</script>
+</body>
+</html>
