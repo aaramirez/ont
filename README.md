@@ -4,7 +4,7 @@ La cajita de la casa donde termina la fibra: tipos de ONT, cómo se activa y se 
 
 **Ver en línea:** https://aaramirez.github.io/ont/
 
-Este repositorio solo tiene el sitio generado. El curso está en preparación: la tabla de contenido ya está publicada para revisión.
+Este repositorio solo tiene el sitio generado. Curso completo: 12 capítulos con laboratorios interactivos, diagramas y prácticas.
 
 | # | Capítulo |
 |---|---|
