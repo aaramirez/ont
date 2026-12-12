@@ -1,0 +1,35 @@
+# ONT: el equipo en casa del cliente
+
+> La cajita de la casa donde termina la fibra: tipos de ONT, cómo se activa y se autentica (número de serie y LOID), cómo la configura la OLT por OMCI, los servicios que entrega, el Wi-Fi y la red de la casa, y cómo se diagnostica una falla desde la casa del cliente.
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/ont/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/ont/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/ont/temario.md)
+
+## Parte 1 · El equipo
+
+- [01. Qué es una ONT](https://aaramirez.github.io/ont/01-que-es-una-ont.md)
+- [02. Por dentro](https://aaramirez.github.io/ont/02-por-dentro.md)
+- [03. Una ONT para cada red](https://aaramirez.github.io/ont/03-una-ont-para-cada-red.md)
+
+## Parte 2 · Activación y autenticación
+
+- [04. Activación](https://aaramirez.github.io/ont/04-activacion.md)
+- [05. Autenticación](https://aaramirez.github.io/ont/05-autenticacion.md)
+- [06. OMCI](https://aaramirez.github.io/ont/06-omci.md)
+
+## Parte 3 · Los servicios en la casa
+
+- [07. Los servicios](https://aaramirez.github.io/ont/07-servicios-de-la-ont.md)
+- [08. El Wi-Fi](https://aaramirez.github.io/ont/08-wifi.md)
+- [09. La red de la casa](https://aaramirez.github.io/ont/09-la-red-de-la-casa.md)
+
+## Parte 4 · Diagnóstico desde la casa
+
+- [10. La luz en la ONT](https://aaramirez.github.io/ont/10-diagnostico-optico.md)
+- [11. Diagnosticar por teléfono](https://aaramirez.github.io/ont/11-diagnostico-desde-la-casa.md)
+- [12. Ciclo de vida](https://aaramirez.github.io/ont/12-ciclo-de-vida-de-la-ont.md)
